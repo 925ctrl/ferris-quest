@@ -1,6 +1,8 @@
 import type { EditorView } from '@codemirror/view';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
 
+const AA: Record<string, string> = { '#7d8799': '#929aa9', '#e06c75': '#e37b83' };
+
 type Props = { value: string; onChange: (code: string) => void; onRun: () => void; label: string; help: string };
 
 /**
@@ -19,13 +21,17 @@ export function CodeEditor({ value, onChange, onRun, label, help }: Props) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [{ basicSetup }, { EditorView, keymap }, { indentWithTab }, { rust }, { oneDark }] = await Promise.all([
+      const [{ basicSetup }, { EditorView, keymap }, { indentWithTab }, { rust }, { oneDarkTheme, oneDarkHighlightStyle }, { HighlightStyle, syntaxHighlighting }] = await Promise.all([
         import('codemirror'),
         import('@codemirror/view'),
         import('@codemirror/commands'),
         import('@codemirror/lang-rust'),
         import('@codemirror/theme-one-dark'),
+        import('@codemirror/language'),
       ]);
+      // One Dark with its two low-contrast colors (comments/gutter, names) lightened to meet WCAG AA.
+      const fix = (color?: string) => (color && color in AA ? AA[color] : color);
+      const highlight = HighlightStyle.define(oneDarkHighlightStyle.specs.map((spec) => ({ ...spec, color: fix(spec.color) })));
       if (cancelled || !host.current) return;
       view.current = new EditorView({
         doc: value,
@@ -34,7 +40,9 @@ export function CodeEditor({ value, onChange, onRun, label, help }: Props) {
           keymap.of([{ key: 'Mod-Enter', run: () => (latest.current.onRun(), true) }, indentWithTab]),
           basicSetup,
           rust(),
-          oneDark,
+          oneDarkTheme,
+          EditorView.theme({ '.cm-gutters': { color: AA['#7d8799'] } }, { dark: true }),
+          syntaxHighlighting(highlight),
           EditorView.contentAttributes.of({ 'aria-label': label, 'aria-describedby': `${id}-help` }),
           EditorView.updateListener.of((u) => u.docChanged && latest.current.onChange(u.state.doc.toString())),
         ],

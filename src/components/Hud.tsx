@@ -5,7 +5,7 @@ import { AvatarPicker } from './AvatarPicker.tsx';
 import { Dialog } from './Dialog.tsx';
 import { FerrisSays } from './Ferris.tsx';
 import { Sprite } from './Sprite.tsx';
-import { setProgress, useProgress } from './store.ts';
+import { setProgress, setSoundOn, useProgress, useSoundOn } from './store.ts';
 
 type Props = { locale: Locale; zoneNames: Record<string, string> };
 
@@ -19,6 +19,7 @@ export function badgeLabel(t: ReturnType<typeof useTranslations>, zoneNames: Rec
 export function Hud({ locale, zoneNames }: Props) {
   const t = useTranslations(locale);
   const { progress, ready, storageOk } = useProgress();
+  const soundOn = useSoundOn();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -64,6 +65,10 @@ export function Hud({ locale, zoneNames }: Props) {
         </span>
         <progress max={levelSize} value={intoLevel} aria-label={`${intoLevel} / ${levelSize} XP`} />
       </div>
+      <button type="button" class="sign hud-sound" aria-pressed={soundOn} onClick={() => setSoundOn(!soundOn)} title={t('hud.sound')}>
+        <span aria-hidden="true">{soundOn ? '🔊' : '🔇'}</span>
+        <span class="sr-only">{t('hud.sound')}</span>
+      </button>
       <div class="sign hud-coins">
         <Sprite name="coin" size={18} />
         <span aria-label={t('hud.coins')}>{coins}</span>

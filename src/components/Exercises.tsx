@@ -5,6 +5,7 @@ import {
 } from '../engine/exercises.ts';
 import { useTranslations } from '../i18n/ui.ts';
 import { CodeEditor } from './CodeEditor.tsx';
+import { play } from './sound.ts';
 import { Sprite } from './Sprite.tsx';
 
 type T = ReturnType<typeof useTranslations>;
@@ -92,6 +93,7 @@ function QuizCard({ ex, t, onSolve }: CardProps<'quiz'>) {
     if (picked === null) return;
     setChecked(picked);
     if (picked === ex.answer) onSolve();
+    else play('wrong');
   };
   return (
     <form onSubmit={check}>
@@ -133,6 +135,7 @@ function FillCard({ ex, t, onSolve }: CardProps<'fill'>) {
     const m = checkFill(ex.answers, given);
     setMarks(m);
     if (m.every(Boolean)) onSolve();
+    else play('wrong');
   };
   return (
     <form onSubmit={check}>
@@ -189,6 +192,7 @@ function OrderCard({ ex, t, onSolve }: CardProps<'order'>) {
     const ok = order.map((i) => ex.lines[i]).join('\n') === ex.solution;
     setChecked(ok);
     if (ok) onSolve();
+    else play('wrong');
   };
   return (
     <div>
@@ -266,6 +270,7 @@ function CodeCard({ ex, t, onSolve }: CardProps<'code'>) {
     const result = await runInPlayground(`${code}\n${ex.tests}`, t);
     setRun(result);
     if (result.kind === 'tests' && result.passed) onSolve();
+    else if (result.kind !== 'error') play('wrong'); // a Playground outage is not the player's mistake
   };
 
   const results = run.kind === 'tests' ? run.results : {};

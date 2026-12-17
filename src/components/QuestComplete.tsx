@@ -5,6 +5,7 @@ import { useTranslations, type Locale } from '../i18n/ui.ts';
 import { Dialog } from './Dialog.tsx';
 import { Exercise } from './Exercises.tsx';
 import { badgeLabel } from './Hud.tsx';
+import { play } from './sound.ts';
 import { Sprite } from './Sprite.tsx';
 import { getProgress, setProgress, useProgress } from './store.ts';
 
@@ -34,13 +35,17 @@ export function QuestComplete({ locale, quest, exercises, zoneId, zoneNames, nex
     const result = completeQuest(p, quest, zoneId);
     setProgress(result.progress);
     setReward(result.reward);
+    if (result.reward) play(result.reward.levelUp ? 'levelUp' : 'quest');
   };
 
   // Reads the store's current copy, not this render's: two challenges may be solved before a re-render.
   const solve = (id: string) => {
     const p = solveExercise(getProgress(), id);
     if (exercisesSolved(p, ids) === ids.length) complete(p);
-    else setProgress(p);
+    else {
+      setProgress(p);
+      play('right');
+    }
   };
 
   return (

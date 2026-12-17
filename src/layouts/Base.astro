@@ -27,6 +27,7 @@ const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [
     <link rel="alternate" hreflang={other} href={otherLocalePath(Astro.url.pathname, other)} />
   </head>
   <body>
+    <a class="sign skip-link" href="#main">{t('nav.skip')}</a>
     <header class="hud">
       <nav class="hud-nav">
         <a class="sign" href={`/${locale}/`}>🦀 <span class="hide-sm">Ferris Quest</span><span class="sr-only">{t('nav.map')}</span></a>
@@ -34,7 +35,7 @@ const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [
       </nav>
       <Hud client:load locale={locale} zoneNames={zoneNames} />
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer>
