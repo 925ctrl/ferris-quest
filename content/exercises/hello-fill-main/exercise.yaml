@@ -1,0 +1,14 @@
+kind: fill
+prompt:
+  es: Completa los huecos para que el programa imprima `¡Hola, Rust!`.
+  en: Fill in the gaps so the program prints `¡Hola, Rust!`.
+code: |-
+  ___ main() {
+      ___("¡Hola, Rust!");
+  }
+answers: [fn, println!]
+hints:
+  - es: Todo programa empieza con una función. ¿Qué palabra declara una función?
+    en: Every program starts with a function. Which word declares a function?
+  - es: No olvides el `!` de la macro que imprime.
+    en: Do not forget the `!` of the macro that prints.

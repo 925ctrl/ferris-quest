@@ -2,7 +2,9 @@
 // Nobody reviews the content by hand, so this script is the source of truth:
 //   - every ```rust block in a lesson compiles (and runs without panicking),
 //     unless it is marked as an intentional failure;
-//   - every exercise solution passes its tests, and every starter does NOT;
+//   - every exercise.yaml is valid; every code solution passes its tests, every starter
+//     does NOT, and every #[test] has a goal for the learner; every fill-in and
+//     ordering exercise, once solved, compiles and runs;
 //   - every lesson exists in both languages with the same structure;
 //   - every lesson sits in a zone folder from content/zones.yaml, with at most one boss per zone.
 // Usage: node scripts/verify-content.ts
@@ -12,6 +14,7 @@ import { availableParallelism, tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { promisify } from 'node:util';
 import { parse as parseYaml } from 'yaml';
+import { filledCode, orderedCode, readExercise, testNames, type LoadedExercise } from '../src/lib/exercises.ts';
 
 const run = promisify(execFile);
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -109,13 +112,17 @@ function blockJob(lesson: Lesson, block: Block): Job | null {
   } catch (e) {
     return { label, task: async () => (e as Error).message };
   }
-  if (!mode) return null;
-  const crateType = /\bfn main\s*\(/.test(block.code) ? 'bin' : 'lib';
+  return mode && rustJob(label, block.code, mode);
+}
+
+/** Compiles `code` (as a binary if it has `fn main`, else as a library) and checks it behaves as `mode` says. */
+function rustJob(label: string, code: string, mode: NonNullable<ReturnType<typeof rustMode>>): Job {
+  const crateType = /\bfn main\s*\(/.test(code) ? 'bin' : 'lib';
   return {
     label,
     task: () =>
       inTemp(async (dir) => {
-        const res = await rustc(dir, block.code, ['--crate-type', crateType]);
+        const res = await rustc(dir, code, ['--crate-type', crateType]);
         if (mode.mode === 'compile_fail') {
           if (res.ok) return `expected compile error ${mode.code}, but it compiled`;
           if (!res.stderr.includes(`error[${mode.code}]`)) return `expected error[${mode.code}], got:\n${res.stderr}`;
@@ -130,11 +137,22 @@ function blockJob(lesson: Lesson, block: Block): Job | null {
   };
 }
 
+function exerciseJobs({ id, data, files }: LoadedExercise): Job[] {
+  switch (data.kind) {
+    case 'quiz':
+      return [];
+    case 'fill':
+      return [rustJob(`exercise ${id}: filled-in code runs`, filledCode(data.code, data.answers), { mode: 'run' })];
+    case 'order':
+      return [rustJob(`exercise ${id}: ordered lines run`, orderedCode(data.lines), { mode: 'run' })];
+    case 'code':
+      return codeJobs(id, files!, Object.keys(data.goals));
+  }
+}
+
 // The browser sends `starter|solution + tests` to the Playground as a lib with tests: true.
 // Mirror that exactly here.
-function exerciseJobs(id: string): Job[] {
-  const dir = join(EXERCISES, id);
-  const read = (f: string) => readFile(join(dir, f), 'utf8');
+function codeJobs(id: string, files: { starter: string; solution: string; tests: string }, goals: string[]): Job[] {
   const runTests = (src: string) =>
     inTemp(async (tmp) => {
       const res = await rustc(tmp, src, ['--test']);
@@ -142,18 +160,30 @@ function exerciseJobs(id: string): Job[] {
       const out = await exec(tmp);
       return { compiled: true, passed: out.ok, log: out.out };
     });
+  const tests = testNames(files.tests);
   return [
+    {
+      label: `exercise ${id}: every test has a goal`,
+      task: async () => {
+        if (tests.length === 0) return 'tests.rs has no #[test] functions';
+        const missing = tests.filter((t) => !goals.includes(t));
+        const extra = goals.filter((g) => !tests.includes(g));
+        if (missing.length) return `goals missing for: ${missing.join(', ')}`;
+        if (extra.length) return `goals for tests that do not exist: ${extra.join(', ')}`;
+        return null;
+      },
+    },
     {
       label: `exercise ${id}: solution passes`,
       task: async () => {
-        const r = await runTests(`${await read('solution.rs')}\n${await read('tests.rs')}`);
+        const r = await runTests(`${files.solution}\n${files.tests}`);
         return r.passed ? null : r.compiled ? `tests fail:\n${r.log}` : `does not compile:\n${r.log}`;
       },
     },
     {
       label: `exercise ${id}: starter fails`,
       task: async () => {
-        const r = await runTests(`${await read('starter.rs')}\n${await read('tests.rs')}`);
+        const r = await runTests(`${files.starter}\n${files.tests}`);
         return r.passed ? 'starter already passes the tests: the exercise teaches nothing' : null;
       },
     },
@@ -260,10 +290,15 @@ for (const locale of LOCALES) {
 
 const allExercises = (await readdir(EXERCISES, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
 for (const id of exerciseIds) {
-  const missing = [];
-  for (const f of ['starter.rs', 'solution.rs', 'tests.rs']) if (!(await exists(join(EXERCISES, id, f)))) missing.push(f);
-  if (missing.length) errors.push(`✗ exercise ${id}: missing ${missing.join(', ')}`);
-  else jobs.push(...exerciseJobs(id));
+  if (!(await exists(join(EXERCISES, id, 'exercise.yaml')))) {
+    errors.push(`✗ exercise ${id}: missing exercise.yaml`);
+    continue;
+  }
+  try {
+    jobs.push(...exerciseJobs(await readExercise(ROOT, id)));
+  } catch (e) {
+    errors.push(`✗ ${(e as Error).message}`); // includes a missing starter.rs, solution.rs or tests.rs
+  }
 }
 for (const id of allExercises) if (!exerciseIds.has(id)) errors.push(`✗ exercise ${id}: not used by any lesson`);
 

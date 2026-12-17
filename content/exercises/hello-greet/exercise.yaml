@@ -1,0 +1,18 @@
+kind: code
+prompt:
+  es: Completa la función `greet` para que devuelva un saludo con el nombre que recibe. Por ejemplo, `greet("Ferris")` debe devolver `"Hello, Ferris!"`.
+  en: Complete the `greet` function so it returns a greeting with the name it receives. For example, `greet("Ferris")` must return `"Hello, Ferris!"`.
+goals:
+  greets_ferris:
+    es: '`greet("Ferris")` devuelve `"Hello, Ferris!"`'
+    en: '`greet("Ferris")` returns `"Hello, Ferris!"`'
+  greets_anyone:
+    es: '`greet("Ana")` devuelve `"Hello, Ana!"`'
+    en: '`greet("Ana")` returns `"Hello, Ana!"`'
+hints:
+  - es: Borra la línea con `todo!`. Es solo un marcador que detiene el programa.
+    en: Delete the `todo!` line. It is only a placeholder that stops the program.
+  - es: La macro `format!` funciona como `println!`, pero en vez de imprimir el texto lo devuelve como `String`.
+    en: The `format!` macro works like `println!`, but instead of printing the text it returns it as a `String`.
+  - es: 'Dentro de las llaves de `format!` puedes poner una variable: `format!("Hello, {name}!")`.'
+    en: 'Inside the braces of `format!` you can put a variable: `format!("Hello, {name}!")`.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Qué indica el `!` en `println!`?
+  en: What does the `!` in `println!` mean?
+options:
+  - es: Que `println` es una macro, no una función normal.
+    en: That `println` is a macro, not a normal function.
+  - es: Que el texto se imprime en mayúsculas.
+    en: That the text is printed in capital letters.
+  - es: Que la línea es importante y debe ejecutarse primero.
+    en: That the line is important and must run first.
+answer: 0
+explain:
+  es: El `!` siempre marca una macro. Sin él, Rust busca una función llamada `println`, que no existe.
+  en: The `!` always marks a macro. Without it, Rust looks for a function called `println`, which does not exist.
+hints:
+  - es: Repasa la lista que hay justo debajo del primer ejemplo.
+    en: Look again at the list right below the first example.

@@ -1,39 +1,68 @@
 import { useState } from 'preact/hooks';
-import { completeQuest, type Quest, type Reward } from '../engine/progress.ts';
+import type { ExerciseView } from '../engine/exercises.ts';
+import { completeQuest, exercisesSolved, solveExercise, type Quest, type Reward } from '../engine/progress.ts';
 import { useTranslations, type Locale } from '../i18n/ui.ts';
 import { Dialog } from './Dialog.tsx';
+import { Exercise } from './Exercises.tsx';
 import { badgeLabel } from './Hud.tsx';
 import { Sprite } from './Sprite.tsx';
-import { setProgress, useProgress } from './store.ts';
+import { getProgress, setProgress, useProgress } from './store.ts';
 
-type Props = { locale: Locale; quest: Quest; zoneId: string; zoneNames: Record<string, string>; next: { href: string; title: string } | null; zoneHref: string };
+type Props = {
+  locale: Locale;
+  quest: Quest;
+  exercises: ExerciseView[];
+  zoneId: string;
+  zoneNames: Record<string, string>;
+  next: { href: string; title: string } | null;
+  zoneHref: string;
+};
 
 /**
- * Finishes a lesson and pays its reward. Until milestone 3 wires exercises to it,
- * the player marks the quest done by hand.
+ * The lesson's challenges and its reward. Solving the last challenge completes the quest;
+ * a lesson without challenges (reading only, or a self-marked local project) is completed by hand.
  */
-export function QuestComplete({ locale, quest, zoneId, zoneNames, next, zoneHref }: Props) {
+export function QuestComplete({ locale, quest, exercises, zoneId, zoneNames, next, zoneHref }: Props) {
   const t = useTranslations(locale);
   const { progress, ready } = useProgress();
   const [reward, setReward] = useState<Reward | null>(null);
   const done = Boolean(progress.quests[quest.slug]);
+  const ids = exercises.map((e) => e.id);
+  const solved = exercisesSolved(progress, ids);
 
-  const complete = () => {
-    const result = completeQuest(progress, quest, zoneId);
+  const complete = (p = getProgress()) => {
+    const result = completeQuest(p, quest, zoneId);
     setProgress(result.progress);
     setReward(result.reward);
   };
 
+  // Reads the store's current copy, not this render's: two challenges may be solved before a re-render.
+  const solve = (id: string) => {
+    const p = solveExercise(getProgress(), id);
+    if (exercisesSolved(p, ids) === ids.length) complete(p);
+    else setProgress(p);
+  };
+
   return (
     <div class="quest-complete">
+      {exercises.length > 0 && (
+        <>
+          <h2>{t('ex.title')}</h2>
+          {exercises.map((ex, i) => (
+            <Exercise key={ex.id} ex={ex} n={i + 1} solved={ready && progress.exercises.includes(ex.id)} t={t} onSolve={() => solve(ex.id)} />
+          ))}
+        </>
+      )}
       {done ? (
         <p class="pixel done">
           <Sprite name="star" size={20} /> {t('lesson.completed')}
         </p>
+      ) : exercises.length > 0 ? (
+        <p class="pixel">{t('ex.progress', { n: ready ? solved : 0, total: exercises.length, xp: quest.xp })}</p>
       ) : (
         <>
           <p>{t('lesson.completeNote')}</p>
-          <button type="button" class="sign" onClick={complete} disabled={!ready}>
+          <button type="button" class="sign" onClick={() => complete()} disabled={!ready}>
             {t('lesson.complete')} · +{quest.xp} XP
           </button>
         </>
