@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué no compila una función que crea `let banner = String::from("Hola");` y devuelve `&banner`?'
+  en: 'Why does a function that creates `let banner = String::from("Hi");` and returns `&banner` not compile?'
+options:
+  - es: Porque `banner` se libera al terminar la función y la referencia apuntaría a memoria que ya no existe.
+    en: Because `banner` is dropped when the function ends and the reference would point to memory that no longer exists.
+  - es: Porque las funciones nunca pueden devolver referencias.
+    en: Because functions can never return references.
+  - es: Porque `banner` no es `mut`.
+    en: Because `banner` is not `mut`.
+answer: 0
+explain:
+  es: Una referencia nunca puede vivir más que el valor al que apunta. Las funciones sí pueden devolver referencias, pero solo a datos que viven fuera de ellas.
+  en: A reference can never outlive the value it points to. Functions can return references, but only to data that lives outside them.
+hints:
+  - es: ¿Cuándo sale `banner` de su scope?
+    en: When does `banner` go out of scope?

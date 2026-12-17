@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tras `let a = String::from("pico"); let b = a;`, ¿qué variables se pueden usar?'
+  en: 'After `let a = String::from("pickaxe"); let b = a;`, which variables can be used?'
+options:
+  - es: Las dos, `a` y `b`.
+    en: Both, `a` and `b`.
+  - es: Solo `b`, porque el `String` se movió.
+    en: Only `b`, because the `String` was moved.
+  - es: Solo `a`, porque es la original.
+    en: Only `a`, because it is the original.
+answer: 1
+explain:
+  es: '`String` no es Copy. Al asignarlo, el valor se mueve a `b` y `a` deja de ser válida, para que nunca haya dos dueños de las mismas letras.'
+  en: '`String` is not Copy. Assigning it moves the value into `b` and `a` stops being valid, so there are never two owners of the same letters.'
+hints:
+  - es: Regla 2, un solo dueño a la vez.
+    en: 'Rule 2: one owner at a time.'

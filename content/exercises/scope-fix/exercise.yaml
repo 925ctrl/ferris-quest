@@ -1,0 +1,13 @@
+kind: code
+prompt:
+  es: '`treasure_name` debería devolver el nombre del tesoro, `"Corona de oro"`, pero no compila. Ejecútalo, lee el error y arréglalo.'
+  en: '`treasure_name` should return the treasure''s name, `"Golden crown"`, but it does not compile. Run it, read the error and fix it.'
+goals:
+  finds_the_treasure:
+    es: '`treasure_name()` devuelve `"Corona de oro"`'
+    en: '`treasure_name()` returns `"Corona de oro"`'
+hints:
+  - es: El error dice `cannot find value name in this scope`. ¿Dónde termina el scope de `name`?
+    en: The error says `cannot find value name in this scope`. Where does the scope of `name` end?
+  - es: Quita las llaves del bloque interior, para que `name` siga viva al final de la función.
+    en: Remove the braces of the inner block, so `name` is still alive at the end of the function.

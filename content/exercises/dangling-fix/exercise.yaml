@@ -1,0 +1,16 @@
+kind: code
+prompt:
+  es: '`new_title` debería crear un título como `"Sir Ferris"`, pero intenta devolver una referencia a una variable local y no compila. Arréglalo devolviendo el valor.'
+  en: '`new_title` should create a title such as `"Sir Ferris"`, but it tries to return a reference to a local variable and does not compile. Fix it by returning the value.'
+goals:
+  titles_ferris:
+    es: '`new_title("Ferris")` devuelve `"Sir Ferris"`'
+    en: '`new_title("Ferris")` returns `"Sir Ferris"`'
+  titles_ana:
+    es: '`new_title("Ana")` devuelve `"Sir Ana"`'
+    en: '`new_title("Ana")` returns `"Sir Ana"`'
+hints:
+  - es: 'Si la función crea el texto, tiene que devolver un `String`, no un `&str`: cambia el tipo de retorno.'
+    en: 'If the function creates the text, it has to return a `String`, not a `&str`: change the return type.'
+  - es: 'Después devuelve `titled` sin `&`.'
+    en: 'Then return `titled` without `&`.'

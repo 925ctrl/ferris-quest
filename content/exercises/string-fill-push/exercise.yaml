@@ -1,0 +1,17 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para que el programa imprima `Ferris!`.'
+  en: 'Fill in the gaps so the program prints `Ferris!`.'
+code: |-
+  fn main() {
+      let mut name = String::___("Fer");
+      name.___("ris");
+      name.push('!');
+      println!("{name}");
+  }
+answers: [from, push_str]
+hints:
+  - es: '`String::...("texto")` crea un `String` a partir de un texto entre comillas.'
+    en: '`String::...("text")` creates a `String` from a text in quotes.'
+  - es: '`push` añade un `char`. ¿Qué método añade un texto entero?'
+    en: '`push` adds a `char`. Which method adds a whole text?'

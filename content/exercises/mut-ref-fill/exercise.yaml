@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para que `drink` sume 25 a la vida y el programa imprima `HP: 75`.'
+  en: 'Fill in the gaps so `drink` adds 25 to the health and the program prints `HP: 75`.'
+code: |-
+  fn drink(hp: ___) {
+      ___hp += 25;
+  }
+
+  fn main() {
+      let mut hp = 50;
+      drink(&mut hp);
+      println!("HP: {hp}");
+  }
+answers: ['&mut i32', '*']
+hints:
+  - es: El parámetro es una referencia mutable a un `i32`.
+    en: The parameter is a mutable reference to an `i32`.
+  - es: Para cambiar el número al que apunta la referencia, hay que desreferenciarla.
+    en: To change the number the reference points to, you have to dereference it.

@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Escribe `level_up(level, title)`: suma 1 al nivel y añade `"★"` al final del título, los dos a través de referencias mutables.'
+  en: 'Write `level_up(level, title)`: add 1 to the level and append `"★"` to the end of the title, both through mutable references.'
+goals:
+  raises_level:
+    es: Un nivel 4 pasa a nivel 5
+    en: A level 4 becomes level 5
+  adds_star:
+    es: El título `"Aprendiz"` pasa a ser `"Aprendiz★"`
+    en: The title `"Aprendiz"` becomes `"Aprendiz★"`
+  twice:
+    es: Subir dos veces desde nivel 1 da nivel 3 y `"Novato★★"`
+    en: Levelling up twice from level 1 gives level 3 and `"Novato★★"`
+hints:
+  - es: 'Para cambiar el número usa `*`: `*level += 1;`'
+    en: 'To change the number use `*`: `*level += 1;`'
+  - es: 'Con el `String` basta llamar al método: `title.push(''★'');` o `title.push_str("★");`'
+    en: 'With the `String` you just call the method: `title.push(''★'');` or `title.push_str("★");`'

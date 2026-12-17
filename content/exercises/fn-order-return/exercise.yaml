@@ -1,0 +1,16 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: `forge` crea un `String` y lo devuelve, y `main` lo recibe y lo imprime.'
+  en: 'Put the lines in order: `forge` creates a `String` and returns it, and `main` receives it and prints it.'
+lines:
+  - fn forge() -> String {
+  - '    let blade = String::from("Hoja");'
+  - '    blade'
+  - '}'
+  - fn main() {
+  - '    let item = forge();'
+  - '    println!("{item}");'
+  - '}'
+hints:
+  - es: La función `forge` va antes que `main`, y su última línea es el valor que devuelve, sin `;`.
+    en: The `forge` function comes before `main`, and its last line is the value it returns, without `;`.

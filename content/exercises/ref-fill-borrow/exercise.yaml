@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para que `name` se preste a `greet` y se pueda seguir usando después.'
+  en: 'Fill in the gaps so `name` is lent to `greet` and can still be used afterwards.'
+code: |-
+  fn greet(who: ___) {
+      println!("Hola, {who}");
+  }
+
+  fn main() {
+      let name = String::from("Ferris");
+      greet(___);
+      println!("{name} sigue aquí");
+  }
+answers: ['&str', '&name']
+hints:
+  - es: Las funciones que solo leen un texto reciben el tipo de texto prestado.
+    en: Functions that only read a text take the borrowed text type.
+  - es: Para prestar `name`, pon `&` delante.
+    en: To lend `name`, put `&` in front of it.

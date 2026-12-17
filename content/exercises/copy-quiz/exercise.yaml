@@ -1,0 +1,20 @@
+kind: quiz
+prompt:
+  es: ¿Cuál de estos tipos NO es Copy?
+  en: Which of these types is NOT Copy?
+options:
+  - es: '`(i32, bool)`'
+    en: '`(i32, bool)`'
+  - es: '`char`'
+    en: '`char`'
+  - es: '`String`'
+    en: '`String`'
+  - es: '`[u8; 4]`'
+    en: '`[u8; 4]`'
+answer: 2
+explain:
+  es: '`String` guarda sus letras en el heap, así que al asignarlo se mueve. Los demás son de tamaño fijo y viven enteros en el stack.'
+  en: '`String` keeps its letters on the heap, so assigning it moves it. The others have a fixed size and live entirely on the stack.'
+hints:
+  - es: Los tipos Copy no tienen datos en el heap.
+    en: Copy types have no data on the heap.

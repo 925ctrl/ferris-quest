@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Escribe `count_vowels(text)`: cuenta cuántas vocales minúsculas sin tilde (`a`, `e`, `i`, `o`, `u`) tiene el texto prestado.'
+  en: 'Write `count_vowels(text)`: count how many lowercase vowels without accents (`a`, `e`, `i`, `o`, `u`) the borrowed text has.'
+goals:
+  counts_ferris:
+    es: '`count_vowels("ferris")` devuelve `2`'
+    en: '`count_vowels("ferris")` returns `2`'
+  no_vowels:
+    es: '`count_vowels("rhythm")` y `count_vowels("")` devuelven `0`'
+    en: '`count_vowels("rhythm")` and `count_vowels("")` return `0`'
+  string_still_usable:
+    es: Funciona con un `String` prestado, que se puede seguir usando después
+    en: It works with a borrowed `String`, which can still be used afterwards
+hints:
+  - es: 'Recorre el texto con `for c in text.chars()` y lleva la cuenta en una variable `mut`.'
+    en: 'Go through the text with `for c in text.chars()` and keep the count in a `mut` variable.'
+  - es: "Un `char` se escribe entre comillas simples: `c == 'a' || c == 'e' || ...`"
+    en: "A `char` is written in single quotes: `c == 'a' || c == 'e' || ...`"

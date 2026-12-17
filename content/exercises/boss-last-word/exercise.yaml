@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `last_word(text)`: devuelve la última palabra del texto como slice (todo lo que hay después del último espacio). Si no hay espacios, devuelve el texto entero.'
+  en: 'Write `last_word(text)`: return the last word of the text as a slice (everything after the last space). If there are no spaces, return the whole text.'
+goals:
+  last_of_many:
+    es: '`last_word("el bosque encantado")` devuelve `"encantado"`'
+    en: '`last_word("el bosque encantado")` returns `"encantado"`'
+  single_word:
+    es: '`last_word("Ent")` devuelve `"Ent"`'
+    en: '`last_word("Ent")` returns `"Ent"`'
+  non_ascii:
+    es: '`last_word("feliz año")` devuelve `"año"`'
+    en: '`last_word("feliz año")` returns `"año"`'
+  slice_of_string:
+    es: Funciona con un `String` prestado
+    en: It works with a borrowed `String`
+hints:
+  - es: 'Guarda en una variable `mut start = 0` dónde empieza la última palabra vista.'
+    en: 'Keep in a `mut start = 0` variable where the last word seen begins.'
+  - es: "Recorre con `for (i, c) in text.char_indices()` y, cada vez que `c == ' '`, haz `start = i + 1`."
+    en: "Loop with `for (i, c) in text.char_indices()` and, every time `c == ' '`, set `start = i + 1`."
+  - es: 'Al terminar el bucle, devuelve `&text[start..]`.'
+    en: 'When the loop ends, return `&text[start..]`.'
