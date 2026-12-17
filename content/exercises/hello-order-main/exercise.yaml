@@ -1,0 +1,12 @@
+kind: order
+prompt:
+  es: Ordena las líneas para formar un programa que imprima dos saludos.
+  en: Put the lines in order to build a program that prints two greetings.
+lines:
+  - fn main() {
+  - '    println!("¡Hola!");'
+  - '    println!("Soy Ferris.");'
+  - '}'
+hints:
+  - es: El programa empieza declarando la función `main` y termina cerrando su llave.
+    en: The program starts by declaring the `main` function and ends by closing its brace.

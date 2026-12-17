@@ -42,6 +42,12 @@ function load() {
   });
 }
 
+/** The latest progress, including changes made since this component last rendered. */
+export function getProgress(): Progress {
+  load();
+  return current;
+}
+
 export function setProgress(next: Progress) {
   current = next;
   try {

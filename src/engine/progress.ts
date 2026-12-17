@@ -1,9 +1,9 @@
-// The player's progress: pure data and rules, no browser APIs (see components/useProgress.ts).
+// The player's progress: pure data and rules, no browser APIs (see components/store.ts).
 // Stored in localStorage and exported/imported as JSON, so the shape is versioned:
 // bump VERSION and add a step to `migrate` whenever it changes.
 import { isAvatarId, type AvatarId } from './sprites.ts';
 
-export const VERSION = 1;
+export const VERSION = 2;
 
 export type QuestRecord = { xp: number; coins: number; at: string };
 
@@ -13,10 +13,12 @@ export type Progress = {
   /** Finished lessons by locale-independent slug, e.g. "01-starter-village/03-hello-world". */
   quests: Record<string, QuestRecord>;
   badges: string[];
+  /** Solved exercises by id (content/exercises/<id>). A quest with exercises completes once all are solved. */
+  exercises: string[];
 };
 
 export function emptyProgress(): Progress {
-  return { version: VERSION, avatar: null, quests: {}, badges: [] };
+  return { version: VERSION, avatar: null, quests: {}, badges: [], exercises: [] };
 }
 
 /** A lesson as the engine sees it: enough to reward it and place it on the map. */
@@ -63,6 +65,15 @@ export function completeQuest(p: Progress, quest: Quest, zoneId: string, now = n
   return { progress, reward: { xp: quest.xp, coins, levelUp: after > before ? after : null, badges: newBadges } };
 }
 
+export function solveExercise(p: Progress, id: string): Progress {
+  return p.exercises.includes(id) ? p : { ...p, exercises: [...p.exercises, id] };
+}
+
+/** How many of a lesson's exercises are solved. */
+export function exercisesSolved(p: Progress, ids: string[]): number {
+  return ids.filter((id) => p.exercises.includes(id)).length;
+}
+
 export type ZoneState = 'done' | 'current' | 'fog' | 'soon';
 
 /**
@@ -99,11 +110,14 @@ export function nextQuest<Q extends Quest>(p: Progress, quests: Q[]): Q | null {
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isCount = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 1_000_000;
 const SLUG = /^[a-z0-9-]+\/[a-z0-9-]+$/;
-const BADGE = /^[a-z0-9-]+$/;
+const ID = /^[a-z0-9-]+$/;
 
-/** Upgrades older saves to the current shape. Version 1 is the first, so there is nothing to upgrade yet. */
+/** Upgrades older saves to the current shape, one version at a time. */
 function migrate(raw: Record<string, unknown>): Record<string, unknown> {
-  return raw;
+  let data = raw;
+  // v1 → v2: solved exercises are tracked.
+  if (data.version === 1) data = { ...data, version: 2, exercises: [] };
+  return data;
 }
 
 export class ProgressError extends Error {}
@@ -131,9 +145,11 @@ export function parseProgress(text: string): Progress {
     quests[slug] = { xp: q.xp, coins: q.coins, at: q.at };
   }
 
-  if (!Array.isArray(data.badges) || !data.badges.every((b) => typeof b === 'string' && BADGE.test(b))) throw new ProgressError('bad badges');
+  const ids = (v: unknown): v is string[] => Array.isArray(v) && v.every((b) => typeof b === 'string' && ID.test(b));
+  if (!ids(data.badges)) throw new ProgressError('bad badges');
+  if (!ids(data.exercises)) throw new ProgressError('bad exercises');
 
-  return { version: VERSION, avatar, quests, badges: [...new Set(data.badges as string[])] };
+  return { version: VERSION, avatar, quests, badges: [...new Set(data.badges)], exercises: [...new Set(data.exercises)] };
 }
 
 export function serializeProgress(p: Progress): string {

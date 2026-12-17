@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  completeQuest, emptyProgress, levelFor, nextQuest, parseProgress, ProgressError, serializeProgress, totals, zoneStates, type Quest,
+  completeQuest, emptyProgress, exercisesSolved, levelFor, nextQuest, parseProgress, ProgressError, serializeProgress, solveExercise, totals, zoneStates, type Quest,
 } from '../src/engine/progress.ts';
 
 const q = (slug: string, zone: number, boss = false, xp = 50): Quest => ({ slug, zone, xp, boss });
@@ -66,4 +66,21 @@ test('malformed or hostile saves are rejected', () => {
     JSON.stringify({ ...ok, badges: ['<script>'] }),
   ];
   for (const text of bad) assert.throws(() => parseProgress(text), ProgressError, text);
+});
+
+test('version 1 saves gain an empty list of solved exercises', () => {
+  const v1 = { version: 1, avatar: 'moss', quests: { '01-a/01-x': { xp: 50, coins: 5, at: '2026-01-01T00:00:00.000Z' } }, badges: ['first-quest'] };
+  const p = parseProgress(JSON.stringify(v1));
+  assert.equal(p.version, 2);
+  assert.deepEqual(p.exercises, []);
+  assert.deepEqual(p.quests, v1.quests);
+});
+
+test('solving exercises is idempotent and counted per lesson', () => {
+  let p = solveExercise(emptyProgress(), 'a');
+  assert.equal(solveExercise(p, 'a'), p);
+  p = solveExercise(p, 'b');
+  assert.equal(exercisesSolved(p, ['a', 'b', 'c']), 2);
+  assert.deepEqual(parseProgress(serializeProgress(p)).exercises, ['a', 'b']);
+  assert.throws(() => parseProgress(JSON.stringify({ ...p, exercises: ['../x'] })), ProgressError);
 });

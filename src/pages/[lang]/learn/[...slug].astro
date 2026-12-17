@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { QuestComplete } from '../../../components/QuestComplete.tsx';
 import { locales, useTranslations, type Locale } from '../../../i18n/ui';
+import { exerciseView, readExercise } from '../../../lib/exercises';
 import { lessonLocale, lessonSlug } from '../../../lib/lessons';
 import { loadWorld } from '../../../lib/world';
 
@@ -24,6 +25,7 @@ const { lesson, zone, quest, next } = Astro.props;
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 const { Content } = await render(lesson);
+const exercises = await Promise.all(lesson.data.exercises.map(async (id) => exerciseView(await readExercise(process.cwd(), id), locale)));
 const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [z.id, z.data.name[locale]]));
 ---
 
@@ -37,6 +39,7 @@ const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [
       client:load
       locale={locale}
       quest={{ slug: quest.slug, zone: quest.zone, xp: quest.xp, boss: quest.boss }}
+      exercises={exercises}
       zoneId={zone.id}
       zoneNames={zoneNames}
       next={next && { href: next.href, title: next.title }}

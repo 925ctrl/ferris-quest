@@ -4,7 +4,7 @@ summary: "Tu primer programa en Rust y la macro println!."
 zone: 1
 order: 3
 xp: 50
-exercises: [hello-greet]
+exercises: [hello-macro-quiz, hello-fill-main, hello-order-main, hello-greet]
 ---
 
 Todo programa de Rust que se puede ejecutar empieza en una función llamada `main`. Cuando lo ejecutas, Rust busca `main` y ejecuta lo que hay dentro, línea por línea.
@@ -33,4 +33,4 @@ El compilador dice `cannot find function println` ("no encuentro la función pri
 
 ## Misión
 
-Completa la función `greet` para que devuelva un saludo con el nombre que recibe. Por ejemplo, `greet("Ferris")` debe devolver `"Hello, Ferris!"`.
+Pon a prueba lo que has aprendido con los retos de abajo. El último es código de verdad: se ejecuta en el Rust Playground y la misión se completa cuando pasan todos los objetivos.
