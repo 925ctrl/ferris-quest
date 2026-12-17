@@ -1,0 +1,16 @@
+kind: code
+prompt:
+  es: 'Escribe `battle_cry(name)`: devuelve el nombre en mayúsculas seguido de `"!!!"`. Por ejemplo, `battle_cry("Ferris")` devuelve `"FERRIS!!!"`.'
+  en: 'Write `battle_cry(name)`: it returns the name in capitals followed by `"!!!"`. For example, `battle_cry("Ferris")` returns `"FERRIS!!!"`.'
+goals:
+  shouts_ferris:
+    es: '`battle_cry("Ferris")` devuelve `"FERRIS!!!"`'
+    en: '`battle_cry("Ferris")` returns `"FERRIS!!!"`'
+  shouts_empty:
+    es: '`battle_cry("")` devuelve `"!!!"`'
+    en: '`battle_cry("")` returns `"!!!"`'
+hints:
+  - es: '`to_uppercase()` devuelve un `String` nuevo en mayúsculas.'
+    en: '`to_uppercase()` returns a new `String` in capitals.'
+  - es: 'Guárdalo en una variable `mut` y añádele `"!!!"` con `push_str`.'
+    en: 'Store it in a `mut` variable and add `"!!!"` with `push_str`.'

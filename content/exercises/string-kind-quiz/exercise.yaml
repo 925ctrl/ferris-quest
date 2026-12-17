@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿De qué tipo es `"Ferris"`, escrito así, entre comillas?'
+  en: 'What type is `"Ferris"`, written like that, in quotes?'
+options:
+  - es: '`String`'
+    en: '`String`'
+  - es: '`char`'
+    en: '`char`'
+  - es: '`&str`'
+    en: '`&str`'
+answer: 2
+explain:
+  es: 'Un texto entre comillas es un `&str`: fijo, no puede crecer. Para tener un `String` hay que crearlo, por ejemplo con `String::from("Ferris")`.'
+  en: 'A text in quotes is a `&str`: fixed, it cannot grow. To get a `String` you have to create one, for example with `String::from("Ferris")`.'
+hints:
+  - es: '`char` es una sola letra, entre comillas simples: `''F''`.'
+    en: '`char` is a single letter, in single quotes: `''F''`.'

@@ -1,0 +1,16 @@
+kind: code
+prompt:
+  es: '`enchant` recibe un arma, le añade `" +1"` y debe devolverla para que quien llama la recupere. Completa la función.'
+  en: '`enchant` receives a weapon, adds `" +1"` to it and must give it back so the caller gets it again. Complete the function.'
+goals:
+  enchants_sword:
+    es: '`enchant(String::from("Espada"))` devuelve `"Espada +1"`'
+    en: '`enchant(String::from("Espada"))` returns `"Espada +1"`'
+  enchants_twice:
+    es: Encantar dos veces da `"Arco +1 +1"`
+    en: Enchanting twice gives `"Arco +1 +1"`
+hints:
+  - es: Para cambiar el parámetro, pon `mut` delante de él en la firma; luego llama a `push_str`.
+    en: To change the parameter, put `mut` in front of it in the signature; then call `push_str`.
+  - es: La última línea de la función, sin `;`, devuelve el `String` a quien llamó.
+    en: The last line of the function, without `;`, gives the `String` back to the caller.

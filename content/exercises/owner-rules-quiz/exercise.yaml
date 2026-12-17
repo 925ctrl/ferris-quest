@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Cuál de estas frases NO es una de las tres reglas del ownership?
+  en: Which of these sentences is NOT one of the three ownership rules?
+options:
+  - es: Cada valor tiene un dueño.
+    en: Each value has an owner.
+  - es: Un valor puede tener varios dueños si todos son `mut`.
+    en: A value can have several owners if they are all `mut`.
+  - es: Cuando el dueño sale de su scope, el valor se libera.
+    en: When the owner goes out of scope, the value is dropped.
+answer: 1
+explain:
+  es: 'La regla 2 dice lo contrario: un valor solo puede tener un dueño a la vez, sea `mut` o no.'
+  en: 'Rule 2 says the opposite: a value can only have one owner at a time, `mut` or not.'
+hints:
+  - es: Repasa la lista numerada del principio de la misión.
+    en: Read the numbered list at the start of the quest again.

@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `add_item(bag, item)`, que añade un objeto a la mochila separándolo con `", "`, y `count_items(bag)`, que cuenta los objetos. Una mochila vacía es `""`.'
+  en: 'Write `add_item(bag, item)`, which adds an item to the bag separated by `", "`, and `count_items(bag)`, which counts the items. An empty bag is `""`.'
+goals:
+  first_item_alone:
+    es: Añadir `"espada"` a una mochila vacía deja `"espada"`
+    en: Adding `"espada"` to an empty bag leaves `"espada"`
+  items_separated:
+    es: 'Añadir `"espada"`, `"escudo"` y `"poción"` deja `"espada, escudo, poción"`'
+    en: 'Adding `"espada"`, `"escudo"` and `"poción"` leaves `"espada, escudo, poción"`'
+  counts_empty:
+    es: '`count_items("")` devuelve `0`'
+    en: '`count_items("")` returns `0`'
+  counts_items:
+    es: '`count_items("espada")` devuelve `1` y `count_items("espada, escudo, poción")` devuelve `3`'
+    en: '`count_items("espada")` returns `1` and `count_items("espada, escudo, poción")` returns `3`'
+  bag_still_owned:
+    es: La mochila se puede seguir usando después de contar
+    en: The bag can still be used after counting
+hints:
+  - es: 'En `add_item`: si `bag.is_empty()` es falso, primero `bag.push_str(", ")`; después siempre `bag.push_str(item)`.'
+    en: 'In `add_item`: if `bag.is_empty()` is false, first `bag.push_str(", ")`; then always `bag.push_str(item)`.'
+  - es: 'En `count_items`: si está vacía, devuelve `0` con `return`. Si no, cuenta las comas con `for c in bag.chars()`.'
+    en: 'In `count_items`: if it is empty, return `0` with `return`. Otherwise count the commas with `for c in bag.chars()`.'
+  - es: Hay una coma menos que objetos, así que el resultado es las comas más 1.
+    en: There is one comma fewer than items, so the result is the commas plus 1.

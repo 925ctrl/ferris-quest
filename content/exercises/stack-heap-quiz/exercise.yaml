@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Dónde se guardan las letras de `String::from("Ferris")`?'
+  en: 'Where are the letters of `String::from("Ferris")` stored?'
+options:
+  - es: En el stack, porque es un texto corto.
+    en: On the stack, because it is a short text.
+  - es: En el heap, porque un `String` puede crecer.
+    en: On the heap, because a `String` can grow.
+  - es: En ninguna parte hasta que se imprimen.
+    en: Nowhere until they are printed.
+answer: 1
+explain:
+  es: Un `String` puede crecer, así que su tamaño no se conoce al compilar. Sus letras van al heap y en el stack queda un puntero, la longitud y la capacidad.
+  en: A `String` can grow, so its size is not known at compile time. Its letters go on the heap, and the stack keeps a pointer, the length and the capacity.
+hints:
+  - es: El stack solo admite datos cuyo tamaño se conoce al compilar.
+    en: The stack only takes data whose size is known at compile time.

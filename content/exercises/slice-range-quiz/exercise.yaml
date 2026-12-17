@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Si `let s = String::from("cangrejo");`, ¿qué es `&s[1..4]`?'
+  en: 'If `let s = String::from("cangrejo");`, what is `&s[1..4]`?'
+options:
+  - es: '`"cang"`'
+    en: '`"cang"`'
+  - es: '`"ang"`'
+    en: '`"ang"`'
+  - es: '`"angr"`'
+    en: '`"angr"`'
+answer: 1
+explain:
+  es: 'El rango empieza en la posición 1 (la `a`, porque se cuenta desde 0) y el final, la 4, no se incluye: posiciones 1, 2 y 3.'
+  en: 'The range starts at position 1 (the `a`, because counting starts at 0) and the end, 4, is not included: positions 1, 2 and 3.'
+hints:
+  - es: Las posiciones empiezan en 0 y el final del rango no se incluye.
+    en: Positions start at 0 and the end of the range is not included.

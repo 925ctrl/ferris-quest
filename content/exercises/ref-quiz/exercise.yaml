@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué hace `count_letters(&spell)` con el `String` de `spell`?'
+  en: 'What does `count_letters(&spell)` do with the `String` in `spell`?'
+options:
+  - es: Lo mueve a la función.
+    en: It moves it into the function.
+  - es: Lo clona.
+    en: It clones it.
+  - es: Lo presta; `spell` sigue siendo la dueña y se puede usar después.
+    en: It lends it; `spell` is still the owner and can be used afterwards.
+answer: 2
+explain:
+  es: '`&spell` crea una referencia: la función toma prestado el valor sin ser su dueña, así que no lo libera al terminar.'
+  en: '`&spell` creates a reference: the function borrows the value without owning it, so it does not drop it when it ends.'
+hints:
+  - es: El `&` significa "prestado".
+    en: The `&` means "borrowed".

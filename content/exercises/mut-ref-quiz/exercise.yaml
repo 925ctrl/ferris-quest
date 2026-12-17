@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Cuál de estas combinaciones de préstamos puede existir a la vez sobre el mismo valor?
+  en: Which of these combinations of borrows can exist at the same time on the same value?
+options:
+  - es: Dos `&mut`.
+    en: Two `&mut`.
+  - es: Un `&` y un `&mut`.
+    en: One `&` and one `&mut`.
+  - es: Tres `&`.
+    en: Three `&`.
+answer: 2
+explain:
+  es: 'La regla de oro: muchas referencias de solo lectura, o una única `&mut`, nunca las dos cosas.'
+  en: 'The golden rule: many read-only references, or a single `&mut`, never both.'
+hints:
+  - es: Un escritor o muchos lectores.
+    en: One writer or many readers.

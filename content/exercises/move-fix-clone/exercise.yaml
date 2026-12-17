@@ -1,0 +1,13 @@
+kind: code
+prompt:
+  es: '`twin_potions` debería devolver dos pociones iguales en una tupla, pero no compila: usa un valor ya movido. Arréglalo sin cambiar lo que devuelve.'
+  en: '`twin_potions` should return two equal potions in a tuple, but it does not compile: it uses a moved value. Fix it without changing what it returns.'
+goals:
+  two_potions:
+    es: '`twin_potions()` devuelve `("Poción", "Poción")`'
+    en: '`twin_potions()` returns `("Poción", "Poción")`'
+hints:
+  - es: 'El error es `use of moved value: potion`. ¿En qué línea se movió?'
+    en: 'The error is `use of moved value: potion`. On which line was it moved?'
+  - es: 'Haz una copia de verdad: `let copy = potion.clone();`'
+    en: 'Make a real copy: `let copy = potion.clone();`'

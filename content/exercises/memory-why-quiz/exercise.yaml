@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Cómo libera Rust la memoria que un programa ya no usa?
+  en: How does Rust free the memory a program no longer uses?
+options:
+  - es: Con un recolector de basura que se ejecuta de vez en cuando.
+    en: With a garbage collector that runs every now and then.
+  - es: El programador la libera a mano, como en C.
+    en: The programmer frees it by hand, as in C.
+  - es: Con las reglas del ownership, que el compilador comprueba antes de ejecutar.
+    en: With the ownership rules, which the compiler checks before running.
+answer: 2
+explain:
+  es: Rust no tiene recolector de basura ni te obliga a liberar a mano. El compilador comprueba las reglas del ownership y la memoria se libera sola en el momento justo.
+  en: Rust has no garbage collector and does not make you free memory by hand. The compiler checks the ownership rules and memory is freed on its own at the right moment.
+hints:
+  - es: Repasa la sección "El problema de la memoria".
+    en: Read the "The memory problem" section again.

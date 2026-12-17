@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿En qué momento se libera el `String` de `gem` en `{ let gem = String::from("rubí"); println!("{gem}"); }`?'
+  en: 'When is the `String` in `gem` freed in `{ let gem = String::from("ruby"); println!("{gem}"); }`?'
+options:
+  - es: Al terminar `println!`.
+    en: When `println!` finishes.
+  - es: En la llave `}` que cierra el bloque.
+    en: At the `}` that closes the block.
+  - es: Cuando termina el programa.
+    en: When the program ends.
+answer: 1
+explain:
+  es: El scope de `gem` termina en la `}` de su bloque. Ahí Rust llama a `drop` y libera la memoria.
+  en: The scope of `gem` ends at the `}` of its block. There Rust calls `drop` and frees the memory.
+hints:
+  - es: 'Regla 3: el valor se libera cuando su dueño sale del scope.'
+    en: 'Rule 3: the value is dropped when its owner goes out of scope.'

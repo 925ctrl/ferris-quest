@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `sum` recibe un slice de `i32` y `main` le pasa solo los tres primeros valores. Debe imprimir `6`.'
+  en: 'Fill in the gaps: `sum` takes a slice of `i32` and `main` passes it only the first three values. It must print `6`.'
+code: |-
+  fn sum(values: ___) -> i32 {
+      let mut total = 0;
+      for v in values {
+          total += v;
+      }
+      total
+  }
+
+  fn main() {
+      let dice = [1, 2, 3, 4, 5];
+      println!("{}", sum(&dice[___]));
+  }
+answers: ['&[i32]', '..3']
+hints:
+  - es: El tipo de un slice de `i32` es como un array prestado sin longitud.
+    en: The type of an `i32` slice looks like a borrowed array without a length.
+  - es: 'Un rango que empieza al principio puede omitir el primer número: `..n`.'
+    en: 'A range that starts at the beginning can leave out the first number: `..n`.'

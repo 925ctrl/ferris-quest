@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `first_word(text)`: devuelve la primera palabra del texto como slice (todo lo que hay antes del primer espacio). Si no hay espacios, devuelve el texto entero.'
+  en: 'Write `first_word(text)`: return the first word of the text as a slice (everything before the first space). If there are no spaces, return the whole text.'
+goals:
+  first_of_many:
+    es: '`first_word("hola mundo cruel")` devuelve `"hola"`'
+    en: '`first_word("hola mundo cruel")` returns `"hola"`'
+  single_word:
+    es: '`first_word("Ferris")` devuelve `"Ferris"`'
+    en: '`first_word("Ferris")` returns `"Ferris"`'
+  non_ascii:
+    es: '`first_word("año nuevo")` devuelve `"año"` (la `ñ` ocupa 2 bytes)'
+    en: '`first_word("año nuevo")` returns `"año"` (the `ñ` takes 2 bytes)'
+hints:
+  - es: 'Recorre el texto con `for (i, c) in text.char_indices()`.'
+    en: 'Go through the text with `for (i, c) in text.char_indices()`.'
+  - es: "Cuando encuentres `' '`, devuelve `&text[..i]` con `return`."
+    en: "When you find `' '`, return `&text[..i]` with `return`."
+  - es: Si el bucle termina sin encontrar espacios, devuelve `text`.
+    en: If the loop ends without finding any space, return `text`.

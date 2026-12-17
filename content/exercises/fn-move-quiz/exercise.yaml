@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`fn equip(item: String)` recibe un `String`. Después de `equip(shield);`, ¿se puede usar `shield`?'
+  en: '`fn equip(item: String)` takes a `String`. After `equip(shield);`, can `shield` be used?'
+options:
+  - es: Sí, las funciones nunca se quedan con los valores.
+    en: Yes, functions never keep values.
+  - es: No, el `String` se movió al parámetro `item` y se liberó al terminar `equip`.
+    en: No, the `String` moved into the parameter `item` and was dropped when `equip` ended.
+  - es: Sí, pero solo para leerlo.
+    en: Yes, but only to read it.
+answer: 1
+explain:
+  es: Pasar un valor a una función funciona como asignarlo. Un `String` se mueve al parámetro, y cuando la función termina, el parámetro sale de su scope.
+  en: Passing a value to a function works like assigning it. A `String` moves into the parameter, and when the function ends the parameter goes out of scope.
+hints:
+  - es: Mira el primer ejemplo de la misión.
+    en: Look at the first example of the quest.
