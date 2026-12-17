@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: Quieres compilar tu proyecto y ejecutarlo enseguida. ¿Qué comando usas?
+  en: You want to build your project and run it right away. Which command do you use?
+options:
+  - es: '`cargo check`'
+    en: '`cargo check`'
+  - es: '`cargo run`'
+    en: '`cargo run`'
+  - es: '`cargo new`'
+    en: '`cargo new`'
+answer: 1
+explain:
+  es: '`cargo run` compila si hace falta y después ejecuta. `cargo check` solo comprueba, y `cargo new` crea un proyecto.'
+  en: '`cargo run` builds if needed and then runs. `cargo check` only checks, and `cargo new` creates a project.'
+hints:
+  - es: Mira la tabla de comandos.
+    en: Look at the table of commands.

@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `count_even(limit)`: cuenta cuántos números pares hay entre 1 y `limit`, ambos incluidos. Por ejemplo, entre 1 y 10 hay 5 (2, 4, 6, 8 y 10).'
+  en: 'Write `count_even(limit)`: count how many even numbers there are between 1 and `limit`, both included. For example, between 1 and 10 there are 5 (2, 4, 6, 8 and 10).'
+goals:
+  up_to_ten:
+    es: '`count_even(10)` devuelve `5`'
+    en: '`count_even(10)` returns `5`'
+  odd_limit:
+    es: '`count_even(7)` devuelve `3`'
+    en: '`count_even(7)` returns `3`'
+  nothing_below_two:
+    es: '`count_even(1)` y `count_even(0)` devuelven `0`'
+    en: '`count_even(1)` and `count_even(0)` return `0`'
+hints:
+  - es: 'Recorre el rango con `for n in 1..=limit`. Ojo con el `=`: `limit` también cuenta.'
+    en: 'Go through the range with `for n in 1..=limit`. Mind the `=`: `limit` counts too.'
+  - es: Un número es par si `n % 2 == 0`.
+    en: A number is even if `n % 2 == 0`.
+  - es: Usa un contador `mut` que empiece en 0 y súmale 1 cada vez que encuentres un par.
+    en: Use a `mut` counter that starts at 0 and add 1 to it every time you find an even number.

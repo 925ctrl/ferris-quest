@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: Compilaste `main.rs` y luego cambiaste el texto de `println!`. ¿Qué tienes que hacer para ver el texto nuevo?
+  en: You compiled `main.rs` and then changed the text in `println!`. What do you have to do to see the new text?
+options:
+  - es: Ejecutar `./main` otra vez; el cambio aparece solo.
+    en: Run `./main` again; the change shows up by itself.
+  - es: Compilar otra vez con `rustc main.rs` y después ejecutar `./main`.
+    en: Compile again with `rustc main.rs` and then run `./main`.
+  - es: Reinstalar Rust con rustup.
+    en: Reinstall Rust with rustup.
+answer: 1
+explain:
+  es: El ejecutable es una traducción del código de ese momento. Cada cambio necesita una compilación nueva.
+  en: The executable is a translation of the code at that moment. Every change needs a new compilation.
+hints:
+  - es: Lee el último párrafo de "Compilar a mano".
+    en: Read the last paragraph of "Compiling by hand".

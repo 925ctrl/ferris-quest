@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `fizzbuzz(n)`: `"FizzBuzz"` si `n` es divisible por 3 y por 5, `"Fizz"` si solo por 3, `"Buzz"` si solo por 5 y, si no, el número como texto.'
+  en: 'Write `fizzbuzz(n)`: `"FizzBuzz"` if `n` is divisible by 3 and by 5, `"Fizz"` if only by 3, `"Buzz"` if only by 5 and, otherwise, the number as text.'
+goals:
+  plain_numbers:
+    es: '`fizzbuzz(1)` devuelve `"1"` y `fizzbuzz(7)` devuelve `"7"`'
+    en: '`fizzbuzz(1)` returns `"1"` and `fizzbuzz(7)` returns `"7"`'
+  fizz:
+    es: '`fizzbuzz(3)` y `fizzbuzz(9)` devuelven `"Fizz"`'
+    en: '`fizzbuzz(3)` and `fizzbuzz(9)` return `"Fizz"`'
+  buzz:
+    es: '`fizzbuzz(5)` y `fizzbuzz(20)` devuelven `"Buzz"`'
+    en: '`fizzbuzz(5)` and `fizzbuzz(20)` return `"Buzz"`'
+  fizzbuzz_both:
+    es: '`fizzbuzz(15)` y `fizzbuzz(45)` devuelven `"FizzBuzz"`'
+    en: '`fizzbuzz(15)` and `fizzbuzz(45)` return `"FizzBuzz"`'
+  first_fifteen:
+    es: Del 1 al 15, en orden, la secuencia es la correcta
+    en: From 1 to 15, in order, the sequence is right
+hints:
+  - es: Un número es divisible por 3 si `n % 3 == 0`.
+    en: A number is divisible by 3 if `n % 3 == 0`.
+  - es: Pregunta primero por el caso de 3 **y** 5 (`&&`), y después por cada uno.
+    en: Ask first about the 3 **and** 5 case (`&&`), and then about each one.
+  - es: 'Cada rama devuelve un `String`: `String::from("Fizz")`, o `n.to_string()` para el número.'
+    en: 'Each branch returns a `String`: `String::from("Fizz")`, or `n.to_string()` for the number.'

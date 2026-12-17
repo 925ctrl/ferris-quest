@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Cuánto vale `7 / 2` en Rust si los dos números son enteros?
+  en: What is `7 / 2` in Rust when both numbers are integers?
+options:
+  - es: '`3.5`'
+    en: '`3.5`'
+  - es: '`3`'
+    en: '`3`'
+  - es: '`4`'
+    en: '`4`'
+answer: 1
+explain:
+  es: 'La división de enteros descarta los decimales. Para obtener `3.5` hay que usar decimales: `7.0 / 2.0`.'
+  en: 'Integer division drops the decimals. To get `3.5` you have to use decimals: `7.0 / 2.0`.'
+hints:
+  - es: Lee el final de la sección "Números decimales".
+    en: Read the end of the "Decimal numbers" section.

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué valor guarda `x` después de `let x = loop { break 7; };`?'
+  en: 'What does `x` hold after `let x = loop { break 7; };`?'
+options:
+  - es: '`7`'
+    en: '`7`'
+  - es: Nada, el bucle no termina nunca.
+    en: Nothing, the loop never ends.
+  - es: No compila, un bucle no puede devolver valores.
+    en: It does not compile, a loop cannot return values.
+answer: 0
+explain:
+  es: '`break` con un valor termina el bucle y ese valor es el resultado del `loop`.'
+  en: '`break` with a value ends the loop and that value is the result of the `loop`.'
+hints:
+  - es: Mira el segundo ejemplo de la lección.
+    en: Look at the lesson's second example.

@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `to_celsius(fahrenheit)`, que convierte grados Fahrenheit a Celsius con la fórmula `(f - 32) × 5 / 9`.'
+  en: 'Write `to_celsius(fahrenheit)`, which converts degrees Fahrenheit to Celsius with the formula `(f - 32) × 5 / 9`.'
+goals:
+  water_freezes:
+    es: '`to_celsius(32.0)` devuelve `0.0` (el agua se congela)'
+    en: '`to_celsius(32.0)` returns `0.0` (water freezes)'
+  water_boils:
+    es: '`to_celsius(212.0)` devuelve `100.0` (el agua hierve)'
+    en: '`to_celsius(212.0)` returns `100.0` (water boils)'
+  same_number:
+    es: '`to_celsius(-40.0)` devuelve `-40.0` (¡las dos escalas coinciden!)'
+    en: '`to_celsius(-40.0)` returns `-40.0` (both scales meet!)'
+  keeps_decimals:
+    es: '`to_celsius(100.0)` conserva los decimales (≈ `37.78`)'
+    en: '`to_celsius(100.0)` keeps the decimals (≈ `37.78`)'
+hints:
+  - es: Traduce la fórmula a Rust tal cual, con paréntesis alrededor de la resta.
+    en: Translate the formula into Rust as it is, with brackets around the subtraction.
+  - es: 'Usa números decimales: `32.0`, `5.0` y `9.0`. Rust no mezcla `f64` con enteros.'
+    en: 'Use decimal numbers: `32.0`, `5.0` and `9.0`. Rust does not mix `f64` with integers.'
+  - es: '`(fahrenheit - 32.0) * 5.0 / 9.0`'
+    en: '`(fahrenheit - 32.0) * 5.0 / 9.0`'

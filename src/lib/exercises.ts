@@ -35,7 +35,13 @@ export type LoadedExercise = { id: string; data: Exercise; files: CodeFiles | nu
 /** Reads and validates one exercise. Throws with a readable message on anything malformed. */
 export async function readExercise(root: string, id: string): Promise<LoadedExercise> {
   const dir = join(root, EXERCISES_DIR, id);
-  const parsed = exerciseSchema.safeParse(parseYaml(await readFile(join(dir, 'exercise.yaml'), 'utf8')));
+  let raw: unknown;
+  try {
+    raw = parseYaml(await readFile(join(dir, 'exercise.yaml'), 'utf8'));
+  } catch (e) {
+    throw new Error(`exercise ${id}: exercise.yaml is not valid YAML\n${(e as Error).message}`);
+  }
+  const parsed = exerciseSchema.safeParse(raw);
   if (!parsed.success) throw new Error(`exercise ${id}: exercise.yaml is invalid\n${z.prettifyError(parsed.error)}`);
   const data = parsed.data;
   if (data.kind !== 'code') return { id, data, files: null };

@@ -1,0 +1,15 @@
+kind: order
+prompt:
+  es: Ordena las líneas para sumar los números del 1 al 5 e imprimir el total.
+  en: Put the lines in order to add up the numbers 1 to 5 and print the total.
+lines:
+  - fn main() {
+  - '    let mut total = 0;'
+  - '    for n in 1..=5 {'
+  - '        total += n;'
+  - '    }'
+  - '    println!("{total}");'
+  - '}'
+hints:
+  - es: El total se crea antes del bucle y se imprime después.
+    en: The total is created before the loop and printed after it.

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuál de estas condiciones es válida en Rust si `coins` es un `i32`?'
+  en: 'Which of these conditions is valid in Rust if `coins` is an `i32`?'
+options:
+  - es: '`if coins { … }`'
+    en: '`if coins { … }`'
+  - es: '`if coins = 10 { … }`'
+    en: '`if coins = 10 { … }`'
+  - es: '`if coins == 10 { … }`'
+    en: '`if coins == 10 { … }`'
+answer: 2
+explain:
+  es: 'La condición debe ser un `bool`. `==` compara; `=` asigna, y un número solo no es un `bool`.'
+  en: 'The condition must be a `bool`. `==` compares; `=` assigns, and a number alone is not a `bool`.'
+hints:
+  - es: Comparar se hace con dos signos `=`.
+    en: You compare with two `=` signs.
