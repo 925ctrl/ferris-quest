@@ -5,6 +5,7 @@ export const ui = {
   es: {
     'site.tagline': 'Aprende Rust de cero a senior, misión a misión.',
     'nav.map': 'Mapa del mundo',
+    'nav.skip': 'Saltar al contenido',
     'lang.switch': 'English',
     'home.start': 'Empezar la aventura',
     'lesson.zone': 'Zona',
@@ -66,6 +67,7 @@ export const ui = {
     'hud.coins': 'Monedas',
     'hud.menu': 'Inventario',
     'hud.close': 'Cerrar',
+    'hud.sound': 'Efectos de sonido',
     'hud.avatar': 'Tu avatar',
     'hud.badges': 'Insignias',
     'hud.noBadges': 'Aún no tienes insignias. ¡Completa tu primera misión!',
@@ -103,6 +105,7 @@ export const ui = {
   en: {
     'site.tagline': 'Learn Rust from zero to senior, one quest at a time.',
     'nav.map': 'World map',
+    'nav.skip': 'Skip to content',
     'lang.switch': 'Español',
     'home.start': 'Start the adventure',
     'lesson.zone': 'Zone',
@@ -164,6 +167,7 @@ export const ui = {
     'hud.coins': 'Coins',
     'hud.menu': 'Inventory',
     'hud.close': 'Close',
+    'hud.sound': 'Sound effects',
     'hud.avatar': 'Your avatar',
     'hud.badges': 'Badges',
     'hud.noBadges': 'No badges yet. Complete your first quest!',

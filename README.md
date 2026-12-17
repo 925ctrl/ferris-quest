@@ -64,6 +64,13 @@ npm run dev
 Progress lives in `localStorage` (`ferris-quest:progress`) as versioned JSON, the same format the inventory exports and imports.
 Imports are validated and never applied partially. Version 2 added solved `exercises`; v1 saves are migrated on load. Changing the shape means bumping `VERSION` and adding a step to `migrate` in `src/engine/progress.ts`.
 
+## Sound, accessibility and mobile
+
+- Sound effects are synthesized with Web Audio (`src/components/sound.ts`, no audio files) and are off until the player turns them on in the HUD. The choice is a device setting (`ferris-quest:sound`), not part of save files.
+- Text colors meet WCAG AA contrast, including code highlighting (Shiki's comment color is replaced in `astro.config.mjs`, CodeMirror's low-contrast One Dark colors in `CodeEditor.tsx`).
+- Every page has a skip link to the main content; maps have a text list; dialogs are native `<dialog>`; motion stops with `prefers-reduced-motion`.
+- Layouts are checked down to 320 px wide with no horizontal scrolling.
+
 ## License
 
 Code: MIT (`LICENSE`). Course content in `content/`: CC BY-SA 4.0 (`content/LICENSE.md`).

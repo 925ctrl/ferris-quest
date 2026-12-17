@@ -72,3 +72,45 @@ export function useProgress(): { progress: Progress; ready: boolean; storageOk: 
   }, []);
   return { progress: ready ? current : emptyProgress(), ready, storageOk };
 }
+
+// ---------- sound preference ----------
+// A setting of this device, not progress: it lives under its own key and is not part of save files.
+// Off by default; only the value 'on' turns it on.
+
+const SOUND_KEY = 'ferris-quest:sound';
+let soundOn: boolean | null = null;
+const soundListeners = new Set<() => void>();
+
+export function getSoundOn(): boolean {
+  if (soundOn === null) {
+    try {
+      soundOn = localStorage.getItem(SOUND_KEY) === 'on';
+    } catch {
+      soundOn = false;
+    }
+  }
+  return soundOn;
+}
+
+export function setSoundOn(on: boolean) {
+  soundOn = on;
+  try {
+    localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
+  } catch {
+    // keep the choice for this visit only
+  }
+  for (const l of soundListeners) l();
+}
+
+/** The sound setting; false during SSR and the first paint, like progress. */
+export function useSoundOn(): boolean {
+  const [, force] = useState(0);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const l = () => force((n) => n + 1);
+    soundListeners.add(l);
+    setReady(true);
+    return () => void soundListeners.delete(l);
+  }, []);
+  return ready && getSoundOn();
+}
