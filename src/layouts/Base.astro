@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { Hud } from '../components/Hud.tsx';
 import { otherLocalePath, useTranslations, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -11,6 +13,7 @@ interface Props {
 const { title, locale, description } = Astro.props;
 const t = useTranslations(locale);
 const other: Locale = locale === 'es' ? 'en' : 'es';
+const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [z.id, z.data.name[locale]]));
 ---
 
 <!doctype html>
@@ -25,8 +28,11 @@ const other: Locale = locale === 'es' ? 'en' : 'es';
   </head>
   <body>
     <header class="hud">
-      <a class="sign" href={`/${locale}/`}>🦀 Ferris Quest</a>
-      <a class="sign" href={otherLocalePath(Astro.url.pathname, other)} hreflang={other} lang={other}>{t('lang.switch')}</a>
+      <nav class="hud-nav">
+        <a class="sign" href={`/${locale}/`}>🦀 <span class="hide-sm">Ferris Quest</span><span class="sr-only">{t('nav.map')}</span></a>
+        <a class="sign" href={otherLocalePath(Astro.url.pathname, other)} hreflang={other} lang={other}>{t('lang.switch')}</a>
+      </nav>
+      <Hud client:load locale={locale} zoneNames={zoneNames} />
     </header>
     <main>
       <slot />
@@ -41,13 +47,16 @@ const other: Locale = locale === 'es' ? 'en' : 'es';
 <style>
   .hud {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.75rem;
     padding: 1rem;
   }
+  .hud-nav { display: flex; gap: 0.5rem; }
   main {
     flex: 1;
-    width: min(100% - 2rem, 52rem);
+    width: min(100% - 2rem, 60rem);
     margin-inline: auto;
     padding-block: 1rem 3rem;
   }

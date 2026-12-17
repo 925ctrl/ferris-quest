@@ -1,0 +1,112 @@
+# The 12 zones of the world map, in the recommended order.
+# Lesson folders are named "<NN>-<id>" (e.g. 01-starter-village); scripts/verify-content.ts
+# checks that every lesson folder matches a zone here and that `zone` in its frontmatter is NN.
+# map: the zone's tile on the 24x16 world map (see src/engine/world.ts).
+
+- id: starter-village
+  number: 1
+  sprite: house
+  map: { x: 2, y: 12 }
+  name: { es: Aldea Inicial, en: Starter Village }
+  blurb:
+    es: Qué es Rust, instalación, Cargo, hola mundo, variables, tipos, funciones y control de flujo.
+    en: What Rust is, installing it, Cargo, hello world, variables, types, functions and control flow.
+
+- id: ownership-forest
+  number: 2
+  sprite: pine
+  map: { x: 6, y: 12 }
+  name: { es: Bosque del Ownership, en: Ownership Forest }
+  blurb:
+    es: Ownership, borrowing, referencias y slices.
+    en: Ownership, borrowing, references and slices.
+
+- id: struct-farm
+  number: 3
+  sprite: barn
+  map: { x: 10, y: 13 }
+  name: { es: Granja de Structs, en: Struct Farm }
+  blurb:
+    es: Structs, enums, match, Option y Result.
+    en: Structs, enums, match, Option and Result.
+
+- id: collections-market
+  number: 4
+  sprite: stall
+  map: { x: 14, y: 12 }
+  name: { es: Mercado de Colecciones, en: Collections Market }
+  blurb:
+    es: Vec, String, HashMap e iteradores básicos.
+    en: Vec, String, HashMap and basic iterators.
+
+- id: error-swamp
+  number: 5
+  sprite: swamp
+  map: { x: 19, y: 12 }
+  name: { es: Pantano de Errores, en: Error Swamp }
+  blurb:
+    es: Manejo de errores, el operador ?, errores propios y panics.
+    en: Error handling, the ? operator, custom errors and panics.
+
+- id: trait-tower
+  number: 6
+  sprite: tower
+  map: { x: 20, y: 8 }
+  name: { es: Torre de los Traits, en: Trait Tower }
+  blurb:
+    es: Genéricos, traits y lifetimes.
+    en: Generics, traits and lifetimes.
+
+- id: functional-river
+  number: 7
+  sprite: bridge
+  map: { x: 15, y: 8 }
+  name: { es: Río Funcional, en: Functional River }
+  blurb:
+    es: Closures, iteradores avanzados y smart pointers (Box, Rc, RefCell).
+    en: Closures, advanced iterators and smart pointers (Box, Rc, RefCell).
+
+- id: cargo-workshop
+  number: 8
+  sprite: crate
+  map: { x: 10, y: 8 }
+  name: { es: Taller de Cargo, en: Cargo Workshop }
+  blurb:
+    es: Módulos, crates, workspaces, testing, documentación y clippy.
+    en: Modules, crates, workspaces, testing, documentation and clippy.
+
+- id: concurrency-castle
+  number: 9
+  sprite: castle
+  map: { x: 4, y: 7 }
+  name: { es: Castillo de la Concurrencia, en: Concurrency Castle }
+  blurb:
+    es: Threads, canales, Mutex, Arc, Send y Sync.
+    en: Threads, channels, Mutex, Arc, Send and Sync.
+
+- id: async-citadel
+  number: 10
+  sprite: dome
+  map: { x: 4, y: 3 }
+  name: { es: Ciudadela Async, en: Async Citadel }
+  blurb:
+    es: async/await, futures y tokio.
+    en: async/await, futures and tokio.
+
+- id: unsafe-dungeon
+  number: 11
+  sprite: cave
+  map: { x: 10, y: 3 }
+  name: { es: Mazmorra Unsafe, en: Unsafe Dungeon }
+  blurb:
+    es: Macros declarativas y procedurales, unsafe y FFI.
+    en: Declarative and procedural macros, unsafe and FFI.
+
+- id: senior-summit
+  number: 12
+  sprite: mountain
+  map: { x: 16, y: 3 }
+  name: { es: Cumbre Senior, en: Senior Summit }
+  blurb:
+    es: Rendimiento, APIs idiomáticas, arquitectura y proyectos finales.
+    en: Performance, idiomatic APIs, architecture and final projects.

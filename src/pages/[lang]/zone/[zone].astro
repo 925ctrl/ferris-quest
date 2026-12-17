@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { Sprite } from '../../../components/Sprite.tsx';
+import { ZoneMap } from '../../../components/ZoneMap.tsx';
+import { locales, useTranslations, type Locale } from '../../../i18n/ui';
+import { loadWorld, type ZoneView } from '../../../lib/world';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of locales) {
+    for (const zone of await loadWorld(lang)) paths.push({ params: { lang, zone: zone.id }, props: { zone } });
+  }
+  return paths;
+}
+
+const { zone } = Astro.props as { zone: ZoneView };
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+---
+
+<Base title={zone.name} locale={locale} description={zone.blurb}>
+  <p><a class="sign" href={`/${locale}/`}>← {t('nav.map')}</a></p>
+  <header class="zone-header">
+    <Sprite name={zone.sprite} size={64} />
+    <div>
+      <p class="pixel">{t('lesson.zone')} {zone.number}</p>
+      <h1 class="banner">{zone.name}</h1>
+      <p class="banner-sub">{zone.blurb}</p>
+    </div>
+  </header>
+  <ZoneMap client:load locale={locale} zone={zone} />
+</Base>

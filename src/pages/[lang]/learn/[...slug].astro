@@ -1,27 +1,46 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { useTranslations, type Locale } from '../../../i18n/ui';
+import { QuestComplete } from '../../../components/QuestComplete.tsx';
+import { locales, useTranslations, type Locale } from '../../../i18n/ui';
 import { lessonLocale, lessonSlug } from '../../../lib/lessons';
+import { loadWorld } from '../../../lib/world';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
-  return lessons.map((lesson) => ({
-    params: { lang: lessonLocale(lesson), slug: lessonSlug(lesson) },
-    props: { lesson },
-  }));
+  const worlds = Object.fromEntries(await Promise.all(locales.map(async (l) => [l, await loadWorld(l)] as const)));
+  return lessons.map((lesson) => {
+    const lang = lessonLocale(lesson) as Locale;
+    const zone = worlds[lang].find((z) => z.number === lesson.data.zone)!;
+    const i = zone.quests.findIndex((q) => q.slug === lessonSlug(lesson));
+    return {
+      params: { lang, slug: lessonSlug(lesson) },
+      props: { lesson, zone, quest: zone.quests[i], next: zone.quests[i + 1] ?? null },
+    };
+  });
 }
 
-const { lesson } = Astro.props;
+const { lesson, zone, quest, next } = Astro.props;
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 const { Content } = await render(lesson);
+const zoneNames = Object.fromEntries((await getCollection('zones')).map((z) => [z.id, z.data.name[locale]]));
 ---
 
 <Base title={lesson.data.title} locale={locale} description={lesson.data.summary}>
-  <article class="parchment">
-    <p class="pixel">{t('lesson.zone')} {lesson.data.zone} · +{lesson.data.xp} XP</p>
+  <p><a class="sign" href={zone.href}>← {zone.name}</a></p>
+  <article class="parchment lesson">
+    <p class="pixel">{t('lesson.zone')} {zone.number} · {zone.name} · +{lesson.data.xp} XP</p>
     <h1>{lesson.data.title}</h1>
     <Content />
+    <QuestComplete
+      client:load
+      locale={locale}
+      quest={{ slug: quest.slug, zone: quest.zone, xp: quest.xp, boss: quest.boss }}
+      zoneId={zone.id}
+      zoneNames={zoneNames}
+      next={next && { href: next.href, title: next.title }}
+      zoneHref={zone.href}
+    />
   </article>
 </Base>
