@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Qué herramienta es el compilador de Rust?
+  en: Which tool is the Rust compiler?
+options:
+  - es: '`rustup`'
+    en: '`rustup`'
+  - es: '`cargo`'
+    en: '`cargo`'
+  - es: '`rustc`'
+    en: '`rustc`'
+answer: 2
+explain:
+  es: '`rustc` compila. `rustup` instala y actualiza Rust, y `cargo` gestiona proyectos.'
+  en: '`rustc` compiles. `rustup` installs and updates Rust, and `cargo` manages projects.'
+hints:
+  - es: Repasa la lista de las tres herramientas que instala rustup.
+    en: Look again at the list of the three tools rustup installs.

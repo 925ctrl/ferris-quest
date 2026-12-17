@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `rank(score)`: devuelve `"gold"` si la puntuación es 90 o más, `"silver"` si es 50 o más, y `"bronze"` en cualquier otro caso.'
+  en: 'Write `rank(score)`: it returns `"gold"` if the score is 90 or more, `"silver"` if it is 50 or more, and `"bronze"` otherwise.'
+goals:
+  gold_rank:
+    es: '`rank(95)` y `rank(90)` devuelven `"gold"`'
+    en: '`rank(95)` and `rank(90)` return `"gold"`'
+  silver_rank:
+    es: '`rank(75)` y `rank(50)` devuelven `"silver"`'
+    en: '`rank(75)` and `rank(50)` return `"silver"`'
+  bronze_rank:
+    es: '`rank(49)` y `rank(0)` devuelven `"bronze"`'
+    en: '`rank(49)` and `rank(0)` return `"bronze"`'
+hints:
+  - es: Usa `if`, `else if` y `else`. Empieza por la condición más alta.
+    en: Use `if`, `else if` and `else`. Start with the highest condition.
+  - es: '"90 o más" se escribe `score >= 90`.'
+    en: '"90 or more" is written `score >= 90`.'
+  - es: 'Cada rama devuelve un texto sin `;`: `if score >= 90 { "gold" } else if …`'
+    en: 'Each branch returns a text without `;`: `if score >= 90 { "gold" } else if …`'

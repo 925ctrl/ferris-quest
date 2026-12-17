@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para que `xp` pueda crecer y el programa imprima `XP: 30`.'
+  en: 'Fill in the gaps so `xp` can grow and the program prints `XP: 30`.'
+code: |-
+  fn main() {
+      let ___ xp = 10;
+      xp ___ 20;
+      println!("XP: {xp}");
+  }
+answers: [mut, +=]
+hints:
+  - es: La variable tiene que poder cambiar. ¿Qué palabra se pone después de `let`?
+    en: The variable has to be able to change. Which word goes after `let`?
+  - es: Hay un operador que suma y guarda el resultado en la misma variable.
+    en: There is an operator that adds and stores the result in the same variable.

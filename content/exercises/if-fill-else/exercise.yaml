@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: Completa el código para que imprima `par` si `n` es divisible por 2, y `impar` si no.
+  en: Fill in the code so it prints `par` (even) if `n` divides by 2, and `impar` (odd) otherwise.
+code: |-
+  fn main() {
+      let n = 6;
+      let kind = if n ___ 2 == 0 { "par" } ___ { "impar" };
+      println!("{kind}");
+  }
+answers: ['%', else]
+hints:
+  - es: El operador que da el resto de una división.
+    en: The operator that gives the remainder of a division.
+  - es: La palabra para "si no".
+    en: The word for "otherwise".

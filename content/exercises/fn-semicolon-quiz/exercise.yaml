@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué no compila `fn five() -> i32 { 5; }`?'
+  en: 'Why does `fn five() -> i32 { 5; }` not compile?'
+options:
+  - es: Porque las funciones no pueden devolver números.
+    en: Because functions cannot return numbers.
+  - es: 'Porque el `;` convierte `5` en una instrucción y la función no devuelve nada.'
+    en: 'Because the `;` turns `5` into a statement and the function returns nothing.'
+  - es: Porque falta la palabra `return`.
+    en: Because the word `return` is missing.
+answer: 1
+explain:
+  es: 'Sin el `;`, `5` es la última expresión y se devuelve. `return` no hace falta.'
+  en: 'Without the `;`, `5` is the last expression and gets returned. `return` is not needed.'
+hints:
+  - es: Repasa "Expresiones e instrucciones".
+    en: Read "Expressions and statements" again.

@@ -1,0 +1,18 @@
+kind: fill
+prompt:
+  es: Completa el bucle para que imprima los números del 1 al 3.
+  en: Fill in the loop so it prints the numbers 1 to 3.
+code: |-
+  fn main() {
+      let mut n = 1;
+      ___ n <= 3 {
+          println!("{n}");
+          n ___ 1;
+      }
+  }
+answers: [while, +=]
+hints:
+  - es: El bucle que repite mientras una condición sea verdadera.
+    en: The loop that repeats while a condition is true.
+  - es: Si `n` no crece, el bucle no termina nunca.
+    en: If `n` does not grow, the loop never ends.

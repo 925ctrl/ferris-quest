@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué números recorre `for n in 2..5`?'
+  en: 'Which numbers does `for n in 2..5` go through?'
+options:
+  - es: 2, 3, 4 y 5
+    en: 2, 3, 4 and 5
+  - es: 2, 3 y 4
+    en: 2, 3 and 4
+  - es: 3, 4 y 5
+    en: 3, 4 and 5
+answer: 1
+explain:
+  es: '`..` no incluye el final. Para incluirlo se escribe `2..=5`.'
+  en: '`..` does not include the end. To include it you write `2..=5`.'
+hints:
+  - es: Repasa la sección "Rangos".
+    en: Read the "Ranges" section again.

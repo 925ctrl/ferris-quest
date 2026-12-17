@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué pasa con este código? `let lives = 3; lives = 2;`'
+  en: 'What happens with this code? `let lives = 3; lives = 2;`'
+options:
+  - es: '`lives` pasa a valer 2.'
+    en: '`lives` now holds 2.'
+  - es: No compila, porque `lives` no es `mut`.
+    en: It does not compile, because `lives` is not `mut`.
+  - es: Compila, pero el programa se detiene al ejecutarse.
+    en: It compiles, but the program stops when it runs.
+answer: 1
+explain:
+  es: 'Las variables son inmutables por defecto. Para poder cambiarla hay que escribir `let mut lives = 3;`.'
+  en: 'Variables are immutable by default. To be able to change it you have to write `let mut lives = 3;`.'
+hints:
+  - es: Repasa la sección "Inmutables por defecto".
+    en: Read the "Immutable by default" section again.

@@ -1,0 +1,13 @@
+kind: code
+prompt:
+  es: '`collect_coins` debería sumar las monedas de tres cofres (5, 10 y 20) y devolver el total, pero no compila. Pulsa ejecutar, lee el error y arréglalo.'
+  en: '`collect_coins` should add up the coins from three chests (5, 10 and 20) and return the total, but it does not compile. Press run, read the error and fix it.'
+goals:
+  collects_all_chests:
+    es: '`collect_coins()` devuelve `35`'
+    en: '`collect_coins()` returns `35`'
+hints:
+  - es: El error dice `cannot assign twice to immutable variable`. ¿Qué variable cambia?
+    en: The error says `cannot assign twice to immutable variable`. Which variable changes?
+  - es: Añade `mut` después de `let` en la línea donde se crea `total`.
+    en: Add `mut` after `let` on the line where `total` is created.

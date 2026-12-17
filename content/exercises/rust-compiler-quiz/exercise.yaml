@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: El compilador te muestra un error. ¿Qué es lo mejor que puedes hacer?
+  en: The compiler shows you an error. What is the best thing to do?
+options:
+  - es: Ignorarlo y ejecutar el programa de todos modos.
+    en: Ignore it and run the program anyway.
+  - es: Leerlo con calma, porque suele decir qué falla, dónde y cómo arreglarlo.
+    en: Read it calmly, because it usually says what is wrong, where and how to fix it.
+  - es: Borrar el archivo y empezar de cero.
+    en: Delete the file and start from scratch.
+answer: 1
+explain:
+  es: Un programa que no compila no se puede ejecutar. Los mensajes del compilador de Rust son pistas muy detalladas.
+  en: A program that does not compile cannot run. Rust's compiler messages are very detailed clues.
+hints:
+  - es: Repasa la sección "El compilador".
+    en: Look at "The compiler" section again.

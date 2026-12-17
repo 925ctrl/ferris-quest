@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿En qué archivo se apuntan las dependencias (crates) de un proyecto?
+  en: In which file do you list a project's dependencies (crates)?
+options:
+  - es: '`src/main.rs`'
+    en: '`src/main.rs`'
+  - es: '`target/debug/`'
+    en: '`target/debug/`'
+  - es: '`Cargo.toml`'
+    en: '`Cargo.toml`'
+answer: 2
+explain:
+  es: '`Cargo.toml` describe el proyecto. Sus dependencias van en la sección `[dependencies]`.'
+  en: '`Cargo.toml` describes the project. Its dependencies go in the `[dependencies]` section.'
+hints:
+  - es: Es el archivo que tiene una sección llamada `[dependencies]`.
+    en: It is the file with a section called `[dependencies]`.

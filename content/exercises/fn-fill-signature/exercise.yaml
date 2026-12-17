@@ -1,0 +1,18 @@
+kind: fill
+prompt:
+  es: Completa la función `add`, que recibe dos `i32` y devuelve su suma.
+  en: Complete the `add` function, which takes two `i32` and returns their sum.
+code: |-
+  fn add(a: i32, b: ___) ___ i32 {
+      a + b
+  }
+
+  fn main() {
+      println!("{}", add(2, 3));
+  }
+answers: [i32, '->']
+hints:
+  - es: Cada parámetro necesita su tipo, igual que `a`.
+    en: Every parameter needs its type, just like `a`.
+  - es: El tipo de retorno va después de una flecha hecha con dos caracteres.
+    en: The return type goes after an arrow made of two characters.

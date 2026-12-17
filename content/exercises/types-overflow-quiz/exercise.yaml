@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: Necesitas guardar la edad de una persona, que nunca es negativa ni pasa de 255. ¿Qué tipo encaja mejor?
+  en: You need to store a person's age, which is never negative nor above 255. Which type fits best?
+options:
+  - es: '`u8`'
+    en: '`u8`'
+  - es: '`f64`'
+    en: '`f64`'
+  - es: '`char`'
+    en: '`char`'
+answer: 0
+explain:
+  es: '`u8` guarda enteros de 0 a 255. `f64` es para decimales y `char` para un carácter.'
+  en: '`u8` holds integers from 0 to 255. `f64` is for decimals and `char` for one character.'
+hints:
+  - es: Busca en la tabla de enteros el tipo que va de 0 a 255.
+    en: Look in the integer table for the type that goes from 0 to 255.

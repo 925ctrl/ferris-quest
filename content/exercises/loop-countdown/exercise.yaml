@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `countdown_sum(n)`: suma todos los números desde `n` hasta 1 usando un bucle `while`. Por ejemplo, `countdown_sum(4)` es `4 + 3 + 2 + 1 = 10`. Para `0` devuelve `0`.'
+  en: 'Write `countdown_sum(n)`: add up every number from `n` down to 1 using a `while` loop. For example, `countdown_sum(4)` is `4 + 3 + 2 + 1 = 10`. For `0` it returns `0`.'
+goals:
+  sums_four:
+    es: '`countdown_sum(4)` devuelve `10`'
+    en: '`countdown_sum(4)` returns `10`'
+  sums_hundred:
+    es: '`countdown_sum(100)` devuelve `5050`'
+    en: '`countdown_sum(100)` returns `5050`'
+  zero_is_zero:
+    es: '`countdown_sum(0)` devuelve `0`'
+    en: '`countdown_sum(0)` returns `0`'
+hints:
+  - es: 'Necesitas dos variables `mut`: el total y el número actual (empieza en `n`).'
+    en: 'You need two `mut` variables: the total and the current number (it starts at `n`).'
+  - es: Repite mientras el número actual sea mayor que 0. En cada vuelta súmalo al total y réstale 1.
+    en: Repeat while the current number is greater than 0. Each round add it to the total and subtract 1 from it.
+  - es: 'Al final devuelve el total escribiendo `total` sin `;`.'
+    en: 'At the end return the total by writing `total` without `;`.'

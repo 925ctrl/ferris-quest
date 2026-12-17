@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: ¿Qué hace especial a Rust frente a C o Python?
+  en: What makes Rust special compared to C or Python?
+options:
+  - es: Es rápido como C y evita los errores de memoria sin un garbage collector.
+    en: It is as fast as C and prevents memory errors without a garbage collector.
+  - es: No necesita compilarse, así que arranca más rápido.
+    en: It does not need compiling, so it starts faster.
+  - es: Un garbage collector limpia la memoria mientras el programa corre.
+    en: A garbage collector cleans up memory while the program runs.
+answer: 0
+explain:
+  es: Rust revisa las reglas de ownership al compilar, así que no necesita un garbage collector y sigue siendo seguro.
+  en: Rust checks the ownership rules at compile time, so it needs no garbage collector and stays safe.
+hints:
+  - es: Vuelve a leer la sección "Rápido y seguro a la vez".
+    en: Read the "Fast and safe at the same time" section again.

@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: 'Completa los tipos: `alive` es un booleano y `price` un decimal.'
+  en: 'Fill in the types: `alive` is a boolean and `price` a decimal.'
+code: |-
+  fn main() {
+      let alive: ___ = true;
+      let price: ___ = 9.99;
+      println!("{alive} {price}");
+  }
+answers: [bool, f64]
+hints:
+  - es: El tipo de `true` y `false` tiene cuatro letras.
+    en: The type of `true` and `false` has four letters.
+  - es: El tipo decimal por defecto es `f` seguido de un número.
+    en: The default decimal type is `f` followed by a number.

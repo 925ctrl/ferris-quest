@@ -1,0 +1,18 @@
+kind: code
+prompt:
+  es: 'Completa `average`: recibe tres puntuaciones enteras (`i32`) y devuelve su media como `f64`. Por ejemplo, `average(1, 2, 2)` devuelve `1.6666…`, no `1`.'
+  en: 'Complete `average`: it takes three integer scores (`i32`) and returns their average as an `f64`. For example, `average(1, 2, 2)` returns `1.6666…`, not `1`.'
+goals:
+  exact_average:
+    es: '`average(10, 20, 30)` devuelve `20.0`'
+    en: '`average(10, 20, 30)` returns `20.0`'
+  keeps_decimals:
+    es: '`average(1, 2, 2)` conserva los decimales (≈ `1.667`)'
+    en: '`average(1, 2, 2)` keeps the decimals (≈ `1.667`)'
+hints:
+  - es: Suma primero los tres valores.
+    en: Add up the three values first.
+  - es: Si divides enteros pierdes los decimales. Convierte la suma a `f64` con `as` antes de dividir.
+    en: If you divide integers you lose the decimals. Turn the sum into an `f64` with `as` before dividing.
+  - es: '`(a + b + c) as f64 / 3.0`'
+    en: '`(a + b + c) as f64 / 3.0`'

@@ -1,0 +1,16 @@
+kind: code
+prompt:
+  es: 'Escribe `damage(attack, multiplier)`: devuelve el ataque multiplicado por el multiplicador, más 1 de bonus. Por ejemplo, `damage(5, 3)` devuelve `16`.'
+  en: 'Write `damage(attack, multiplier)`: it returns the attack times the multiplier, plus a bonus of 1. For example, `damage(5, 3)` returns `16`.'
+goals:
+  basic_hit:
+    es: '`damage(5, 3)` devuelve `16`'
+    en: '`damage(5, 3)` returns `16`'
+  zero_multiplier:
+    es: '`damage(7, 0)` devuelve `1` (solo el bonus)'
+    en: '`damage(7, 0)` returns `1` (just the bonus)'
+hints:
+  - es: La fórmula es `attack * multiplier + 1`.
+    en: The formula is `attack * multiplier + 1`.
+  - es: Escribe la fórmula como última línea de la función, sin `;`.
+    en: Write the formula as the last line of the function, without `;`.
