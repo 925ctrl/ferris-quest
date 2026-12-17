@@ -3,7 +3,8 @@
 //   - every ```rust block in a lesson compiles (and runs without panicking),
 //     unless it is marked as an intentional failure;
 //   - every exercise solution passes its tests, and every starter does NOT;
-//   - every lesson exists in both languages with the same structure.
+//   - every lesson exists in both languages with the same structure;
+//   - every lesson sits in a zone folder from content/zones.yaml, with at most one boss per zone.
 // Usage: node scripts/verify-content.ts
 import { execFile } from 'node:child_process';
 import { mkdtemp, readdir, readFile, rm, writeFile, access } from 'node:fs/promises';
@@ -16,6 +17,7 @@ const run = promisify(execFile);
 const ROOT = new URL('..', import.meta.url).pathname;
 const LESSONS = join(ROOT, 'content/lessons');
 const EXERCISES = join(ROOT, 'content/exercises');
+const ZONES = join(ROOT, 'content/zones.yaml');
 const LOCALES = ['es', 'en'] as const;
 const EDITION = '2024';
 const RUN_TIMEOUT_MS = 10_000;
@@ -160,7 +162,7 @@ function exerciseJobs(id: string): Job[] {
 
 // ---------- parity ----------
 
-const PARITY_FIELDS = ['zone', 'order', 'xp', 'exercises'] as const;
+const PARITY_FIELDS = ['zone', 'order', 'xp', 'boss', 'exercises'] as const;
 
 function parityErrors(byLocale: Record<string, Map<string, Lesson>>): string[] {
   const errors: string[] = [];
@@ -182,6 +184,36 @@ function parityErrors(byLocale: Record<string, Map<string, Lesson>>): string[] {
       if (shape(a) !== shape(b)) errors.push(`${key}: rust code blocks differ between ${base} (${shape(a)}) and ${other} (${shape(b)})`);
     }
   }
+  return errors;
+}
+
+// ---------- zones ----------
+
+type Zone = { id: string; number: number };
+
+// Lessons live in "<NN>-<zone-id>/"; NN must be the zone's number and the lesson's `zone`.
+function zoneErrors(zones: Zone[], lessons: Map<string, Lesson>): string[] {
+  const errors: string[] = [];
+  zones.forEach((z, i) => {
+    if (z.number !== i + 1) errors.push(`zones.yaml: zone ${z.id} has number ${z.number}, expected ${i + 1} (keep them in order)`);
+  });
+  const folders = new Map(zones.map((z) => [`${String(z.number).padStart(2, '0')}-${z.id}`, z]));
+  const bosses = new Map<number, string[]>();
+  const orders = new Map<string, string>();
+  for (const [key, lesson] of lessons) {
+    const folder = key.split('/')[0];
+    const zone = folders.get(folder);
+    if (!zone) {
+      errors.push(`${key}: folder "${folder}" is not a zone in zones.yaml (expected NN-<zone-id>)`);
+      continue;
+    }
+    if (lesson.data.zone !== zone.number) errors.push(`${key}: frontmatter zone ${lesson.data.zone} does not match folder ${folder}`);
+    if (lesson.data.boss === true) bosses.set(zone.number, [...(bosses.get(zone.number) ?? []), key]);
+    const order = `${zone.number}/${lesson.data.order}`;
+    if (orders.has(order)) errors.push(`${key}: order ${lesson.data.order} already used by ${orders.get(order)}`);
+    orders.set(order, key);
+  }
+  for (const [, keys] of bosses) if (keys.length > 1) errors.push(`more than one boss in a zone: ${keys.join(', ')}`);
   return errors;
 }
 
@@ -236,6 +268,8 @@ for (const id of exerciseIds) {
 for (const id of allExercises) if (!exerciseIds.has(id)) errors.push(`✗ exercise ${id}: not used by any lesson`);
 
 errors.push(...parityErrors(byLocale).map((e) => `✗ parity: ${e}`));
+const zones = parseYaml(await readFile(ZONES, 'utf8')) as Zone[];
+errors.push(...zoneErrors(zones, byLocale[LOCALES[0]]).map((e) => `✗ zones: ${e}`));
 errors.push(...(await pool(jobs)));
 
 const lessonCount = LOCALES.reduce((n, l) => n + byLocale[l].size, 0);

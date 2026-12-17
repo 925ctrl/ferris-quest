@@ -32,6 +32,9 @@ jobs:
       - name: Verify course content (compile examples, run exercise tests, ES/EN parity)
         run: npm run verify
 
+      - name: Engine unit tests (progress, levels, save files)
+        run: npm test
+
       - name: Type-check
         run: npm run check
 

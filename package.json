@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "verify": "node scripts/verify-content.ts",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test tests/"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

@@ -1,5 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
-import type { Locale } from '../i18n/ui';
+import type { Locale } from '../i18n/ui.ts';
 
 type Lesson = CollectionEntry<'lessons'>;
 
@@ -16,5 +16,6 @@ export function lessonSlug(lesson: Lesson): string {
 export function lessonsFor(all: Lesson[], locale: Locale): Lesson[] {
   return all
     .filter((l) => lessonLocale(l) === locale)
-    .sort((a, b) => a.data.zone - b.data.zone || a.data.order - b.data.order);
+    // Within a zone the boss always comes last, whatever its order number.
+    .sort((a, b) => a.data.zone - b.data.zone || Number(a.data.boss) - Number(b.data.boss) || a.data.order - b.data.order);
 }
