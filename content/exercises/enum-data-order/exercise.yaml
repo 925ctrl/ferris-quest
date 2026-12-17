@@ -1,0 +1,23 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: un enum `Gift` con una variante con datos, una función que lo describe con `match` y un `main` que la llama.'
+  en: 'Put the lines in order: a `Gift` enum with a variant that carries data, a function that describes it with `match`, and a `main` that calls it.'
+lines:
+  - enum Gift {
+  - '    Nothing,'
+  - '    Coins(u32),'
+  - '}'
+  - 'fn describe(gift: Gift) -> String {'
+  - '    match gift {'
+  - '        Gift::Nothing => String::from("nada"),'
+  - '        Gift::Coins(n) => format!("{n} monedas"),'
+  - '    }'
+  - '}'
+  - fn main() {
+  - '    println!("{} y {}", describe(Gift::Coins(5)), describe(Gift::Nothing));'
+  - '}'
+hints:
+  - es: Primero el enum, después la función con el `match` y al final `main`.
+    en: First the enum, then the function with the `match` and finally `main`.
+  - es: 'Las variantes y los brazos del `match` van en el mismo orden: primero `Nothing`, después `Coins`.'
+    en: 'The variants and the `match` arms go in the same order: first `Nothing`, then `Coins`.'

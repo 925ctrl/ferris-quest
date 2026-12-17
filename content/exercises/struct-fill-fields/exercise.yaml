@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para crear la vaca y leer su leche. Debe imprimir `Lola da 8 litros`.'
+  en: 'Fill in the gaps to create the cow and read its milk. It must print `Lola da 8 litros`.'
+code: |-
+  struct Cow {
+      name: String,
+      milk: u32,
+  }
+
+  fn main() {
+      let lola = ___ {
+          name: String::from("Lola"),
+          ___: 8,
+      };
+      println!("{} da {} litros", lola.name, lola.___);
+  }
+answers: ['Cow', 'milk', 'milk']
+hints:
+  - es: Para crear una instancia se escribe el nombre del struct y, entre llaves, sus campos.
+    en: To create an instance you write the struct's name and, inside braces, its fields.
+  - es: 'Un campo se lee con un punto: `instancia.campo`.'
+    en: 'A field is read with a dot: `instance.field`.'

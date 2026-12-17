@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Escribe `plant(name, days_left)`, que crea un `Crop`, y `water(crop)`, que resta un día a `days_left` (sin bajar de 0) a través de una referencia mutable.'
+  en: 'Write `plant(name, days_left)`, which creates a `Crop`, and `water(crop)`, which takes one day off `days_left` (without going below 0) through a mutable reference.'
+goals:
+  plants_crop:
+    es: '`plant("Maíz", 5)` crea un cultivo llamado `"Maíz"` con 5 días'
+    en: '`plant("Maíz", 5)` creates a crop named `"Maíz"` with 5 days'
+  water_one_day:
+    es: Regar un cultivo de 5 días lo deja en 4
+    en: Watering a 5-day crop leaves it at 4
+  water_never_below_zero:
+    es: Regar un cultivo de 0 días lo deja en 0
+    en: Watering a 0-day crop leaves it at 0
+hints:
+  - es: 'En `plant`, crea el struct con `Crop { name: String::from(name), days_left }`.'
+    en: 'In `plant`, build the struct with `Crop { name: String::from(name), days_left }`.'
+  - es: 'En `water`, comprueba `if crop.days_left > 0` y entonces haz `crop.days_left -= 1;`.'
+    en: 'In `water`, check `if crop.days_left > 0` and then do `crop.days_left -= 1;`.'

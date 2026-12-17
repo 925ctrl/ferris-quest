@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe `grade(grams)`, que clasifica un huevo por su peso: menos de 53 g es `"S"`, de 53 a 62 es `"M"`, de 63 a 72 es `"L"` y 73 o más es `"XL"`. Usa un `match` con rangos.'
+  en: 'Write `grade(grams)`, which grades an egg by its weight: under 53 g is `"S"`, 53 to 62 is `"M"`, 63 to 72 is `"L"` and 73 or more is `"XL"`. Use a `match` with ranges.'
+goals:
+  small:
+    es: '`grade(40)` y `grade(52)` dan `"S"`'
+    en: '`grade(40)` and `grade(52)` give `"S"`'
+  medium:
+    es: '`grade(53)` y `grade(62)` dan `"M"`'
+    en: '`grade(53)` and `grade(62)` give `"M"`'
+  large:
+    es: '`grade(63)` y `grade(72)` dan `"L"`'
+    en: '`grade(63)` and `grade(72)` give `"L"`'
+  extra_large:
+    es: '`grade(73)` y `grade(90)` dan `"XL"`'
+    en: '`grade(73)` and `grade(90)` give `"XL"`'
+hints:
+  - es: 'Un brazo con rango se escribe `53..=62 => "M",`.'
+    en: 'An arm with a range is written `53..=62 => "M",`.'
+  - es: 'Para "menos de 53" puedes usar `0..=52`, y para "73 o más", el comodín `_` al final.'
+    en: 'For "under 53" you can use `0..=52`, and for "73 or more", the `_` wildcard at the end.'

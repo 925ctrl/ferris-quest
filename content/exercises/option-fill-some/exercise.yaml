@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `half` devuelve la mitad de un número par, y nada si es impar. Debe imprimir `Some(4)` y `None`.'
+  en: 'Fill in the gaps: `half` returns half of an even number, and nothing if it is odd. It must print `Some(4)` and `None`.'
+code: |-
+  fn half(n: u32) -> ___<u32> {
+      if n % 2 == 0 {
+          ___(n / 2)
+      } else {
+          ___
+      }
+  }
+
+  fn main() {
+      println!("{:?}", half(8));
+      println!("{:?}", half(7));
+  }
+answers: ['Option', 'Some', 'None']
+hints:
+  - es: 'El tipo de "quizá un `u32`" es un enum de la biblioteca estándar.'
+    en: 'The type for "maybe a `u32`" is an enum from the standard library.'
+  - es: 'Sus dos variantes son "hay algo" y "no hay nada".'
+    en: 'Its two variants are "there is something" and "there is nothing".'

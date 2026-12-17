@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: '`Plot(u32, u32)` es una parcela de tierra: ancho y alto en metros. Escribe `area(plot)`, que devuelve los metros cuadrados, y `fence(plot)`, que devuelve los metros de valla para rodearla (el perímetro).'
+  en: '`Plot(u32, u32)` is a plot of land: width and height in metres. Write `area(plot)`, which returns the square metres, and `fence(plot)`, which returns the metres of fence needed around it (the perimeter).'
+goals:
+  area_of_plot:
+    es: '`area(&Plot(4, 3))` devuelve `12`'
+    en: '`area(&Plot(4, 3))` returns `12`'
+  fence_of_plot:
+    es: '`fence(&Plot(4, 3))` devuelve `14`'
+    en: '`fence(&Plot(4, 3))` returns `14`'
+  square_plot:
+    es: 'Una parcela de 5 × 5 tiene 25 m² y 20 m de valla'
+    en: 'A 5 × 5 plot has 25 m² and 20 m of fence'
+hints:
+  - es: 'Los campos de un tuple struct se leen con `.0` y `.1`.'
+    en: 'The fields of a tuple struct are read with `.0` and `.1`.'
+  - es: 'El perímetro es dos veces el ancho más dos veces el alto: `2 * plot.0 + 2 * plot.1`.'
+    en: 'The perimeter is twice the width plus twice the height: `2 * plot.0 + 2 * plot.1`.'

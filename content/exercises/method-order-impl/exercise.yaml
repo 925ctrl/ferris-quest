@@ -1,0 +1,23 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: el struct `Hen`, un `impl` con el método `lay` que suma un huevo, y un `main` que lo usa.'
+  en: 'Put the lines in order: the `Hen` struct, an `impl` with the `lay` method that adds one egg, and a `main` that uses it.'
+lines:
+  - struct Hen {
+  - '    eggs: u32,'
+  - '}'
+  - impl Hen {
+  - '    fn lay(&mut self) {'
+  - '        self.eggs += 1;'
+  - '    }'
+  - '}'
+  - fn main() {
+  - '    let mut hen = Hen { eggs: 0 };'
+  - '    hen.lay();'
+  - '    println!("{}", hen.eggs);'
+  - '}'
+hints:
+  - es: 'Primero se define el struct, después su `impl` y al final `main`.'
+    en: 'First you define the struct, then its `impl` and finally `main`.'
+  - es: 'El método va dentro del bloque `impl Hen { ... }`.'
+    en: 'The method goes inside the `impl Hen { ... }` block.'

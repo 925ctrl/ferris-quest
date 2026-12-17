@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: Tienes un `match` sobre un enum de tres variantes, pero solo escribiste brazos para dos. ¿Qué pasa?
+  en: You have a `match` on an enum with three variants, but you only wrote arms for two. What happens?
+options:
+  - es: Compila, y si llega la tercera variante no pasa nada.
+    en: It compiles, and if the third variant arrives nothing happens.
+  - es: Compila, pero el programa se detiene si llega la tercera variante.
+    en: It compiles, but the program stops if the third variant arrives.
+  - es: No compila, porque `match` tiene que cubrir todos los casos.
+    en: It does not compile, because `match` has to cover every case.
+answer: 2
+explain:
+  es: '`match` es exhaustivo: el compilador da el error E0004 si falta algún caso. Puedes añadir el brazo que falta o un comodín `_`.'
+  en: '`match` is exhaustive: the compiler gives error E0004 if a case is missing. You can add the missing arm or a `_` wildcard.'
+hints:
+  - es: El compilador comprueba los `match` antes de que el programa se ejecute.
+    en: The compiler checks `match` expressions before the program runs.

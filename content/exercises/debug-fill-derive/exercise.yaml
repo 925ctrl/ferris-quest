@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para poder imprimir la oveja con `{:?}` y compararla con `==`. Debe imprimir `Sheep { wool: 3 }` y `true`.'
+  en: 'Fill in the gaps so the sheep can be printed with `{:?}` and compared with `==`. It must print `Sheep { wool: 3 }` and `true`.'
+code: |-
+  #[derive(___, PartialEq)]
+  struct Sheep {
+      wool: u32,
+  }
+
+  fn main() {
+      let dolly = Sheep { wool: 3 };
+      println!("{___}", dolly);
+      println!("{}", dolly == Sheep { wool: 3 });
+  }
+answers: ['Debug', ':?']
+hints:
+  - es: El trait que permite imprimir para depurar se llama igual que el modo depuración en inglés.
+    en: The trait that allows debug printing has the same name as debug mode.
+  - es: 'El formato de depuración se escribe con dos puntos y una interrogación entre las llaves.'
+    en: 'The debug format is written with a colon and a question mark inside the braces.'

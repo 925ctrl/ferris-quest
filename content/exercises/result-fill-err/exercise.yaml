@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `plant` falla si no quedan semillas. Debe imprimir `Ok(4)` y `Err("No quedan semillas")`.'
+  en: 'Fill in the gaps: `plant` fails if there are no seeds left. It must print `Ok(4)` and `Err("No quedan semillas")`.'
+code: |-
+  fn plant(seeds: u32) -> ___<u32, String> {
+      if seeds == 0 {
+          ___(String::from("No quedan semillas"))
+      } else {
+          ___(seeds - 1)
+      }
+  }
+
+  fn main() {
+      println!("{:?}", plant(5));
+      println!("{:?}", plant(0));
+  }
+answers: ['Result', 'Err', 'Ok']
+hints:
+  - es: 'El tipo para operaciones que pueden fallar tiene dos parámetros: el valor y el error.'
+    en: 'The type for operations that can fail has two parameters: the value and the error.'
+  - es: 'Sus variantes son "todo bien" y "error".'
+    en: 'Its variants are "all good" and "error".'

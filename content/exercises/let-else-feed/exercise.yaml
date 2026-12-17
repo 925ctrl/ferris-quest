@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe `feed(hay, animals)`: reparte los kilos de heno entre los animales a partes iguales. Si no hay heno (`None`) devuelve `"Sin heno"`, si no hay animales devuelve `"Sin animales"`, y si no, `"Cada animal come N kg"` (división entera). Usa `let else` para sacar el heno.'
+  en: 'Write `feed(hay, animals)`: share the kilos of hay equally among the animals. If there is no hay (`None`) return `"Sin heno"`, if there are no animals return `"Sin animales"`, and otherwise `"Cada animal come N kg"` (integer division). Use `let else` to get the hay out.'
+goals:
+  shares_hay:
+    es: '`feed(Some(12), 4)` da `"Cada animal come 3 kg"`'
+    en: '`feed(Some(12), 4)` gives `"Cada animal come 3 kg"`'
+  rounds_down:
+    es: '`feed(Some(10), 3)` da `"Cada animal come 3 kg"`'
+    en: '`feed(Some(10), 3)` gives `"Cada animal come 3 kg"`'
+  no_hay:
+    es: '`feed(None, 4)` da `"Sin heno"`'
+    en: '`feed(None, 4)` gives `"Sin heno"`'
+  no_animals:
+    es: '`feed(Some(12), 0)` da `"Sin animales"`'
+    en: '`feed(Some(12), 0)` gives `"Sin animales"`'
+hints:
+  - es: 'Empieza con `let Some(kilos) = hay else { return String::from("Sin heno"); };`.'
+    en: 'Start with `let Some(kilos) = hay else { return String::from("Sin heno"); };`.'
+  - es: 'Comprueba `animals == 0` antes de dividir: dividir entre 0 es un panic.'
+    en: 'Check `animals == 0` before dividing: dividing by 0 is a panic.'

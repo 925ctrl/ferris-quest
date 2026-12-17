@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuándo es mejor un `match` que un `if let`?'
+  en: 'When is a `match` better than an `if let`?'
+options:
+  - es: Cuando solo te importa un caso y el resto da igual.
+    en: When you only care about one case and the rest does not matter.
+  - es: Cuando cada variante necesita algo distinto y quieres que el compilador compruebe que no se te escapa ninguna.
+    en: When each variant needs something different and you want the compiler to check that you do not miss any.
+  - es: Nunca, `if let` siempre es mejor.
+    en: Never, `if let` is always better.
+answer: 1
+explain:
+  es: '`if let` es un atajo para un solo patrón y no comprueba que cubras todos los casos. `match` sí lo comprueba.'
+  en: '`if let` is a shortcut for a single pattern and does not check that you cover every case. `match` does.'
+hints:
+  - es: ¿Cuál de los dos es exhaustivo?
+    en: Which of the two is exhaustive?

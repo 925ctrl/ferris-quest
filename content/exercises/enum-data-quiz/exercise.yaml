@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Con `enum Field { Empty, Planted(String) }`, ¿qué es `Field::Planted(String::from("trigo"))`?'
+  en: 'With `enum Field { Empty, Planted(String) }`, what is `Field::Planted(String::from("trigo"))`?'
+options:
+  - es: Un valor de tipo `String`.
+    en: A value of type `String`.
+  - es: Un valor de tipo `Field` que lleva dentro el texto `"trigo"`.
+    en: A value of type `Field` that carries the text `"trigo"` inside.
+  - es: Un error, porque las variantes no pueden llevar datos.
+    en: An error, because variants cannot carry data.
+answer: 1
+explain:
+  es: Cada variante puede llevar sus propios datos, pero el valor sigue siendo del tipo del enum. Para sacar el `String` hace falta un `match`.
+  en: Each variant can carry its own data, but the value is still of the enum's type. To get the `String` out you need a `match`.
+hints:
+  - es: '`Empty` y `Planted(...)` son el mismo tipo.'
+    en: '`Empty` and `Planted(...)` are the same type.'

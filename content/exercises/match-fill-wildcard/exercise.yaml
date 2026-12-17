@@ -1,0 +1,26 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: el 1 y el 7 dan suerte, del 2 al 6 son normales, y cualquier otro número es raro. Debe imprimir `suerte`, `normal` y `raro`.'
+  en: 'Fill in the gaps: 1 and 7 are lucky, 2 to 6 are normal, and any other number is weird. It must print `suerte`, `normal` and `raro`.'
+code: |-
+  fn luck(n: u32) -> &'static str {
+      match n {
+          1 ___ 7 => "suerte",
+          2___6 => "normal",
+          ___ => "raro",
+      }
+  }
+
+  fn main() {
+      println!("{}", luck(7));
+      println!("{}", luck(4));
+      println!("{}", luck(42));
+  }
+answers: ['|', '..=', '_']
+hints:
+  - es: 'Varios patrones en un brazo se separan con una barra vertical.'
+    en: 'Several patterns in one arm are separated with a vertical bar.'
+  - es: 'Un rango que incluye el final se escribe con dos puntos y un igual.'
+    en: 'A range that includes the end is written with two dots and an equals sign.'
+  - es: 'El comodín que encaja con todo es un guion bajo.'
+    en: 'The wildcard that matches anything is an underscore.'

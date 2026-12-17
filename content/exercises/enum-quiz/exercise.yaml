@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuál es la diferencia principal entre un struct y un enum?'
+  en: 'What is the main difference between a struct and an enum?'
+options:
+  - es: Un struct tiene todos sus campos a la vez; un enum es exactamente una de sus variantes.
+    en: A struct has all its fields at once; an enum is exactly one of its variants.
+  - es: Un struct puede tener métodos y un enum no.
+    en: A struct can have methods and an enum cannot.
+  - es: Un enum solo puede guardar números.
+    en: An enum can only hold numbers.
+answer: 0
+explain:
+  es: 'Un struct es "A y B y C"; un enum es "A o B o C". Los dos pueden tener `impl` con métodos.'
+  en: 'A struct is "A and B and C"; an enum is "A or B or C". Both can have an `impl` with methods.'
+hints:
+  - es: Piensa en "y" frente a "o".
+    en: Think "and" versus "or".

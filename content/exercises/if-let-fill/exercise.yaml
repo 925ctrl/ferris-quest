@@ -1,0 +1,17 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para imprimir el premio solo si existe. Debe imprimir `Ganaste: un pato dorado`.'
+  en: 'Fill in the gaps to print the prize only if there is one. It must print `Ganaste: un pato dorado`.'
+code: |-
+  fn main() {
+      let prize: Option<&str> = Some("un pato dorado");
+      ___ let ___(item) = prize {
+          println!("Ganaste: {item}");
+      }
+  }
+answers: ['if', 'Some']
+hints:
+  - es: 'La construcción se llama `if let`.'
+    en: 'The construct is called `if let`.'
+  - es: 'El patrón va a la izquierda del `=`: la variante que tiene un valor dentro.'
+    en: 'The pattern goes to the left of the `=`: the variant that holds a value.'
