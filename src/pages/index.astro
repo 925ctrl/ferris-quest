@@ -1,0 +1,19 @@
+---
+// Static root: send visitors to their language. No JS needed for the fallback link.
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ferris Quest</title>
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <script is:inline>
+      location.replace(navigator.language?.toLowerCase().startsWith('es') ? '/es/' : '/en/');
+    </script>
+  </head>
+  <body>
+    <a href="/es/">Español</a> · <a href="/en/">English</a>
+  </body>
+</html>

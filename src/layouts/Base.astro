@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { otherLocalePath, useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  locale: Locale;
+  description?: string;
+}
+
+const { title, locale, description } = Astro.props;
+const t = useTranslations(locale);
+const other: Locale = locale === 'es' ? 'en' : 'es';
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === 'Ferris Quest' ? title : `${title} · Ferris Quest`}</title>
+    <meta name="description" content={description ?? t('site.tagline')} />
+    <link rel="alternate" hreflang={other} href={otherLocalePath(Astro.url.pathname, other)} />
+  </head>
+  <body>
+    <header class="hud">
+      <a class="sign" href={`/${locale}/`}>🦀 Ferris Quest</a>
+      <a class="sign" href={otherLocalePath(Astro.url.pathname, other)} hreflang={other} lang={other}>{t('lang.switch')}</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>{t('footer.disclaimer')}</p>
+      <p>{t('footer.license')}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  main {
+    flex: 1;
+    width: min(100% - 2rem, 52rem);
+    margin-inline: auto;
+    padding-block: 1rem 3rem;
+  }
+  footer {
+    background: var(--wood-dark);
+    color: var(--parchment);
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 1rem;
+  }
+  footer p { margin: 0.25rem 0; }
+</style>

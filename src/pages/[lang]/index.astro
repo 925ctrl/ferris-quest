@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { locales, useTranslations, type Locale } from '../../i18n/ui';
+import { lessonSlug, lessonsFor } from '../../lib/lessons';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const lessons = lessonsFor(await getCollection('lessons'), locale);
+---
+
+<Base title="Ferris Quest" locale={locale}>
+  <section class="parchment">
+    <h1>Ferris Quest</h1>
+    <p>{t('site.tagline')}</p>
+    <p>{t('home.wip')}</p>
+    <h2>{t('nav.lessons')}</h2>
+    <ul>
+      {lessons.map((l) => (
+        <li>
+          <a href={`/${locale}/learn/${lessonSlug(l)}/`}>{t('lesson.zone')} {l.data.zone} · {l.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
