@@ -1,0 +1,25 @@
+kind: code
+prompt:
+  es: 'Una suma larga no debe acaparar el ejecutor. Escribe `tally(numbers, every)`: suma todos los números y, cada vez que termina de sumar `every` números (después del número `every`, del `2 * every`...), cede el turno con `yield_now().await`. Si `every` es 0, no cede nunca. Escribe también `tally_all(groups, every)`, que suma cada grupo con `tally` uno detrás de otro y devuelve las sumas en orden. `yield_now` ya está escrito.'
+  en: 'A long sum must not hog the executor. Write `tally(numbers, every)`: it adds up all the numbers and, each time it finishes adding `every` numbers (after number `every`, after number `2 * every`...), gives up its turn with `yield_now().await`. If `every` is 0, it never gives it up. Also write `tally_all(groups, every)`, which adds up each group with `tally` one after another and returns the sums in order. `yield_now` is already written.'
+goals:
+  sums_numbers:
+    es: '`tally(&[1, 2, 3, 4], 2)` da 10, y una lista vacía da 0'
+    en: '`tally(&[1, 2, 3, 4], 2)` gives 10, and an empty list gives 0'
+  yields_every_chunk:
+    es: 'Con 10 números y `every = 3` cede 3 veces (4 `poll`); con 9 números, también 3'
+    en: 'With 10 numbers and `every = 3` it yields 3 times (4 `poll`s); with 9 numbers, also 3'
+  zero_never_yields:
+    es: 'Con `every = 0` termina en un solo `poll`'
+    en: 'With `every = 0` it finishes in a single `poll`'
+  shares_the_thread:
+    es: 'En un ejecutor por turnos, una tarea vigía se ejecuta después del primer bloque de la suma, no al final'
+    en: 'In a turn-based executor, a lookout task runs after the first chunk of the sum, not at the end'
+  tallies_groups:
+    es: '`tally_all` da la suma de cada grupo y cede en cada bloque de cada grupo'
+    en: '`tally_all` gives the sum of each group and yields on every chunk of each group'
+hints:
+  - es: 'Recorre con `for (i, n) in numbers.iter().enumerate()`, suma `n` y comprueba `every > 0 && (i + 1) % every == 0` para hacer `yield_now().await`.'
+    en: 'Loop with `for (i, n) in numbers.iter().enumerate()`, add `n` and check `every > 0 && (i + 1) % every == 0` to call `yield_now().await`.'
+  - es: '`tally_all`: un bucle que hace `sums.push(tally(group, every).await)`.'
+    en: '`tally_all`: a loop that does `sums.push(tally(group, every).await)`.'

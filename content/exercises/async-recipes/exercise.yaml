@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'El recetario de la ciudadela usa funciones async (y `block_on`, ya escrito, para ejecutarlas). La despensa es una lista de `(ingrediente, cantidad)`. `fetch(ingredient, pantry)` da la cantidad que hay de un ingrediente, o `None`. `can_cook(recipe, pantry)` dice si hay de todo lo que pide la receta, usando `fetch(...).await`. `cookable(recipes, pantry)` da los nombres de las recetas que se pueden cocinar, en orden.'
+  en: 'The citadel recipe book uses async functions (and `block_on`, already written, to run them). The pantry is a list of `(ingredient, amount)`. `fetch(ingredient, pantry)` gives the amount of an ingredient there is, or `None`. `can_cook(recipe, pantry)` says whether there is enough of everything the recipe asks for, using `fetch(...).await`. `cookable(recipes, pantry)` gives the names of the recipes that can be cooked, in order.'
+goals:
+  fetches_amounts:
+    es: '`fetch("flour", ...)` da `Some(5)` y `fetch("salt", ...)` da `None`'
+    en: '`fetch("flour", ...)` gives `Some(5)` and `fetch("salt", ...)` gives `None`'
+  checks_recipe:
+    es: 'Una receta con 2 de harina y 1 huevo se puede cocinar; una con 9 de harina, no'
+    en: 'A recipe with 2 flour and 1 egg can be cooked; one with 9 flour cannot'
+  missing_ingredient:
+    es: 'Una receta con un ingrediente que no hay no se puede cocinar'
+    en: 'A recipe with an ingredient that is not there cannot be cooked'
+  lists_cookable:
+    es: '`cookable` da `["bread", "omelette"]` y deja fuera la tarta'
+    en: '`cookable` gives `["bread", "omelette"]` and leaves out the cake'
+hints:
+  - es: '`fetch`: `pantry.iter().find(|(name, _)| *name == ingredient).map(|(_, amount)| *amount)`.'
+    en: '`fetch`: `pantry.iter().find(|(name, _)| *name == ingredient).map(|(_, amount)| *amount)`.'
+  - es: 'En `can_cook`, recorre la receta con un `for`: si `fetch(ingredient, pantry).await` da `None` o menos de lo necesario, devuelve `false`.'
+    en: 'In `can_cook`, walk the recipe with a `for`: if `fetch(ingredient, pantry).await` gives `None` or less than needed, return `false`.'
+  - es: 'Los closures de los iteradores no pueden usar `.await` dentro; en `cookable` usa un `for` normal y `if can_cook(recipe, pantry).await { ... }`.'
+    en: 'Iterator closures cannot use `.await` inside; in `cookable` use a normal `for` and `if can_cook(recipe, pantry).await { ... }`.'

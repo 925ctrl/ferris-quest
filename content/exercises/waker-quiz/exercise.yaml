@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En el `block_on` de la lección, ¿qué hace el thread cuando el future devuelve `Pending`?'
+  en: 'In the lesson''s `block_on`, what does the thread do when the future returns `Pending`?'
+options:
+  - es: 'Se duerme con `thread::park()` hasta que el waker lo despierta con `unpark()`, sin gastar procesador.'
+    en: 'It sleeps with `thread::park()` until the waker wakes it with `unpark()`, without using the processor.'
+  - es: 'Vuelve a hacer `poll` enseguida, una y otra vez, hasta que da `Ready`.'
+    en: 'It calls `poll` again right away, over and over, until it gives `Ready`.'
+  - es: 'Abandona el future y devuelve un valor por defecto.'
+    en: 'It drops the future and returns a default value.'
+answer: 0
+explain:
+  es: 'Esa es la diferencia con la versión de `Waker::noop()`: en vez de preguntar sin parar, duerme, y el waker es lo que lo despierta cuando el future puede avanzar.'
+  en: 'That is the difference from the `Waker::noop()` version: instead of asking non-stop, it sleeps, and the waker is what wakes it when the future can move forward.'
+hints:
+  - es: '¿Qué hace `wake` en `ThreadWaker`?'
+    en: 'What does `wake` do in `ThreadWaker`?'

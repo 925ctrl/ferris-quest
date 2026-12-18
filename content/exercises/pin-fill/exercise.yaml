@@ -1,0 +1,26 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: fija el future en la pila, crea un contexto con el waker que no hace nada y fija otro future en el montón. Debe imprimir `42`.'
+  en: 'Fill in the gaps: pin the future on the stack, create a context with the do-nothing waker and pin another future on the heap. It must print `42`.'
+code: |-
+  use std::pin::{Pin, pin};
+  use std::task::{Context, Poll, Waker};
+
+  async fn gold() -> u32 {
+      42
+  }
+
+  fn main() {
+      let mut future = ___!(gold());
+      let mut cx = Context::from_waker(Waker::___());
+      match future.as_mut().poll(&mut cx) {
+          Poll::Ready(value) => println!("{value}"),
+          Poll::Pending => println!("not yet"),
+      }
+      let boxed: Pin<Box<dyn Future<Output = u32>>> = Box::___(gold());
+      drop(boxed);
+  }
+answers: ['pin', 'noop', 'pin']
+hints:
+  - es: 'En la pila, la macro `pin!`; en el montón, `Box::pin`. El waker que no hace nada es `Waker::noop()`.'
+    en: 'On the stack, the `pin!` macro; on the heap, `Box::pin`. The do-nothing waker is `Waker::noop()`.'

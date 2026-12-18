@@ -1,0 +1,33 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: un bloque async que se queda con `name` y espera el saludo. Debe imprimir `welcome, Ana`.'
+  en: 'Fill in the gaps: an async block that takes ownership of `name` and waits for the greeting. It must print `welcome, Ana`.'
+code: |-
+  use std::pin::pin;
+  use std::task::{Context, Poll, Waker};
+
+  async fn greet(name: &str) -> String {
+      format!("welcome, {name}")
+  }
+
+  fn main() {
+      let name = String::from("Ana");
+      let visit = ___ ___ {
+          greet(&name).___
+      };
+      println!("{}", block_on(visit));
+  }
+
+  fn block_on<F: Future>(future: F) -> F::Output {
+      let mut future = pin!(future);
+      let mut cx = Context::from_waker(Waker::noop());
+      loop {
+          if let Poll::Ready(value) = future.as_mut().poll(&mut cx) {
+              return value;
+          }
+      }
+  }
+answers: ['async', 'move', 'await']
+hints:
+  - es: 'Un bloque que se queda con lo que usa es `async move { ... }`.'
+    en: 'A block that takes ownership of what it uses is `async move { ... }`.'

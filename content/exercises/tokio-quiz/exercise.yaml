@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Dentro de una tarea de tokio escribes `std::thread::sleep(Duration::from_secs(1))` en lugar de `tokio::time::sleep(...).await`. ¿Qué cambia?'
+  en: 'Inside a tokio task you write `std::thread::sleep(Duration::from_secs(1))` instead of `tokio::time::sleep(...).await`. What changes?'
+options:
+  - es: 'El thread entero se bloquea un segundo, y las demás tareas que le tocaban a ese thread no pueden avanzar.'
+    en: 'The whole thread is blocked for a second, and the other tasks that thread was running cannot move forward.'
+  - es: 'Nada: tokio convierte cualquier espera en asíncrona.'
+    en: 'Nothing: tokio turns any wait into an asynchronous one.'
+  - es: 'No compila dentro de una tarea async.'
+    en: 'It does not compile inside an async task.'
+answer: 0
+explain:
+  es: '`tokio::time::sleep` es un future que cede el turno mientras espera. `thread::sleep` no sabe nada de futures: duerme el thread y se lleva por delante a todas las tareas que comparten ese thread.'
+  en: '`tokio::time::sleep` is a future that gives up its turn while it waits. `thread::sleep` knows nothing about futures: it puts the thread to sleep and takes down every task sharing that thread.'
+hints:
+  - es: '¿Cuál de las dos lleva `.await`?'
+    en: 'Which of the two has `.await`?'

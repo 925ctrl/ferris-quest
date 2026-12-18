@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'El camino a la ciudadela tiene peajes. Implementa `Future` para `Toll` (con `Output = u32`): cada `poll` suma 1 a `polls`; si ya no quedan `gates`, termina con `Ready(polls)`; si quedan, resta una, despierta al waker con `wake_by_ref()` y da `Pending`. `toll(gates)` crea un peaje con `polls` a 0. `journey(gates)` es un `async fn` que hace `.await` de un peaje por cada número de la lista y suma lo que da cada uno.'
+  en: 'The road to the citadel has tolls. Implement `Future` for `Toll` (with `Output = u32`): each `poll` adds 1 to `polls`; if there are no `gates` left, it finishes with `Ready(polls)`; if there are, it subtracts one, wakes the waker with `wake_by_ref()` and gives `Pending`. `toll(gates)` creates a toll with `polls` at 0. `journey(gates)` is an `async fn` that `.await`s one toll per number in the list and adds up what each one gives.'
+goals:
+  ready_at_once:
+    es: '`toll(0)` da `Ready(1)` en el primer `poll`'
+    en: '`toll(0)` gives `Ready(1)` on the first `poll`'
+  pending_then_ready:
+    es: '`toll(2)` da `Pending`, `Pending` y luego `Ready(3)`'
+    en: '`toll(2)` gives `Pending`, `Pending` and then `Ready(3)`'
+  wakes_before_pending:
+    es: 'Hasta terminar, `toll(3)` llama al waker 3 veces'
+    en: 'Until it finishes, `toll(3)` calls the waker 3 times'
+  journey_adds_polls:
+    es: '`journey(&[0, 2, 1])` da 6, y un viaje sin peajes da 0'
+    en: '`journey(&[0, 2, 1])` gives 6, and a journey with no tolls gives 0'
+hints:
+  - es: 'La firma es `fn poll(mut self: Pin<&mut Self>, cx: &mut Context<''_>) -> Poll<u32>`. Como `Toll` solo tiene números, `self.polls += 1` funciona directamente.'
+    en: 'The signature is `fn poll(mut self: Pin<&mut Self>, cx: &mut Context<''_>) -> Poll<u32>`. Since `Toll` only holds numbers, `self.polls += 1` works directly.'
+  - es: 'Si `self.gates == 0`, `return Poll::Ready(self.polls);`. Si no, `self.gates -= 1; cx.waker().wake_by_ref(); Poll::Pending`.'
+    en: 'If `self.gates == 0`, `return Poll::Ready(self.polls);`. Otherwise, `self.gates -= 1; cx.waker().wake_by_ref(); Poll::Pending`.'
+  - es: '`journey`: `let mut total = 0; for g in gates { total += toll(*g).await; } total`.'
+    en: '`journey`: `let mut total = 0; for g in gates { total += toll(*g).await; } total`.'

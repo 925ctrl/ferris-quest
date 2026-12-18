@@ -1,0 +1,42 @@
+kind: fill
+prompt:
+  es: 'Completa el future hecho a mano: el tipo del resultado se llama `Output`, termina con el valor 7 y, mientras falten llamadas, pide que lo vuelvan a preguntar. Debe imprimir `7`.'
+  en: 'Complete the hand-made future: the result type is called `Output`, it finishes with the value 7 and, while calls are left, it asks to be polled again. It must print `7`.'
+code: |-
+  use std::pin::{Pin, pin};
+  use std::task::{Context, Poll, Waker};
+
+  struct Knock {
+      left: u32,
+  }
+
+  impl Future for Knock {
+      type ___ = u32;
+
+      fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<u32> {
+          if self.left == 0 {
+              return Poll::___(7);
+          }
+          self.left -= 1;
+          cx.waker().wake_by_ref();
+          Poll::___
+      }
+  }
+
+  fn main() {
+      println!("{}", block_on(Knock { left: 2 }));
+  }
+
+  fn block_on<F: Future>(future: F) -> F::Output {
+      let mut future = pin!(future);
+      let mut cx = Context::from_waker(Waker::noop());
+      loop {
+          if let Poll::Ready(value) = future.as_mut().poll(&mut cx) {
+              return value;
+          }
+      }
+  }
+answers: ['Output', 'Ready', 'Pending']
+hints:
+  - es: 'Las dos variantes de `Poll` son `Ready(valor)` y `Pending`.'
+    en: 'The two variants of `Poll` are `Ready(value)` and `Pending`.'

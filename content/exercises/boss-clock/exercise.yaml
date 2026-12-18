@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'Un ejecutor con reloj virtual. `Clock` es un reloj compartido (se clona barato) que empieza en 0. `clock.sleep(ticks)` crea un `Sleep` con plazo `ahora + ticks`, y su `poll` da `Ready` cuando la hora llega al plazo. `run(clock, tasks)` hace rondas: en cada una hace `poll` una vez a cada tarea pendiente, en orden, y quita las que terminan; si quedan tareas, el reloj avanza un tic. Devuelve la hora a la que terminó la última. `timeout(clock, ticks, future)` hace `poll` primero al future y después a un `sleep(ticks)`: `Some(valor)` si el future termina antes o en el mismo tic, `None` si gana el plazo.'
+  en: 'An executor with a virtual clock. `Clock` is a shared clock (cheap to clone) that starts at 0. `clock.sleep(ticks)` creates a `Sleep` with deadline `now + ticks`, and its `poll` gives `Ready` when the time reaches the deadline. `run(clock, tasks)` does rounds: in each one it polls every pending task once, in order, and removes the ones that finish; if tasks are left, the clock moves one tick. It returns the time when the last one finished. `timeout(clock, ticks, future)` polls the future first and then a `sleep(ticks)`: `Some(value)` if the future finishes earlier or on the same tick, `None` if the deadline wins.'
+goals:
+  sleep_waits_for_deadline:
+    es: '`sleep(2)` da `Pending` a las horas 0 y 1 y `Ready` a la 2; `sleep(0)` está listo enseguida'
+    en: '`sleep(2)` gives `Pending` at times 0 and 1 and `Ready` at 2; `sleep(0)` is ready right away'
+  runs_in_virtual_time:
+    es: 'Una tarea que duerme 3 y otra que duerme 1 y luego 1 más dejan `["b at 1", "b at 2", "a at 3"]`, y `run` da 3'
+    en: 'A task sleeping 3 and another sleeping 1 and then 1 more leave `["b at 1", "b at 2", "a at 3"]`, and `run` gives 3'
+  same_tick_keeps_task_order:
+    es: 'Tres tareas que despiertan en el mismo tic siguen el orden de la lista'
+    en: 'Three tasks that wake on the same tick keep the list order'
+  no_sleep_no_time:
+    es: 'Sin esperas el reloj no avanza: `run` da 0, también sin tareas'
+    en: 'With no waits the clock does not move: `run` gives 0, also with no tasks'
+  timeout_in_time:
+    es: 'Un future que tarda 3 con un límite de 5 da `Some` a la hora 3'
+    en: 'A future taking 3 with a limit of 5 gives `Some` at time 3'
+  timeout_cancels:
+    es: 'Un future que tarda 10 con un límite de 2 da `None` a la hora 2, y su código posterior no se ejecuta'
+    en: 'A future taking 10 with a limit of 2 gives `None` at time 2, and its later code never runs'
+hints:
+  - es: '`sleep`: `Sleep { clock: self.clone(), deadline: self.now() + ticks }`. Su `poll` compara `self.clock.now() >= self.deadline`.'
+    en: '`sleep`: `Sleep { clock: self.clone(), deadline: self.now() + ticks }`. Its `poll` compares `self.clock.now() >= self.deadline`.'
+  - es: '`run`: con `Context::from_waker(Waker::noop())`, en un `loop` usa `tasks.retain_mut(|task| task.as_mut().poll(&mut cx).is_pending())`; si queda vacía, devuelve la hora; si no, `clock.now.set(clock.now() + 1)`.'
+    en: '`run`: with `Context::from_waker(Waker::noop())`, in a `loop` use `tasks.retain_mut(|task| task.as_mut().poll(&mut cx).is_pending())`; if it is empty, return the time; otherwise `clock.now.set(clock.now() + 1)`.'
+  - es: '`timeout` es el `race` de la lección 7: fija el future y `clock.sleep(ticks)` con `pin!` y usa `poll_fn`.'
+    en: '`timeout` is the `race` from lesson 7: pin the future and `clock.sleep(ticks)` with `pin!` and use `poll_fn`.'

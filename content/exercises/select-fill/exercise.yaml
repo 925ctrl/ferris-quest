@@ -1,0 +1,30 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: un `select!` entre una carta lenta y un plazo de 10 ms, y después un `timeout` de 100 ms a una carta rápida. Debe imprimir `deadline` y luego `letter`.'
+  en: 'Fill in the gaps: a `select!` between a slow letter and a 10 ms deadline, then a 100 ms `timeout` on a fast letter. It must print `deadline` and then `letter`.'
+code: |-
+  use std::time::Duration;
+  use tokio::time::{sleep, timeout};
+
+  async fn letter(ms: u64) -> &'static str {
+      sleep(Duration::from_millis(ms)).await;
+      "letter"
+  }
+
+  #[tokio::main]
+  async fn main() {
+      let first = tokio::___! {
+          text = letter(500) => text,
+          _ = sleep(Duration::from_millis(10)) => "deadline",
+      };
+      println!("{first}");
+
+      match ___(Duration::from_millis(100), letter(5)).await {
+          ___(text) => println!("{text}"),
+          Err(_) => println!("too late"),
+      }
+  }
+answers: ['select', 'timeout', 'Ok']
+hints:
+  - es: '`tokio::select!` se queda con lo primero que termina; `timeout` devuelve `Ok(valor)` si llega a tiempo.'
+    en: '`tokio::select!` keeps whatever finishes first; `timeout` returns `Ok(value)` if it arrives in time.'

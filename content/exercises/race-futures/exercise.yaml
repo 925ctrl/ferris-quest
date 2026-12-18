@@ -1,0 +1,25 @@
+kind: code
+prompt:
+  es: 'Escribe a mano lo que hacen `select!` y `timeout`, contando turnos en vez de milisegundos. `race(a, b)` hace `poll` a `a` y luego a `b` en cada turno, y da `Winner::First(valor)` o `Winner::Second(valor)` con el primero que termine (si los dos terminan en el mismo turno, gana `a`, porque va primero). `with_budget(budget, future)` deja que el future reciba como mucho `budget` `poll`: si termina, `Some(valor)`; si se le acaban los turnos, `None`. Con presupuesto 0 da `None` sin hacerle ningún `poll`.'
+  en: 'Write by hand what `select!` and `timeout` do, counting turns instead of milliseconds. `race(a, b)` polls `a` and then `b` on every turn, and gives `Winner::First(value)` or `Winner::Second(value)` with the first one to finish (if both finish on the same turn, `a` wins, because it goes first). `with_budget(budget, future)` lets the future get at most `budget` `poll`s: if it finishes, `Some(value)`; if it runs out of turns, `None`. With budget 0 it gives `None` without polling it at all.'
+goals:
+  race_picks_faster:
+    es: 'Entre un future con 3 pausas y otro con 1, gana el de 1 pausa, sea el primero o el segundo'
+    en: 'Between a future with 3 pauses and one with 1, the one with 1 pause wins, whether it is first or second'
+  race_tie_goes_first:
+    es: 'Si los dos terminan en el mismo turno, gana `First`'
+    en: 'If both finish on the same turn, `First` wins'
+  loser_is_cancelled:
+    es: 'El perdedor no llega a ejecutar el código que venía después de su `.await`'
+    en: 'The loser never runs the code that came after its `.await`'
+  budget_enough:
+    es: 'Un future con 3 pausas necesita 4 `poll`: con presupuesto 4 da `Some`'
+    en: 'A future with 3 pauses needs 4 `poll`s: with budget 4 it gives `Some`'
+  budget_runs_out:
+    es: 'Con presupuesto 3 da `None`, y con 0 da `None` sin hacer ningún `poll`'
+    en: 'With budget 3 it gives `None`, and with 0 it gives `None` without any `poll`'
+hints:
+  - es: 'Fija los dos futures con `pin!` y usa `poll_fn(|cx| ...)`: si `a.as_mut().poll(cx)` es `Ready(v)`, devuelve `Poll::Ready(Winner::First(v))`; si no, prueba con `b`; si no, `Poll::Pending`.'
+    en: 'Pin both futures with `pin!` and use `poll_fn(|cx| ...)`: if `a.as_mut().poll(cx)` is `Ready(v)`, return `Poll::Ready(Winner::First(v))`; otherwise try `b`; otherwise `Poll::Pending`.'
+  - es: '`with_budget`: lleva la cuenta en una variable `left`. En cada `poll`: si `left == 0`, `Poll::Ready(None)`; si no, resta 1 y haz `poll` al future, convirtiendo `Ready(v)` en `Ready(Some(v))`.'
+    en: '`with_budget`: keep count in a `left` variable. On each `poll`: if `left == 0`, `Poll::Ready(None)`; otherwise subtract 1 and poll the future, turning `Ready(v)` into `Ready(Some(v))`.'

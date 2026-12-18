@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Un buzón async para un solo thread, como un `mpsc` de tokio en pequeño. Emisores y receptor comparten un `Rc<RefCell<Inner<T>>>` con la cola de mensajes, cuántos emisores quedan y el waker del receptor, si está esperando. `send` deja el mensaje al final de la cola y, si hay un waker guardado, lo saca y lo despierta. Clonar un `Sender` suma un emisor; soltarlo (`Drop`) resta uno y, si era el último, despierta al receptor. `recv().await` da `Some(mensaje)` si hay alguno (el más antiguo); si no, `None` cuando ya no quedan emisores; si no, guarda el waker y da `Pending`. `pending()` dice cuántos mensajes esperan.'
+  en: 'An async mailbox for a single thread, like a small tokio `mpsc`. Senders and receiver share an `Rc<RefCell<Inner<T>>>` with the message queue, how many senders are left and the receiver''s waker, if it is waiting. `send` puts the message at the back of the queue and, if a waker is stored, takes it out and wakes it. Cloning a `Sender` adds a sender; dropping it (`Drop`) subtracts one and, if it was the last, wakes the receiver. `recv().await` gives `Some(message)` if there is any (the oldest); otherwise, `None` when no senders are left; otherwise, it stores the waker and gives `Pending`. `pending()` says how many messages are waiting.'
+goals:
+  delivers_in_order:
+    es: 'Los mensajes llegan en el orden en que se enviaron, y `pending` los cuenta'
+    en: 'Messages arrive in the order they were sent, and `pending` counts them'
+  waits_and_is_woken:
+    es: 'Con el buzón vacío, `recv` da `Pending`; un `send` despierta al receptor una vez y el siguiente `poll` recibe el mensaje'
+    en: 'With the box empty, `recv` gives `Pending`; a `send` wakes the receiver once and the next `poll` gets the message'
+  ends_when_senders_gone:
+    es: '`recv` da `None` solo cuando el buzón está vacío y no queda ningún emisor (tampoco clones)'
+    en: '`recv` gives `None` only when the box is empty and no sender is left (clones included)'
+  last_drop_wakes_receiver:
+    es: 'Soltar el último emisor despierta al receptor que esperaba; soltar uno que no es el último, no'
+    en: 'Dropping the last sender wakes the waiting receiver; dropping one that is not the last does not'
+  works_between_tasks:
+    es: 'En un ejecutor por turnos, dos tareas emisoras y una receptora dejan `["north1", "south1", "north2", "south2", "closed"]`'
+    en: 'In a turn-based executor, two sender tasks and a receiver task leave `["north1", "south1", "north2", "south2", "closed"]`'
+hints:
+  - es: '`send`: `let mut inner = self.shared.borrow_mut(); inner.queue.push_back(value); if let Some(waker) = inner.waker.take() { waker.wake(); }`.'
+    en: '`send`: `let mut inner = self.shared.borrow_mut(); inner.queue.push_back(value); if let Some(waker) = inner.waker.take() { waker.wake(); }`.'
+  - es: '`clone` suma 1 a `senders` y devuelve `Sender { shared: Rc::clone(&self.shared) }`. `drop` resta 1 y, si queda en 0, despierta igual que `send`.'
+    en: '`clone` adds 1 to `senders` and returns `Sender { shared: Rc::clone(&self.shared) }`. `drop` subtracts 1 and, if it hits 0, wakes just like `send`.'
+  - es: '`recv`: `poll_fn(|cx| { ... }).await` con tres casos: `queue.pop_front()` da algo → `Ready(Some)`; `senders == 0` → `Ready(None)`; si no, `inner.waker = Some(cx.waker().clone())` y `Pending`.'
+    en: '`recv`: `poll_fn(|cx| { ... }).await` with three cases: `queue.pop_front()` gives something → `Ready(Some)`; `senders == 0` → `Ready(None)`; otherwise, `inner.waker = Some(cx.waker().clone())` and `Pending`.'
