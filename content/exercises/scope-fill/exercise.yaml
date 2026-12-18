@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: abre un scope y lanza dentro un thread que toma prestado `gold` y escribe en `total`. Debe imprimir `30 3`.'
+  en: 'Fill in the gaps: open a scope and launch inside it a thread that borrows `gold` and writes to `total`. It must print `30 3`.'
+code: |-
+  use std::thread;
+
+  fn main() {
+      let gold = vec![5, 10, 15];
+      let mut total: i32 = 0;
+      thread::___(|s| {
+          s.___(|| {
+              total = gold.iter().sum();
+          });
+      });
+      println!("{total} {}", gold.len());
+  }
+answers: ['scope', 'spawn']
+hints:
+  - es: 'El scope se abre con `thread::scope` y sus threads se lanzan con `s.spawn`.'
+    en: 'The scope is opened with `thread::scope` and its threads are launched with `s.spawn`.'

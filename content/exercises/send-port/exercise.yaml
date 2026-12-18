@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'El registro de la guardia funciona en un solo thread, con `Rc<RefCell<...>>`, pero los tests lo usan desde varios threads y no compilan. Pásalo a la versión para threads: `Rc` por `Arc` y `RefCell` por `Mutex`, sin cambiar lo que hacen sus métodos (`record` apunta `"<guard>: <event>"`, `entries` da una copia en orden de llegada y `count_for` cuenta las entradas de un guardia). Después escribe `night_watch(log, guards, rounds)`: un thread por guardia, lanzado con `thread::spawn` y con su clon del registro, que apunta `"round 1"`, `"round 2"`... hasta `rounds`; la función espera a todos.'
+  en: 'The guard log works on a single thread, with `Rc<RefCell<...>>`, but the tests use it from several threads and do not compile. Port it to the thread version: `Rc` to `Arc` and `RefCell` to `Mutex`, without changing what its methods do (`record` writes `"<guard>: <event>"`, `entries` gives a copy in arrival order and `count_for` counts a guard''s entries). Then write `night_watch(log, guards, rounds)`: one thread per guard, launched with `thread::spawn` and with its own clone of the log, which writes `"round 1"`, `"round 2"`... up to `rounds`; the function waits for all of them.'
+goals:
+  records_in_order:
+    es: 'En un thread, `record("Ana", "gate shut")` y `record("Leo", "torch lit")` dan `["Ana: gate shut", "Leo: torch lit"]`'
+    en: 'On one thread, `record("Ana", "gate shut")` and `record("Leo", "torch lit")` give `["Ana: gate shut", "Leo: torch lit"]`'
+  clones_share_entries:
+    es: 'Lo que apunta un clon desde otro thread lo ve el original'
+    en: 'What a clone writes from another thread is seen by the original'
+  night_watch_rounds:
+    es: '`night_watch` con 3 guardias y 4 rondas deja 12 entradas, 4 de cada guardia'
+    en: '`night_watch` with 3 guards and 4 rounds leaves 12 entries, 4 per guard'
+  rounds_in_order_per_guard:
+    es: 'Las rondas de cada guardia aparecen en orden: `round 1`, `round 2`, `round 3`'
+    en: 'Each guard''s rounds appear in order: `round 1`, `round 2`, `round 3`'
+hints:
+  - es: 'Cambia los `use` a `use std::sync::{Arc, Mutex};`, el campo a `Arc<Mutex<Vec<String>>>`, y cada `borrow()`/`borrow_mut()` por `lock().unwrap()`.'
+    en: 'Change the `use` lines to `use std::sync::{Arc, Mutex};`, the field to `Arc<Mutex<Vec<String>>>`, and every `borrow()`/`borrow_mut()` to `lock().unwrap()`.'
+  - es: '`night_watch`: por cada guardia, `let log = log.clone(); let guard = guard.to_string();` y `thread::spawn(move || for r in 1..=rounds { log.record(&guard, &format!("round {r}")); })`. Guarda los handles y haz `join` de todos.'
+    en: '`night_watch`: for each guard, `let log = log.clone(); let guard = guard.to_string();` and `thread::spawn(move || for r in 1..=rounds { log.record(&guard, &format!("round {r}")); })`. Keep the handles and `join` all of them.'

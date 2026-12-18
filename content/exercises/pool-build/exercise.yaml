@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Construye tu pool. `ThreadPool::new(size)` lanza `size` workers que comparten el receptor de tareas (hace panic con `"pool needs at least one worker"` si `size` es 0). `size()` da cuántos hay. `execute(job)` envía una tarea. Cada worker, al terminar una tarea, suma 1 a un contador compartido que da `completed()`. Al soltar el pool (`Drop`), se cierra el canal y se espera a todos los workers, así que todas las tareas enviadas terminan. Escribe también `map_parallel(pool, inputs, f)`: calcula `f` de cada entrada en el pool y devuelve los resultados en el orden de las entradas.'
+  en: 'Build your pool. `ThreadPool::new(size)` launches `size` workers that share the task receiver (it panics with `"pool needs at least one worker"` if `size` is 0). `size()` gives how many there are. `execute(job)` sends a task. Each worker, after finishing a task, adds 1 to a shared counter that `completed()` returns. When the pool is dropped (`Drop`), the channel closes and every worker is waited for, so all the tasks sent get finished. Also write `map_parallel(pool, inputs, f)`: it computes `f` of each input on the pool and returns the results in the order of the inputs.'
+goals:
+  has_size:
+    es: '`ThreadPool::new(3).size()` da 3'
+    en: '`ThreadPool::new(3).size()` gives 3'
+  zero_workers_panics:
+    es: '`ThreadPool::new(0)` hace panic con `"pool needs at least one worker"`'
+    en: '`ThreadPool::new(0)` panics with `"pool needs at least one worker"`'
+  drop_finishes_all_jobs:
+    es: '50 tareas que tardan un poco han terminado todas cuando el pool se suelta'
+    en: '50 tasks that take a while have all finished when the pool is dropped'
+  counts_completed:
+    es: 'Tras 10 tareas, `completed()` llega a 10'
+    en: 'After 10 tasks, `completed()` reaches 10'
+  maps_in_order:
+    es: '`map_parallel` con los números del 1 al 20 y el cuadrado da `[1, 4, 9, ..., 400]` en orden'
+    en: '`map_parallel` with the numbers from 1 to 20 and squaring gives `[1, 4, 9, ..., 400]` in order'
+hints:
+  - es: 'En `new`, `assert!(size > 0, "pool needs at least one worker");`. Crea el canal, envuelve el receptor en `Arc::new(Mutex::new(...))` y lanza los workers dándole a cada uno un clon del receptor y del contador.'
+    en: 'In `new`, `assert!(size > 0, "pool needs at least one worker");`. Create the channel, wrap the receiver in `Arc::new(Mutex::new(...))` and launch the workers, giving each one a clone of the receiver and of the counter.'
+  - es: 'El worker: `loop { let message = rx.lock().unwrap().recv(); match message { Ok(job) => { job(); done.fetch_add(1, Ordering::SeqCst); } Err(_) => break } }`.'
+    en: 'The worker: `loop { let message = rx.lock().unwrap().recv(); match message { Ok(job) => { job(); done.fetch_add(1, Ordering::SeqCst); } Err(_) => break } }`.'
+  - es: '`map_parallel`: crea un canal; por cada `(i, x)` de `inputs` haz `execute` de una tarea que envía `(i, f(x))`. Recoge `inputs.len()` mensajes con `rx.iter().take(n)`, ordénalos por `i` y quédate con los valores.'
+    en: '`map_parallel`: create a channel; for each `(i, x)` of `inputs`, `execute` a task that sends `(i, f(x))`. Collect `inputs.len()` messages with `rx.iter().take(n)`, sort them by `i` and keep the values.'

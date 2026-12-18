@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuál de estos tipos es `Sync`, es decir, se puede usar a la vez desde varios threads con `&T`?'
+  en: 'Which of these types is `Sync`, that is, can be used at once from several threads through `&T`?'
+options:
+  - es: '`Mutex<Vec<u32>>`'
+    en: '`Mutex<Vec<u32>>`'
+  - es: '`RefCell<Vec<u32>>`'
+    en: '`RefCell<Vec<u32>>`'
+  - es: '`Cell<u32>`'
+    en: '`Cell<u32>`'
+answer: 0
+explain:
+  es: 'Los tres dejan cambiar el valor a través de un `&`, pero solo el `Mutex` lo hace por turnos de forma segura entre threads.'
+  en: 'All three let the value change through a `&`, but only the `Mutex` does it in turns, safely across threads.'
+hints:
+  - es: 'Busca el que tiene candado.'
+    en: 'Look for the one with a lock.'

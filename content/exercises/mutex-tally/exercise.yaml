@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'El castillo cuenta votos y guarda armas con varios threads a la vez. `tally(votes, workers)` reparte los votos en `workers` trozos seguidos (tamaño `len / workers` redondeado hacia arriba; 0 cuenta como 1), cada trozo en un thread de un `thread::scope`, y todos suman en un `Mutex<HashMap<String, u32>>` compartido. El `Armory` guarda armas en un `Mutex<Vec<String>>`, y todos sus métodos reciben `&self`: `new()`, `store(weapon)`, `take()` (saca la última guardada, o `None`) y `count()`.'
+  en: 'The castle counts votes and stores weapons with several threads at once. `tally(votes, workers)` splits the votes into `workers` consecutive pieces (size `len / workers` rounded up; 0 counts as 1), each piece on a thread of a `thread::scope`, and they all add into a shared `Mutex<HashMap<String, u32>>`. The `Armory` keeps weapons in a `Mutex<Vec<String>>`, and all its methods take `&self`: `new()`, `store(weapon)`, `take()` (takes out the last one stored, or `None`) and `count()`.'
+goals:
+  tallies_votes:
+    es: 'Con `["ana", "leo", "ana", "mia", "ana"]` y 2 workers, `ana` tiene 3, `leo` 1 y `mia` 1'
+    en: 'With `["ana", "leo", "ana", "mia", "ana"]` and 2 workers, `ana` has 3, `leo` 1 and `mia` 1'
+  tally_many_workers:
+    es: 'Mil votos con 8 workers dan el mismo resultado que con 1'
+    en: 'A thousand votes with 8 workers give the same result as with 1'
+  no_votes:
+    es: 'Sin votos, el recuento está vacío'
+    en: 'With no votes, the tally is empty'
+  armory_from_threads:
+    es: '4 threads que guardan 25 armas cada uno dejan 100 en la armería'
+    en: '4 threads storing 25 weapons each leave 100 in the armory'
+  armory_takes_last:
+    es: '`take()` saca la última guardada y, con la armería vacía, da `None`'
+    en: '`take()` takes out the last one stored and, with the armory empty, gives `None`'
+hints:
+  - es: '`tally`: `let counts = Mutex::new(HashMap::new());` y dentro de cada thread, por cada voto, `*counts.lock().unwrap().entry(vote.to_string()).or_insert(0) += 1;`. Al final, `counts.into_inner().unwrap()`.'
+    en: '`tally`: `let counts = Mutex::new(HashMap::new());` and inside each thread, for each vote, `*counts.lock().unwrap().entry(vote.to_string()).or_insert(0) += 1;`. At the end, `counts.into_inner().unwrap()`.'
+  - es: 'Los trozos: `votes.chunks(size)`. Cada `s.spawn` necesita `move` para llevarse su trozo, pero `counts` se usa prestado: guarda `let counts = &counts;` antes del bucle.'
+    en: 'The pieces: `votes.chunks(size)`. Each `s.spawn` needs `move` to take its piece, but `counts` is used by reference: keep `let counts = &counts;` before the loop.'
+  - es: '`Armory`: `store` hace `self.weapons.lock().unwrap().push(...)`, `take` hace `.pop()` y `count` hace `.len()`.'
+    en: '`Armory`: `store` does `self.weapons.lock().unwrap().push(...)`, `take` does `.pop()` and `count` does `.len()`.'

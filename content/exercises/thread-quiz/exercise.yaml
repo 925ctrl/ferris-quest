@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Lanzas un thread con `thread::spawn` y `main` termina sin llamar a `join()`. ¿Qué le pasa al thread si aún estaba trabajando?'
+  en: 'You launch a thread with `thread::spawn` and `main` ends without calling `join()`. What happens to the thread if it was still working?'
+options:
+  - es: 'Se corta: cuando `main` acaba, acaba el programa entero.'
+    en: 'It is cut off: when `main` ends, the whole program ends.'
+  - es: 'El programa espera solo a que termine.'
+    en: 'The program waits on its own for it to finish.'
+  - es: 'Sigue funcionando en segundo plano después de que el programa termine.'
+    en: 'It keeps running in the background after the program ends.'
+answer: 0
+explain:
+  es: 'Por eso se guarda el `JoinHandle` y se llama a `join()`: es la forma de esperar a que el thread acabe.'
+  en: 'That is why you keep the `JoinHandle` and call `join()`: it is the way to wait for the thread to finish.'
+hints:
+  - es: '¿Para qué sirve `join()`?'
+    en: 'What is `join()` for?'

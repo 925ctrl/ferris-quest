@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En el worker, la tarea se saca con `let message = receiver.lock().unwrap().recv();` y se ejecuta en la línea siguiente. ¿Por qué importa que sean dos líneas separadas?'
+  en: 'In the worker, the task is taken out with `let message = receiver.lock().unwrap().recv();` and run on the next line. Why does it matter that they are two separate lines?'
+options:
+  - es: 'Porque el candado se suelta al acabar la primera sentencia, y así los demás workers pueden sacar tareas mientras esta se ejecuta.'
+    en: 'Because the lock is released when the first statement ends, so the other workers can take tasks out while this one runs.'
+  - es: 'Porque `recv()` no se puede llamar en la misma línea que `job()`.'
+    en: 'Because `recv()` cannot be called on the same line as `job()`.'
+  - es: 'No importa: el candado se suelta solo antes de ejecutar cualquier closure.'
+    en: 'It does not matter: the lock is released on its own before running any closure.'
+answer: 0
+explain:
+  es: 'Si la tarea se ejecutara con el guard vivo, ningún otro worker podría tomar el candado hasta que terminara, y el pool trabajaría de uno en uno.'
+  en: 'If the task ran with the guard alive, no other worker could take the lock until it finished, and the pool would work one task at a time.'
+hints:
+  - es: '¿Cuándo se suelta el guard que devuelve `lock()`?'
+    en: 'When is the guard returned by `lock()` released?'

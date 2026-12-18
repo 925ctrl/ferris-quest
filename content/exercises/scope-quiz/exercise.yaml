@@ -1,18 +1,18 @@
 kind: quiz
 prompt:
-  es: '¿En qué momento se libera el `String` de `gem` en `{ let gem = String::from("rubí"); println!("{gem}"); }`?'
-  en: 'When is the `String` in `gem` freed in `{ let gem = String::from("ruby"); println!("{gem}"); }`?'
+  es: '¿Por qué los threads de `thread::scope` pueden tomar prestadas variables de la función, y los de `thread::spawn` no?'
+  en: 'Why can the threads of `thread::scope` borrow the function''s variables, while those of `thread::spawn` cannot?'
 options:
-  - es: Al terminar `println!`.
-    en: When `println!` finishes.
-  - es: En la llave `}` que cierra el bloque.
-    en: At the `}` that closes the block.
-  - es: Cuando termina el programa.
-    en: When the program ends.
-answer: 1
+  - es: 'Porque `scope` no termina hasta que todos sus threads han terminado, así que ninguno sobrevive a lo que toma prestado.'
+    en: 'Because `scope` does not end until all its threads have ended, so none of them outlives what it borrows.'
+  - es: 'Porque `scope` copia todas las variables dentro de cada thread.'
+    en: 'Because `scope` copies every variable into each thread.'
+  - es: 'Porque dentro de `scope` no se aplican las reglas del préstamo.'
+    en: 'Because the borrowing rules do not apply inside `scope`.'
+answer: 0
 explain:
-  es: El scope de `gem` termina en la `}` de su bloque. Ahí Rust llama a `drop` y libera la memoria.
-  en: The scope of `gem` ends at the `}` of its block. There Rust calls `drop` and frees the memory.
+  es: 'Con `spawn` nada obliga a hacer `join`, y el thread podría vivir más que la función. `scope` hace el `join` de todos antes de volver, y con esa garantía el préstamo es seguro.'
+  en: 'With `spawn` nothing forces a `join`, and the thread could outlive the function. `scope` joins all of them before returning, and with that guarantee the borrow is safe.'
 hints:
-  - es: 'Regla 3: el valor se libera cuando su dueño sale del scope.'
-    en: 'Rule 3: the value is dropped when its owner goes out of scope.'
+  - es: '¿Cuándo termina `thread::scope`?'
+    en: 'When does `thread::scope` end?'

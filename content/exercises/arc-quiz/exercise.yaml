@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Quieres que cuatro threads lanzados con `thread::spawn` añadan nombres a la misma lista. ¿Qué tipo usas para la lista?'
+  en: 'You want four threads launched with `thread::spawn` to add names to the same list. Which type do you use for the list?'
+options:
+  - es: '`Arc<Mutex<Vec<String>>>`'
+    en: '`Arc<Mutex<Vec<String>>>`'
+  - es: '`Rc<RefCell<Vec<String>>>`'
+    en: '`Rc<RefCell<Vec<String>>>`'
+  - es: '`Arc<Vec<String>>`'
+    en: '`Arc<Vec<String>>`'
+answer: 0
+explain:
+  es: '`Arc` da varios dueños entre threads y `Mutex` deja cambiar el dato por turnos. `Rc` y `RefCell` no se pueden usar entre threads, y `Arc` solo no deja cambiar nada.'
+  en: '`Arc` gives several owners across threads and `Mutex` lets the data change in turns. `Rc` and `RefCell` cannot be used across threads, and `Arc` alone does not let anything change.'
+hints:
+  - es: 'Necesitas dos cosas: varios dueños y cambiar el dato.'
+    en: 'You need two things: several owners and changing the data.'

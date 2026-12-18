@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Varios threads tienen que restar oro de una cuenta y sumarlo a otra, siempre las dos cosas juntas. ¿Qué usas?'
+  en: 'Several threads have to subtract gold from one account and add it to another, always both things together. What do you use?'
+options:
+  - es: 'Un `Mutex` que guarde las dos cuentas: así nadie ve el cambio a medias.'
+    en: 'A `Mutex` holding both accounts: that way nobody sees the change halfway.'
+  - es: 'Dos `AtomicU32`, uno por cuenta, con `fetch_sub` y `fetch_add`.'
+    en: 'Two `AtomicU32`, one per account, with `fetch_sub` and `fetch_add`.'
+  - es: 'Un `RwLock` y solo `read()`, que es más rápido.'
+    en: 'A `RwLock` and only `read()`, which is faster.'
+answer: 0
+explain:
+  es: 'Cada operación atómica es indivisible, pero dos seguidas no: entre ellas otro thread puede ver el oro restado y aún no sumado. Para cambiar varias cosas juntas hace falta un candado.'
+  en: 'Each atomic operation is indivisible, but two in a row are not: between them another thread can see the gold subtracted and not yet added. To change several things together you need a lock.'
+hints:
+  - es: '¿Qué pasa entre el `fetch_sub` y el `fetch_add`?'
+    en: 'What happens between the `fetch_sub` and the `fetch_add`?'

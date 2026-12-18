@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Los exploradores informan por canales. `scout_reports(scouts)` lanza un thread por explorador `(zona, avistamientos)`; cada uno envía por el canal `(zona, suma de avistamientos)`, y la función devuelve los informes ordenados por zona. `relay(words)` monta un mensajero: un thread recibe las palabras por un canal y devuelve cada una en mayúsculas por otro; la función envía todas las palabras y devuelve las respuestas en orden.'
+  en: 'The scouts report through channels. `scout_reports(scouts)` launches one thread per scout `(area, sightings)`; each one sends `(area, sum of sightings)` through the channel, and the function returns the reports sorted by area. `relay(words)` sets up a messenger: a thread receives the words through one channel and sends each one back in uppercase through another; the function sends all the words and returns the replies in order.'
+goals:
+  collects_reports:
+    es: 'Con `north: [3, 4]`, `east: [10]` y `south: []`, da `[("east", 10), ("north", 7), ("south", 0)]`'
+    en: 'With `north: [3, 4]`, `east: [10]` and `south: []`, it gives `[("east", 10), ("north", 7), ("south", 0)]`'
+  no_scouts:
+    es: 'Sin exploradores da una lista vacía (y no se queda esperando)'
+    en: 'With no scouts it gives an empty list (and does not wait forever)'
+  relays_in_order:
+    es: '`relay(["gate", "Tower"])` da `["GATE", "TOWER"]`'
+    en: '`relay(["gate", "Tower"])` gives `["GATE", "TOWER"]`'
+  relays_nothing:
+    es: '`relay` sin palabras da una lista vacía'
+    en: '`relay` with no words gives an empty list'
+hints:
+  - es: 'En `scout_reports`, clona `tx` para cada thread y haz `drop(tx)` después del bucle. Luego `let mut reports: Vec<_> = rx.iter().collect();` y `reports.sort();`.'
+    en: 'In `scout_reports`, clone `tx` for each thread and `drop(tx)` after the loop. Then `let mut reports: Vec<_> = rx.iter().collect();` and `reports.sort();`.'
+  - es: '`relay` necesita dos canales: `(to_tx, to_rx)` hacia el mensajero y `(back_tx, back_rx)` de vuelta. El mensajero hace `for word in to_rx { back_tx.send(word.to_uppercase()).unwrap(); }`.'
+    en: '`relay` needs two channels: `(to_tx, to_rx)` towards the messenger and `(back_tx, back_rx)` back. The messenger does `for word in to_rx { back_tx.send(word.to_uppercase()).unwrap(); }`.'
+  - es: 'Tras enviar todas las palabras, `drop(to_tx)` para que el mensajero termine su `for`, y después `back_rx.iter().collect()`.'
+    en: 'After sending all the words, `drop(to_tx)` so the messenger finishes its `for`, and then `back_rx.iter().collect()`.'

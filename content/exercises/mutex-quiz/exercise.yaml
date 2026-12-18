@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuándo se suelta el candado que toma `let guard = data.lock().unwrap();`?'
+  en: 'When is the lock taken by `let guard = data.lock().unwrap();` released?'
+options:
+  - es: 'Cuando `guard` sale de su ámbito (o con `drop(guard)`).'
+    en: 'When `guard` goes out of scope (or with `drop(guard)`).'
+  - es: 'Hay que llamar a `data.unlock()` a mano.'
+    en: 'You have to call `data.unlock()` by hand.'
+  - es: 'Nunca: el candado dura lo que el programa.'
+    en: 'Never: the lock lasts as long as the program.'
+answer: 0
+explain:
+  es: 'El `MutexGuard` suelta el candado en su `Drop`. No hay `unlock` que olvidar.'
+  en: 'The `MutexGuard` releases the lock in its `Drop`. There is no `unlock` to forget.'
+hints:
+  - es: 'Piensa en cómo libera Rust la memoria de un `String`.'
+    en: 'Think about how Rust frees the memory of a `String`.'

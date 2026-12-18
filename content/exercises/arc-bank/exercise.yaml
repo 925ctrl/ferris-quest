@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'El banco del castillo guarda las cuentas en un `Arc<Mutex<HashMap<String, u32>>>`, y `Bank` deriva `Clone`: todos sus clones ven las mismas cuentas. Escribe `Bank::new()`; `open(name, coins)`; `deposit(name, coins)`, que da `Ok(saldo nuevo)` o `Err("no account: <name>")`; `balance(name)`; y `owners()`, cuántos clones del banco existen (la cuenta del `Arc`). Escribe también `payday(bank, names, coins)`, que lanza con `thread::spawn` un thread por nombre, cada uno con su clon del banco, ingresa `coins` en esa cuenta, espera a todos y devuelve cuántos ingresos fallaron.'
+  en: 'The castle bank keeps the accounts in an `Arc<Mutex<HashMap<String, u32>>>`, and `Bank` derives `Clone`: all its clones see the same accounts. Write `Bank::new()`; `open(name, coins)`; `deposit(name, coins)`, which gives `Ok(new balance)` or `Err("no account: <name>")`; `balance(name)`; and `owners()`, how many clones of the bank exist (the `Arc` count). Also write `payday(bank, names, coins)`, which launches with `thread::spawn` one thread per name, each with its own clone of the bank, deposits `coins` into that account, waits for all of them and returns how many deposits failed.'
+goals:
+  clones_share_accounts:
+    es: 'Si un clon abre la cuenta de Ana con 10, el original ve `Some(10)`'
+    en: 'If a clone opens Ana''s account with 10, the original sees `Some(10)`'
+  deposits:
+    es: 'Ingresar 5 a Ana da `Ok(15)`, e ingresar a una cuenta que no existe da `Err("no account: Zed")`'
+    en: 'Depositing 5 for Ana gives `Ok(15)`, and depositing into an account that does not exist gives `Err("no account: Zed")`'
+  counts_owners:
+    es: '`owners()` da 1 con un banco y 2 tras clonarlo'
+    en: '`owners()` gives 1 with one bank and 2 after cloning it'
+  pays_from_threads:
+    es: 'Un `payday` de 7 para Ana, Leo, Ana y Zed deja a Ana con 14, a Leo con 7 y da 1 fallo'
+    en: 'A `payday` of 7 for Ana, Leo, Ana and Zed leaves Ana with 14, Leo with 7 and gives 1 failure'
+  threads_release_clones:
+    es: 'Después del `payday`, vuelve a haber un solo dueño'
+    en: 'After the `payday`, there is a single owner again'
+hints:
+  - es: '`new`: `Bank { accounts: Arc::new(Mutex::new(HashMap::new())) }`. `owners`: `Arc::strong_count(&self.accounts)`.'
+    en: '`new`: `Bank { accounts: Arc::new(Mutex::new(HashMap::new())) }`. `owners`: `Arc::strong_count(&self.accounts)`.'
+  - es: '`deposit`: `let mut accounts = self.accounts.lock().unwrap();` y luego `match accounts.get_mut(name)`. Con `Some(balance)`, `*balance += coins; Ok(*balance)`.'
+    en: '`deposit`: `let mut accounts = self.accounts.lock().unwrap();` and then `match accounts.get_mut(name)`. With `Some(balance)`, `*balance += coins; Ok(*balance)`.'
+  - es: '`payday`: por cada nombre, `let bank = bank.clone();` y `thread::spawn(move || bank.deposit(&name, coins).is_err())`. Guarda los handles y suma los `true` al hacer `join`.'
+    en: '`payday`: for each name, `let bank = bank.clone();` and `thread::spawn(move || bank.deposit(&name, coins).is_err())`. Keep the handles and count the `true`s when you `join`.'

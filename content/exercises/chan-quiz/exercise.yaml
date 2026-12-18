@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Clonas `tx` para tres threads, cada uno envía un mensaje y termina. Después, `main` hace `for msg in rx` y el bucle nunca acaba. ¿Por qué?'
+  en: 'You clone `tx` for three threads, each one sends a message and ends. Then `main` does `for msg in rx` and the loop never ends. Why?'
+options:
+  - es: 'Porque el `tx` original sigue vivo en `main`: mientras quede un emisor, el receptor espera más mensajes.'
+    en: 'Because the original `tx` is still alive in `main`: while any sender remains, the receiver waits for more messages.'
+  - es: 'Porque un canal solo admite un mensaje por emisor.'
+    en: 'Because a channel only allows one message per sender.'
+  - es: 'Porque `for` sobre un receptor siempre es infinito; hay que usar `recv`.'
+    en: 'Because `for` over a receiver is always infinite; you have to use `recv`.'
+answer: 0
+explain:
+  es: 'El bucle termina cuando se sueltan todos los emisores. Los clones se sueltan al acabar cada thread, pero el original hay que soltarlo con `drop(tx)`.'
+  en: 'The loop ends when all the senders are dropped. The clones are dropped as each thread ends, but the original must be dropped with `drop(tx)`.'
+hints:
+  - es: '¿Cuántos emisores hay en total, contando el de `main`?'
+    en: 'How many senders are there in total, counting the one in `main`?'

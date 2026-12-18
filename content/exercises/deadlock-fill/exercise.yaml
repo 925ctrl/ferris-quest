@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: suelta el guard antes de volver a bloquear el mismo mutex, o el programa se quedaría esperando para siempre. Debe imprimir `vault has 10` y luego `15`.'
+  en: 'Fill in the gaps: release the guard before locking the same mutex again, or the program would wait forever. It must print `vault has 10` and then `15`.'
+code: |-
+  use std::sync::Mutex;
+
+  fn main() {
+      let gold = Mutex::new(10);
+      let guard = gold.lock().unwrap();
+      println!("vault has {}", *guard);
+      ___(guard);
+      *gold.___().unwrap() += 5;
+      println!("{}", gold.lock().unwrap());
+  }
+answers: ['drop', 'lock']
+hints:
+  - es: 'Un guard se suelta antes de tiempo con `drop`.'
+    en: 'A guard is released early with `drop`.'

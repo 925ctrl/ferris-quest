@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: crea el mutex, toma el candado para sumar y saca el valor al final. Debe imprimir `15`.'
+  en: 'Fill in the gaps: create the mutex, take the lock to add and take the value out at the end. It must print `15`.'
+code: |-
+  use std::sync::Mutex;
+
+  fn main() {
+      let score = Mutex::___(10);
+      *score.___().unwrap() += 5;
+      println!("{}", score.___().unwrap());
+  }
+answers: ['new', 'lock', 'into_inner']
+hints:
+  - es: 'Se crea con `new`, se usa con `lock` y se vacía con `into_inner`.'
+    en: 'It is created with `new`, used with `lock` and emptied with `into_inner`.'

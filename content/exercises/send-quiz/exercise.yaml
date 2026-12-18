@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué `thread::spawn` rechaza una closure que se lleva un `Rc<String>`?'
+  en: 'Why does `thread::spawn` reject a closure that takes an `Rc<String>` along?'
+options:
+  - es: 'Porque `Rc` no es `Send`: su cuenta de dueños no es segura si dos threads la cambian a la vez.'
+    en: 'Because `Rc` is not `Send`: its owner count is not safe if two threads change it at once.'
+  - es: 'Porque `String` no es `Send`.'
+    en: 'Because `String` is not `Send`.'
+  - es: 'Porque un thread no puede recibir punteros de ningún tipo.'
+    en: 'Because a thread cannot receive pointers of any kind.'
+answer: 0
+explain:
+  es: '`String` sí es `Send`; el problema es la cuenta de `Rc`. `Arc` es la versión con cuenta atómica, y sí es `Send`.'
+  en: '`String` is `Send`; the problem is the `Rc` count. `Arc` is the version with an atomic count, and it is `Send`.'
+hints:
+  - es: '¿Qué guarda `Rc` además del valor?'
+    en: 'What does `Rc` keep besides the value?'

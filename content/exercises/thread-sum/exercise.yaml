@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Reparte sumas entre threads. `sum_each(groups)` lanza un thread por grupo, cada uno suma su grupo, y devuelve las sumas en el orden de los grupos. `parallel_sum(numbers, parts)` parte los números en `parts` trozos seguidos (del tamaño `len / parts` redondeado hacia arriba; si `parts` es 0, como si fuera 1), suma cada trozo en su propio thread y junta los resultados.'
+  en: 'Split sums across threads. `sum_each(groups)` launches one thread per group, each one adds up its group, and returns the sums in the order of the groups. `parallel_sum(numbers, parts)` cuts the numbers into `parts` consecutive pieces (of size `len / parts` rounded up; if `parts` is 0, as if it were 1), adds up each piece on its own thread and combines the results.'
+goals:
+  sums_each_group:
+    es: '`sum_each(vec![vec![1, 2], vec![10], vec![]])` da `[3, 10, 0]`'
+    en: '`sum_each(vec![vec![1, 2], vec![10], vec![]])` gives `[3, 10, 0]`'
+  parallel_matches_serial:
+    es: 'Los números del 1 al 1000 en 4 trozos suman 500500'
+    en: 'The numbers from 1 to 1000 in 4 pieces add up to 500500'
+  more_parts_than_numbers:
+    es: 'Con 3 números y 10 trozos sigue dando la suma correcta'
+    en: 'With 3 numbers and 10 pieces it still gives the right sum'
+  handles_empty_and_zero:
+    es: 'Una lista vacía da 0, y `parts = 0` funciona como 1'
+    en: 'An empty list gives 0, and `parts = 0` works like 1'
+hints:
+  - es: 'En `sum_each`, `groups.into_iter().map(|g| thread::spawn(move || g.iter().sum::<u64>())).collect::<Vec<_>>()` y después `join` de cada handle, en orden.'
+    en: 'In `sum_each`, `groups.into_iter().map(|g| thread::spawn(move || g.iter().sum::<u64>())).collect::<Vec<_>>()` and then `join` each handle, in order.'
+  - es: 'Ojo: hay que hacer todos los `spawn` antes del primer `join`. Si haces `spawn` y `join` en el mismo `map` perezoso, cada thread espera al anterior.'
+    en: 'Careful: do all the `spawn`s before the first `join`. If you `spawn` and `join` in the same lazy `map`, each thread waits for the previous one.'
+  - es: '`parallel_sum`: `let size = numbers.len().div_ceil(parts.max(1)).max(1);` y luego `numbers.chunks(size).map(|c| c.to_vec()).collect()` te da los grupos para `sum_each`.'
+    en: '`parallel_sum`: `let size = numbers.len().div_ceil(parts.max(1)).max(1);` and then `numbers.chunks(size).map(|c| c.to_vec()).collect()` gives you the groups for `sum_each`.'
