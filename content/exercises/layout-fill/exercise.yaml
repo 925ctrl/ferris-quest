@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: la función que da el tamaño de un tipo y el atributo que hace que el struct se coloque como en C, con relleno entre campos. Debe imprimir `12`.'
+  en: 'Fill in the gaps: the function that gives the size of a type and the attribute that lays the struct out as in C, with padding between fields. It must print `12`.'
+code: |-
+  #[___(C)]
+  struct Packet {
+      flag: u8,
+      id: u32,
+      kind: u8,
+  }
+
+  fn main() {
+      let p = Packet { flag: 1, id: 7, kind: 2 };
+      assert_eq!(p.flag + p.kind + p.id as u8, 10);
+      println!("{}", ___::<Packet>());
+  }
+answers: ['repr', 'size_of']
+hints:
+  - es: 'El atributo es `#[repr(C)]` y la función es `size_of`, que está en el prelude.'
+    en: 'The attribute is `#[repr(C)]` and the function is `size_of`, which is in the prelude.'

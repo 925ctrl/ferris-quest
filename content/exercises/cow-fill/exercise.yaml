@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa `trim_dots`: si el texto termina en puntos, devuelve una copia sin ellos; si no, el mismo texto prestado. Debe imprimir `true` y luego `false`.'
+  en: 'Complete `trim_dots`: if the text ends in dots, return a copy without them; otherwise, the same text borrowed. It must print `true` and then `false`.'
+code: |-
+  use std::borrow::Cow;
+
+  fn trim_dots(text: &str) -> Cow<'_, str> {
+      if text.ends_with('.') {
+          Cow::___(text.trim_end_matches('.').to_string())
+      } else {
+          Cow::___(text)
+      }
+  }
+
+  fn main() {
+      println!("{}", matches!(trim_dots("hola"), Cow::Borrowed(_)));
+      println!("{}", matches!(trim_dots("adiós..."), Cow::Borrowed(_)));
+  }
+answers: ['Owned', 'Borrowed']
+hints:
+  - es: 'Un `String` nuevo va en `Cow::Owned`; un `&str` prestado, en `Cow::Borrowed`.'
+    en: 'A new `String` goes in `Cow::Owned`; a borrowed `&str`, in `Cow::Borrowed`.'

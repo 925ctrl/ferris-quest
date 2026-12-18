@@ -1,0 +1,27 @@
+kind: fill
+prompt:
+  es: 'Completa la conversión que puede fallar: el trait, el tipo asociado del error y la variante del resultado correcto. Debe imprimir `4` y luego un error.'
+  en: 'Complete the conversion that can fail: the trait, the associated error type and the variant of the successful result. It must print `4` and then an error.'
+code: |-
+  struct Even(u32);
+
+  impl ___<u32> for Even {
+      type ___ = String;
+
+      fn try_from(value: u32) -> Result<Even, String> {
+          if value % 2 == 0 {
+              ___(Even(value))
+          } else {
+              Err(format!("{value} is odd"))
+          }
+      }
+  }
+
+  fn main() {
+      println!("{}", Even::try_from(4).unwrap().0);
+      println!("{:?}", Even::try_from(7).map(|even| even.0));
+  }
+answers: ['TryFrom', 'Error', 'Ok']
+hints:
+  - es: 'Las conversiones que pueden fallar usan `TryFrom`, cuyo tipo asociado se llama `Error`.'
+    en: 'Conversions that can fail use `TryFrom`, whose associated type is called `Error`.'

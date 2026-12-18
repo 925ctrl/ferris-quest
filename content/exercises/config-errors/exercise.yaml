@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `parse_config(text)`, que lee líneas `clave = valor` y da un `Config` con `name`, `port` (`u16`) y `workers` (`u32`). Las líneas vacías y las que empiezan por `#` se ignoran, igual que las claves desconocidas; los espacios alrededor de clave y valor no importan. Errores: una línea sin `=` da `BadLine(número de línea, desde 1)`; una clave que falta da `Missing("port")` (se comprueban en el orden `name`, `port`, `workers`); un número inválido da `BadNumber { key, source }`. Implementa también `Display` y `Error` (con `source`) para `ConfigError`.'
+  en: 'Write `parse_config(text)`, which reads `key = value` lines and gives a `Config` with `name`, `port` (`u16`) and `workers` (`u32`). Empty lines and lines starting with `#` are ignored, as are unknown keys; spaces around key and value do not matter. Errors: a line without `=` gives `BadLine(line number, from 1)`; a missing key gives `Missing("port")` (checked in the order `name`, `port`, `workers`); an invalid number gives `BadNumber { key, source }`. Also implement `Display` and `Error` (with `source`) for `ConfigError`.'
+goals:
+  parses_config:
+    es: 'Un texto con comentarios, una línea vacía y una clave desconocida da el `Config` correcto'
+    en: 'A text with comments, an empty line and an unknown key gives the right `Config`'
+  reports_bad_line:
+    es: 'Una tercera línea sin `=` da `BadLine(3)`, que se muestra como `line 3: expected key = value`'
+    en: 'A third line without `=` gives `BadLine(3)`, shown as `line 3: expected key = value`'
+  reports_missing_key:
+    es: 'Sin `port` da `Missing("port")`, que se muestra como `missing key port`'
+    en: 'Without `port` it gives `Missing("port")`, shown as `missing key port`'
+  reports_bad_number:
+    es: '`port = 99999` da `BadNumber` con clave `port`, que se muestra como `port is not a valid number`'
+    en: '`port = 99999` gives `BadNumber` with key `port`, shown as `port is not a valid number`'
+  chains_source:
+    es: '`source()` da la causa en `BadNumber` y `None` en las demás variantes'
+    en: '`source()` gives the cause in `BadNumber` and `None` in the other variants'
+hints:
+  - es: 'Recorre `text.lines().enumerate()`; salta las líneas que tras `trim()` estén vacías o empiecen por `#`; separa con `split_once(''='')` y guarda `name`, `port` y `workers` en tres `Option`.'
+    en: 'Walk `text.lines().enumerate()`; skip the lines that are empty or start with `#` after `trim()`; split with `split_once(''='')` and store `name`, `port` and `workers` in three `Option`s.'
+  - es: 'Para los números: `value.parse().map_err(|source| ConfigError::BadNumber { key: key.to_string(), source })?`. Al final, `name.ok_or(ConfigError::Missing("name"))?` y así con las otras.'
+    en: 'For the numbers: `value.parse().map_err(|source| ConfigError::BadNumber { key: key.to_string(), source })?`. At the end, `name.ok_or(ConfigError::Missing("name"))?` and so on with the others.'
+  - es: '`source`: `match self { ConfigError::BadNumber { source, .. } => Some(source), _ => None }`.'
+    en: '`source`: `match self { ConfigError::BadNumber { source, .. } => Some(source), _ => None }`.'

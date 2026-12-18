@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa la medida: el tipo que toma la hora de inicio y la función que impide que el optimizador elimine el cálculo. Debe imprimir la suma y el tiempo.'
+  en: 'Complete the measurement: the type that takes the start time and the function that stops the optimizer from removing the computation. It must print the sum and the time.'
+code: |-
+  use std::hint::black_box;
+  use std::time::Instant;
+
+  fn main() {
+      let start = ___::now();
+      let mut sum = 0u64;
+      for i in 0..1_000u64 {
+          sum += ___(i) * 2;
+      }
+      println!("{sum} en {:?}", start.elapsed());
+  }
+answers: ['Instant', 'black_box']
+hints:
+  - es: 'Los dos nombres ya están importados en las primeras líneas.'
+    en: 'Both names are already imported in the first lines.'

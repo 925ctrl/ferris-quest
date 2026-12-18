@@ -1,0 +1,28 @@
+kind: fill
+prompt:
+  es: 'Completa el puerto `Clock` y su adaptador de test: la palabra que declara el puerto y la que lo implementa para `FakeClock`. Debe imprimir `true`.'
+  en: 'Complete the `Clock` port and its test adapter: the word that declares the port and the one that implements it for `FakeClock`. It must print `true`.'
+code: |-
+  ___ Clock {
+      fn hour(&self) -> u32;
+  }
+
+  struct FakeClock(u32);
+
+  ___ Clock for FakeClock {
+      fn hour(&self) -> u32 {
+          self.0
+      }
+  }
+
+  fn shop_is_open(clock: &impl Clock) -> bool {
+      (9..18).contains(&clock.hour())
+  }
+
+  fn main() {
+      println!("{}", shop_is_open(&FakeClock(10)) && !shop_is_open(&FakeClock(22)));
+  }
+answers: ['trait', 'impl']
+hints:
+  - es: 'Un puerto es un `trait`, y un adaptador lo implementa con `impl Trait for Tipo`.'
+    en: 'A port is a `trait`, and an adapter implements it with `impl Trait for Type`.'

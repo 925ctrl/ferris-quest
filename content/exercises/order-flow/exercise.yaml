@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'El flujo de pedidos de la tienda. `Order::new()` es un carrito vacío. `apply(event)` consume el pedido y da el siguiente estado: `Add(objeto)` solo en el carrito (lo añade al final); `Pay(monedas)` solo en un carrito con objetos (si está vacío, `FlowError::EmptyCart`); `Ship(seguimiento)` solo si está pagado; `Cancel(motivo)` en el carrito o pagado, nunca después de enviar. Cualquier otro evento da `FlowError::NotAllowed { state, event }` con los nombres del estado y del evento (`"cart"`, `"paid"`, `"shipped"`, `"cancelled"` y `"add"`, `"pay"`, `"ship"`, `"cancel"`). Escribe también `state_name()`.'
+  en: 'The shop''s order flow. `Order::new()` is an empty cart. `apply(event)` consumes the order and gives the next state: `Add(item)` only in the cart (it adds it at the end); `Pay(coins)` only in a cart with items (if it is empty, `FlowError::EmptyCart`); `Ship(tracking)` only if it is paid; `Cancel(reason)` in the cart or paid, never after shipping. Any other event gives `FlowError::NotAllowed { state, event }` with the names of the state and the event (`"cart"`, `"paid"`, `"shipped"`, `"cancelled"` and `"add"`, `"pay"`, `"ship"`, `"cancel"`). Also write `state_name()`.'
+goals:
+  happy_path:
+    es: 'Añadir dos objetos, pagar 30 y enviar con `FQ-7` da `Shipped` con esos objetos y ese seguimiento'
+    en: 'Adding two items, paying 30 and shipping with `FQ-7` gives `Shipped` with those items and that tracking'
+  cannot_pay_empty_cart:
+    es: 'Pagar un carrito vacío da `EmptyCart`'
+    en: 'Paying an empty cart gives `EmptyCart`'
+  cancels_before_shipping:
+    es: 'Se puede cancelar en el carrito y después de pagar, y queda `Cancelled` con el motivo'
+    en: 'You can cancel in the cart and after paying, and it ends up `Cancelled` with the reason'
+  rejects_invalid_events:
+    es: 'Enviar un carrito, añadir a un pedido pagado o cancelar uno enviado dan `NotAllowed` con los nombres correctos'
+    en: 'Shipping a cart, adding to a paid order or cancelling a shipped one give `NotAllowed` with the right names'
+  names_states:
+    es: '`state_name()` da `"cart"`, `"paid"`, `"shipped"` y `"cancelled"`'
+    en: '`state_name()` gives `"cart"`, `"paid"`, `"shipped"` and `"cancelled"`'
+hints:
+  - es: 'Haz `match (self, event)` sobre la pareja: `(Order::Cart { mut items }, Event::Add(item)) => { items.push(item); Ok(Order::Cart { items }) }`, y así con cada transición válida.'
+    en: 'Do `match (self, event)` on the pair: `(Order::Cart { mut items }, Event::Add(item)) => { items.push(item); Ok(Order::Cart { items }) }`, and so on for each valid transition.'
+  - es: 'Para `EmptyCart`, pon antes un brazo con guarda: `(Order::Cart { items }, Event::Pay(_)) if items.is_empty() => Err(FlowError::EmptyCart)`.'
+    en: 'For `EmptyCart`, put a guarded arm first: `(Order::Cart { items }, Event::Pay(_)) if items.is_empty() => Err(FlowError::EmptyCart)`.'
+  - es: 'El último brazo, `(order, event) => Err(FlowError::NotAllowed { state: order.state_name(), event: event.name() })`, cubre todo lo demás. Escribe un `fn name(&self)` para `Event` igual que `state_name`.'
+    en: 'The last arm, `(order, event) => Err(FlowError::NotAllowed { state: order.state_name(), event: event.name() })`, covers everything else. Write a `fn name(&self)` for `Event` just like `state_name`.'

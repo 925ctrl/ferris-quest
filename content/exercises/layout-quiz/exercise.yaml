@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué `Option<Box<Monster>>` ocupa lo mismo que `Box<Monster>`?'
+  en: 'Why does `Option<Box<Monster>>` take the same space as `Box<Monster>`?'
+options:
+  - es: 'Porque un `Box` nunca es nulo, y Rust usa el puntero nulo para representar `None`.'
+    en: 'Because a `Box` is never null, and Rust uses the null pointer to represent `None`.'
+  - es: 'Porque `Option` no guarda nada: el compilador lo borra.'
+    en: 'Because `Option` stores nothing: the compiler erases it.'
+  - es: 'Porque `Box` reserva un byte extra para la etiqueta del `Option`.'
+    en: 'Because `Box` reserves an extra byte for the `Option` tag.'
+answer: 0
+explain:
+  es: 'Es la optimización de nicho: un valor imposible del tipo (el nulo) sirve para codificar `None` sin espacio extra.'
+  en: 'It is the niche optimization: an impossible value of the type (null) is used to encode `None` with no extra space.'
+hints:
+  - es: '¿Hay algún valor que un `Box` no pueda tener nunca?'
+    en: 'Is there any value a `Box` can never have?'

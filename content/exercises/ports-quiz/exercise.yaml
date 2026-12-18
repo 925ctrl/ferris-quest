@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En una arquitectura de puertos y adaptadores, ¿dónde se declara el trait `UserRepository`?'
+  en: 'In a ports-and-adapters architecture, where is the `UserRepository` trait declared?'
+options:
+  - es: 'En el módulo de la base de datos, junto a la implementación con SQL.'
+    en: 'In the database module, next to the SQL implementation.'
+  - es: 'En el núcleo, que dice lo que necesita; la base de datos lo implementa desde fuera.'
+    en: 'In the core, which says what it needs; the database implements it from the outside.'
+  - es: 'En `main`, porque es donde se conectan las piezas.'
+    en: 'In `main`, because that is where the pieces are connected.'
+answer: 1
+explain:
+  es: 'Las dependencias apuntan hacia el núcleo: el núcleo define el puerto y no importa nada de la base de datos. `main` solo elige qué adaptador usar.'
+  en: 'Dependencies point towards the core: the core defines the port and imports nothing from the database. `main` only picks which adapter to use.'
+hints:
+  - es: '¿Quién debería poder compilarse y probarse sin saber nada de SQL?'
+    en: 'Who should be able to compile and be tested without knowing anything about SQL?'

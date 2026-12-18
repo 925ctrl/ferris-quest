@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe `escape_html(text)`, que cambia `<` por `&lt;`, `>` por `&gt;`, `&` por `&amp;` y `"` por `&quot;`. Casi todos los textos no tienen nada que escapar, así que en ese caso devuelve el mismo texto **prestado** (`Cow::Borrowed`), sin pedir memoria. Solo si hay algo que cambiar crea un `String` nuevo.'
+  en: 'Write `escape_html(text)`, which turns `<` into `&lt;`, `>` into `&gt;`, `&` into `&amp;` and `"` into `&quot;`. Almost no text has anything to escape, so in that case return the same text **borrowed** (`Cow::Borrowed`), without asking for memory. Only if there is something to change create a new `String`.'
+goals:
+  escapes_tags:
+    es: '`<b>` se convierte en `&lt;b&gt;`'
+    en: '`<b>` becomes `&lt;b&gt;`'
+  escapes_ampersand_and_quotes:
+    es: '`Tom & "Ferris"` se convierte en `Tom &amp; &quot;Ferris&quot;`'
+    en: '`Tom & "Ferris"` becomes `Tom &amp; &quot;Ferris&quot;`'
+  borrows_clean_text:
+    es: 'Un texto sin nada que escapar se devuelve como `Cow::Borrowed`'
+    en: 'A text with nothing to escape comes back as `Cow::Borrowed`'
+  owns_changed_text:
+    es: 'Un texto con algo que escapar se devuelve como `Cow::Owned`'
+    en: 'A text with something to escape comes back as `Cow::Owned`'
+hints:
+  - es: 'Primero comprueba: `if !text.contains([''<'', ''>'', ''&'', ''"'']) { return Cow::Borrowed(text); }`.'
+    en: 'Check first: `if !text.contains([''<'', ''>'', ''&'', ''"'']) { return Cow::Borrowed(text); }`.'
+  - es: 'Después crea `String::with_capacity(text.len() + 16)` y recorre `text.chars()` con un `match` que empuja la entidad o el carácter.'
+    en: 'Then create `String::with_capacity(text.len() + 16)` and walk `text.chars()` with a `match` that pushes the entity or the character.'

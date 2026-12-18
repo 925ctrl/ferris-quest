@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una conexión tiene `connected: bool` y `session: Option<String>`. ¿Qué diseño hace imposible "conectado sin sesión"?'
+  en: 'A connection has `connected: bool` and `session: Option<String>`. Which design makes "connected without a session" impossible?'
+options:
+  - es: 'Añadir un método `check()` que compruebe que los dos campos encajan.'
+    en: 'Add a `check()` method that verifies both fields match.'
+  - es: '`enum Connection { Disconnected, Connected { session: String } }`'
+    en: '`enum Connection { Disconnected, Connected { session: String } }`'
+  - es: 'Documentar que `session` debe ser `Some` cuando `connected` es `true`.'
+    en: 'Document that `session` must be `Some` when `connected` is `true`.'
+answer: 1
+explain:
+  es: 'Con el enum, la sesión solo existe dentro del estado conectado, y siempre está. El estado imposible no se puede escribir.'
+  en: 'With the enum, the session only exists inside the connected state, and it is always there. The impossible state cannot be written.'
+hints:
+  - es: '¿Qué opción no deja ni escribir el estado incorrecto?'
+    en: 'Which option does not even let you write the wrong state?'
