@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Una caché LRU (*least recently used*) con capacidad fija. `LruCache::new(capacidad)` (al menos 1). `put(clave, valor)` guarda o actualiza; si la caché está llena y la clave es nueva, primero expulsa la entrada usada hace más tiempo, y la devuelve como `Some((clave, valor))`. `get(&clave)` da el valor y cuenta como un uso. Actualizar con `put` también cuenta como uso. `len()` da cuántas entradas hay. Tiene que ser rápida: con capacidad 10 000 y 200 000 operaciones no puede recorrer todas las entradas en cada una.'
+  en: 'An LRU (*least recently used*) cache with a fixed capacity. `LruCache::new(capacity)` (at least 1). `put(key, value)` stores or updates; if the cache is full and the key is new, it first evicts the entry used longest ago, and returns it as `Some((key, value))`. `get(&key)` gives the value and counts as a use. Updating with `put` also counts as a use. `len()` gives how many entries there are. It must be fast: with capacity 10,000 and 200,000 operations it cannot walk every entry on each one.'
+goals:
+  stores_and_gets:
+    es: '`put` y `get` guardan y leen valores; una clave que no está da `None`'
+    en: '`put` and `get` store and read values; a missing key gives `None`'
+  evicts_least_recent:
+    es: 'Con capacidad 2, `put` de a, b y c expulsa `("a", 1)` y deja 2 entradas'
+    en: 'With capacity 2, putting a, b and c evicts `("a", 1)` and leaves 2 entries'
+  get_refreshes:
+    es: 'Un `get` de a antes de meter c hace que se expulse b'
+    en: 'A `get` of a before putting c makes b the one evicted'
+  update_refreshes_without_evicting:
+    es: 'Actualizar una clave existente no expulsa nada, cambia el valor y cuenta como uso'
+    en: 'Updating an existing key evicts nothing, changes the value and counts as a use'
+  handles_many_operations:
+    es: '200 000 operaciones con capacidad 10 000 terminan rápido y dejan 10 000 entradas'
+    en: '200,000 operations with capacity 10,000 finish quickly and leave 10,000 entries'
+hints:
+  - es: 'Guarda un contador `tick` que sube en cada uso. Un `HashMap<K, (V, u64)>` da el valor y su último uso, y un `BTreeMap<u64, K>` ordena las claves por uso: su primera entrada es la más antigua.'
+    en: 'Keep a `tick` counter that goes up on every use. A `HashMap<K, (V, u64)>` gives the value and its last use, and a `BTreeMap<u64, K>` orders the keys by use: its first entry is the oldest.'
+  - es: 'Al usar una clave: quita su tick viejo del `BTreeMap`, súbele el tick y guárdalo de nuevo. Para expulsar: `self.order.pop_first()` da `(tick, clave)`, y con la clave la quitas del `HashMap`.'
+    en: 'When using a key: remove its old tick from the `BTreeMap`, bump the tick and store it again. To evict: `self.order.pop_first()` gives `(tick, key)`, and with the key you remove it from the `HashMap`.'
+  - es: '`get` necesita `&mut self`, porque cambia el orden. Devuelve `self.entries.get(key).map(|(value, _)| value)` después de actualizar el tick.'
+    en: '`get` needs `&mut self`, because it changes the order. Return `self.entries.get(key).map(|(value, _)| value)` after updating the tick.'

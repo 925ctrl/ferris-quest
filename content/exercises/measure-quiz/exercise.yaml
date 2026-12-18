@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Mides tu programa con `cargo run` y tarda 4 segundos. ¿Qué haces primero?'
+  en: 'You time your program with `cargo run` and it takes 4 seconds. What do you do first?'
+options:
+  - es: 'Reescribir el bucle principal con `unsafe` para quitar las comprobaciones de índices.'
+    en: 'Rewrite the main loop with `unsafe` to remove the index checks.'
+  - es: 'Medir otra vez con `cargo run --release` y, si sigue lento, buscar con un profiler dónde se va el tiempo.'
+    en: 'Measure again with `cargo run --release` and, if it is still slow, use a profiler to find where the time goes.'
+  - es: 'Repartir el trabajo entre varios threads.'
+    en: 'Split the work across several threads.'
+answer: 1
+explain:
+  es: '`cargo run` compila en debug, sin optimizaciones. Se mide en release, y se optimiza solo lo que el profiler señala.'
+  en: '`cargo run` builds in debug, without optimizations. You measure in release, and you only optimize what the profiler points at.'
+hints:
+  - es: '¿En qué modo compila `cargo run` por defecto?'
+    en: 'Which mode does `cargo run` build in by default?'

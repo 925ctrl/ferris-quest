@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`struct Celsius(f64);` y `struct Fahrenheit(f64);`. ¿Qué ganas frente a usar `f64` directamente?'
+  en: '`struct Celsius(f64);` and `struct Fahrenheit(f64);`. What do you gain compared to using `f64` directly?'
+options:
+  - es: 'Que el compilador no te deja pasar unos grados Fahrenheit donde se esperan Celsius, sin ningún coste al ejecutar.'
+    en: 'The compiler will not let you pass Fahrenheit degrees where Celsius are expected, at no runtime cost.'
+  - es: 'Que las cuentas con temperaturas son más rápidas.'
+    en: 'Calculations with temperatures become faster.'
+  - es: 'Nada: Rust convierte automáticamente entre los dos.'
+    en: 'Nothing: Rust converts automatically between the two.'
+answer: 0
+explain:
+  es: 'Un newtype es un tipo distinto que ocupa lo mismo que lo que envuelve. Confundir unidades pasa a ser un error de compilación.'
+  en: 'A newtype is a distinct type that takes the same space as what it wraps. Mixing up units becomes a compile error.'
+hints:
+  - es: '¿Son `Celsius` y `Fahrenheit` el mismo tipo para el compilador?'
+    en: 'Are `Celsius` and `Fahrenheit` the same type for the compiler?'

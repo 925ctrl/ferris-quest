@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'El enum `Message` funciona, pero ocupa más de 512 bytes por culpa de la variante `Report`, que casi nunca se usa. Adelgázalo para que `Message` y `Option<Message>` ocupen **16 bytes o menos**, sin cambiar lo que hacen sus funciones: `Message::report(data)` crea un informe, `report_sum()` da la suma de sus bytes (o `None` si no es un informe) y `is_ping()` dice si es un ping.'
+  en: 'The `Message` enum works, but it takes more than 512 bytes because of the `Report` variant, which is hardly ever used. Slim it down so that `Message` and `Option<Message>` take **16 bytes or less**, without changing what its functions do: `Message::report(data)` creates a report, `report_sum()` gives the sum of its bytes (or `None` if it is not a report) and `is_ping()` says whether it is a ping.'
+goals:
+  message_is_small:
+    es: '`size_of::<Message>()` es como mucho 16'
+    en: '`size_of::<Message>()` is at most 16'
+  option_is_free:
+    es: '`Option<Message>` ocupa lo mismo que `Message`'
+    en: '`Option<Message>` takes the same space as `Message`'
+  reports_still_work:
+    es: 'Un informe con todos los bytes a 1 da `report_sum() == Some(512)`'
+    en: 'A report with every byte set to 1 gives `report_sum() == Some(512)`'
+  other_variants_still_work:
+    es: '`Ping` y `Move` siguen funcionando y no son informes'
+    en: '`Ping` and `Move` still work and are not reports'
+hints:
+  - es: 'El problema es el array de 512 bytes guardado dentro del enum. ¿Y si el enum solo guardara un puntero a él?'
+    en: 'The problem is the 512-byte array stored inside the enum. What if the enum only stored a pointer to it?'
+  - es: 'Cambia la variante a `Report(Box<[u8; 512]>)` y en `report` crea `Message::Report(Box::new(data))`. `report_sum` puede quedarse casi igual, porque `Box` se desreferencia solo.'
+    en: 'Change the variant to `Report(Box<[u8; 512]>)` and in `report` create `Message::Report(Box::new(data))`. `report_sum` can stay almost the same, because `Box` dereferences on its own.'

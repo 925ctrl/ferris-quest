@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Tres funciones sobre listas grandes, que tienen que ser O(n) (o casi): con 200 000 valores, una versión que compara todos con todos no termina a tiempo. `first_repeat(values)` da el primer valor que aparece por segunda vez, recorriendo en orden. `count_distinct(values)` cuenta cuántos valores distintos hay. `common(a, b)` da los valores que están en las dos listas, sin repetir y ordenados de menor a mayor.'
+  en: 'Three functions over big lists, which must be O(n) (or close): with 200,000 values, a version that compares everything with everything does not finish in time. `first_repeat(values)` gives the first value that shows up a second time, walking in order. `count_distinct(values)` counts how many different values there are. `common(a, b)` gives the values that are in both lists, without repeats and sorted from smallest to largest.'
+goals:
+  finds_first_repeat:
+    es: 'En `[3, 1, 4, 1, 5, 3]` el primer repetido es 1, y en `[1, 2, 3]` no hay'
+    en: 'In `[3, 1, 4, 1, 5, 3]` the first repeat is 1, and in `[1, 2, 3]` there is none'
+  counts_distinct:
+    es: '`[5, 5, 1, 2, 2, 2]` tiene 3 valores distintos y `[]`, 0'
+    en: '`[5, 5, 1, 2, 2, 2]` has 3 different values and `[]` has 0'
+  finds_common:
+    es: '`common(&[4, 1, 3, 1], &[3, 1, 9, 1])` da `[1, 3]`'
+    en: '`common(&[4, 1, 3, 1], &[3, 1, 9, 1])` gives `[1, 3]`'
+  handles_big_inputs:
+    es: 'Las tres funciones aguantan 200 000 valores rápido'
+    en: 'All three functions handle 200,000 values quickly'
+hints:
+  - es: '`first_repeat`: un `HashSet` de vistos; el primer valor cuyo `insert` da `false` es la respuesta. `find` sobre el iterador lo hace en una línea.'
+    en: '`first_repeat`: a `HashSet` of seen values; the first value whose `insert` gives `false` is the answer. `find` on the iterator does it in one line.'
+  - es: '`count_distinct`: mete todo en un `HashSet` con `collect` y mira su `len()`.'
+    en: '`count_distinct`: put everything into a `HashSet` with `collect` and look at its `len()`.'
+  - es: '`common`: haz un `HashSet` con `b`, recorre `a` quedándote con los que están en él (en otro `HashSet` o un `BTreeSet`, para no repetir) y ordena el resultado. Un `BTreeSet` ya sale ordenado.'
+    en: '`common`: make a `HashSet` from `b`, walk `a` keeping the ones that are in it (in another `HashSet` or a `BTreeSet`, to avoid repeats) and sort the result. A `BTreeSet` already comes out sorted.'

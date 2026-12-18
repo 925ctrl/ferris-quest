@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Estás escribiendo una biblioteca para leer mapas de juego. ¿Qué tipo de error deberían devolver sus funciones públicas?'
+  en: 'You are writing a library to read game maps. What error type should its public functions return?'
+options:
+  - es: '`Box<dyn Error>`, porque acepta cualquier error con `?`.'
+    en: '`Box<dyn Error>`, because it accepts any error with `?`.'
+  - es: 'Un `enum` propio con una variante por causa, que implemente `Display` y `Error` (y `source` si envuelve otro error).'
+    en: 'Its own `enum` with one variant per cause, implementing `Display` and `Error` (and `source` if it wraps another error).'
+  - es: '`String`, con un mensaje claro.'
+    en: '`String`, with a clear message.'
+answer: 1
+explain:
+  es: 'Quien usa una biblioteca necesita distinguir los errores para decidir qué hacer. Un enum se puede inspeccionar con `match`; un `Box<dyn Error>` o un `String`, apenas.'
+  en: 'Whoever uses a library needs to tell errors apart to decide what to do. An enum can be inspected with `match`; a `Box<dyn Error>` or a `String`, barely.'
+hints:
+  - es: '¿Quién lee el error, y qué necesita hacer con él?'
+    en: 'Who reads the error, and what do they need to do with it?'

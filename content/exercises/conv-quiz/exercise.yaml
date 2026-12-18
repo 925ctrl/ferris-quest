@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un método de tu tipo `Map` consume el mapa y te da el `Vec<Tile>` que tenía dentro, sin copiar. ¿Cómo debería llamarse según las convenciones?'
+  en: 'A method on your `Map` type consumes the map and gives you the `Vec<Tile>` it had inside, without copying. What should it be called according to the conventions?'
+options:
+  - es: '`as_tiles`'
+    en: '`as_tiles`'
+  - es: '`to_tiles`'
+    en: '`to_tiles`'
+  - es: '`into_tiles`'
+    en: '`into_tiles`'
+answer: 2
+explain:
+  es: '`into_` consume `self` y suele ser barato. `as_` da un préstamo gratis y `to_` crea un valor nuevo a partir de un préstamo.'
+  en: '`into_` consumes `self` and is usually cheap. `as_` gives a free borrow and `to_` creates a new value from a borrow.'
+hints:
+  - es: 'El método toma `self` por valor. Mira la columna de propiedad de la tabla.'
+    en: 'The method takes `self` by value. Look at the ownership column in the table.'

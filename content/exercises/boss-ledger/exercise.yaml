@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'El libro de cuentas de la cumbre. `Ledger::execute(comando)` aplica un `Command` y lo apunta en el historial, o da un `LedgerError` **sin cambiar nada**. Reglas: `Open(id)` crea una cuenta con 0 (`AlreadyExists` si ya está); `Deposit` y `Withdraw` necesitan una cuenta abierta (`UnknownAccount`) y una cantidad mayor que 0 (`ZeroAmount`); retirar más de lo que hay da `Insufficient { account, balance, needed }`; `Transfer` hace las dos cosas a la vez, y entre una cuenta y ella misma da `SameAccount`; `Close(id)` solo si el saldo es 0 (`NotEmpty`). `balance(id)`, `total()` (suma de todas las cuentas) e `history()` consultan. `Ledger::replay(comandos)` crea un libro aplicándolos en orden y, si uno falla, da `Err((posición, error))`.'
+  en: 'The summit ledger. `Ledger::execute(command)` applies a `Command` and records it in the history, or gives a `LedgerError` **without changing anything**. Rules: `Open(id)` creates an account with 0 (`AlreadyExists` if it is there); `Deposit` and `Withdraw` need an open account (`UnknownAccount`) and an amount greater than 0 (`ZeroAmount`); withdrawing more than there is gives `Insufficient { account, balance, needed }`; `Transfer` does both at once, and between an account and itself gives `SameAccount`; `Close(id)` only if the balance is 0 (`NotEmpty`). `balance(id)`, `total()` (sum of every account) and `history()` query. `Ledger::replay(commands)` creates a ledger applying them in order and, if one fails, gives `Err((position, error))`.'
+goals:
+  opens_and_deposits:
+    es: 'Abrir, depositar 500 y retirar 200 deja 300, y el historial tiene los 3 comandos'
+    en: 'Opening, depositing 500 and withdrawing 200 leaves 300, and the history has the 3 commands'
+  validates_accounts_and_amounts:
+    es: 'Abrir dos veces, usar una cuenta que no existe o mover 0 dan el error correspondiente'
+    en: 'Opening twice, using an account that does not exist or moving 0 give the matching error'
+  refuses_overdraft:
+    es: 'Retirar 50 de una cuenta con 30 da `Insufficient` con saldo 30 y necesidad 50'
+    en: 'Withdrawing 50 from an account with 30 gives `Insufficient` with balance 30 and need 50'
+  transfers_atomically:
+    es: 'Una transferencia mueve el dinero; una que falla no cambia ningún saldo ni el historial'
+    en: 'A transfer moves the money; one that fails changes no balance and not the history'
+  closes_empty_accounts:
+    es: 'Solo se puede cerrar una cuenta con saldo 0, y después ya no existe'
+    en: 'Only an account with balance 0 can be closed, and after that it no longer exists'
+  replays_history:
+    es: '`replay` del historial de un libro da los mismos saldos, y un comando que falla da su posición'
+    en: '`replay` of a ledger''s history gives the same balances, and a failing command gives its position'
+hints:
+  - es: 'Comprueba **todo** antes de cambiar nada: así un error nunca deja el libro a medias. Por ejemplo, en `Transfer` lee los dos saldos, valida y solo entonces escribe los dos.'
+    en: 'Check **everything** before changing anything: that way an error never leaves the ledger halfway. For example, in `Transfer` read both balances, validate and only then write both.'
+  - es: 'Una función auxiliar `fn balance_of(&self, id) -> Result<Cents, LedgerError>` que dé `UnknownAccount` ahorra mucho código.'
+    en: 'A helper `fn balance_of(&self, id) -> Result<Cents, LedgerError>` that gives `UnknownAccount` saves a lot of code.'
+  - es: '`replay`: `for (i, command) in commands.iter().enumerate() { ledger.execute(command.clone()).map_err(|e| (i, e))?; }`.'
+    en: '`replay`: `for (i, command) in commands.iter().enumerate() { ledger.execute(command.clone()).map_err(|e| (i, e))?; }`.'

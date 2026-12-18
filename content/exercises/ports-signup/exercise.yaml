@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'El gremio registra aventureros. `Signup<R, M>` guarda dos puertos: un `UserRepo` y un `Mailer`. Escribe `register(email)`: normaliza el correo (sin espacios a los lados y en minúsculas); si no es válido da `Err(SignupError::InvalidEmail)`; si ya existe en el repositorio, `Err(SignupError::AlreadyRegistered)`; si no, lo guarda y envía al correo normalizado el mensaje `Welcome, {correo}!`. Un correo es válido si tiene exactamente una `@`, algo antes, y después un dominio con un punto que no esté ni al principio ni al final. Los tests traen sus propios adaptadores falsos.'
+  en: 'The guild registers adventurers. `Signup<R, M>` holds two ports: a `UserRepo` and a `Mailer`. Write `register(email)`: it normalizes the email (no spaces on either side and in lowercase); if it is not valid it gives `Err(SignupError::InvalidEmail)`; if it already exists in the repository, `Err(SignupError::AlreadyRegistered)`; otherwise it saves it and sends to the normalized email the message `Welcome, {email}!`. An email is valid if it has exactly one `@`, something before it, and after it a domain with a dot that is neither at the start nor at the end. The tests bring their own fake adapters.'
+goals:
+  registers_new_user:
+    es: 'Un correo nuevo se guarda y recibe `Welcome, ferris@rust.dev!`'
+    en: 'A new email is saved and receives `Welcome, ferris@rust.dev!`'
+  normalizes_email:
+    es: '`  Ferris@Rust.DEV ` se guarda como `ferris@rust.dev`'
+    en: '`  Ferris@Rust.DEV ` is saved as `ferris@rust.dev`'
+  rejects_invalid:
+    es: '`ferris`, `@rust.dev`, `a@b@c.dev`, `a@dev`, `a@.dev` y `a@dev.` dan `InvalidEmail` sin guardar ni enviar nada'
+    en: '`ferris`, `@rust.dev`, `a@b@c.dev`, `a@dev`, `a@.dev` and `a@dev.` give `InvalidEmail` without saving or sending anything'
+  rejects_duplicate:
+    es: 'Registrar dos veces el mismo correo (aunque cambien las mayúsculas) da `AlreadyRegistered` y solo envía un mensaje'
+    en: 'Registering the same email twice (even with different case) gives `AlreadyRegistered` and only sends one message'
+hints:
+  - es: 'Normaliza con `let email = email.trim().to_lowercase();`.'
+    en: 'Normalize with `let email = email.trim().to_lowercase();`.'
+  - es: 'Para validar: `let Some((user, domain)) = email.split_once(''@'') else { ... }`; luego comprueba que `user` no esté vacío, que `domain` no contenga otra `@`, que contenga un `.` y que no empiece ni termine por `.`.'
+    en: 'To validate: `let Some((user, domain)) = email.split_once(''@'') else { ... }`; then check that `user` is not empty, that `domain` has no other `@`, that it contains a `.` and that it neither starts nor ends with `.`.'
+  - es: 'Después: `if self.repo.exists(&email) { return Err(...) }`, `self.repo.save(&email)` y `self.mailer.send(&email, &format!("Welcome, {email}!"))`.'
+    en: 'Then: `if self.repo.exists(&email) { return Err(...) }`, `self.repo.save(&email)` and `self.mailer.send(&email, &format!("Welcome, {email}!"))`.'

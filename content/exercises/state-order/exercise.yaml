@@ -1,0 +1,22 @@
+kind: order
+prompt:
+  es: 'Ordena el semáforo: primero el enum (con sus variantes en el orden `Red`, `Green`, `Yellow`), después el `impl` con `next`, cuyo `match` sigue ese mismo orden, y al final `main`. Debe imprimir `Yellow`.'
+  en: 'Put the traffic light in order: first the enum (with its variants in the order `Red`, `Green`, `Yellow`), then the `impl` with `next`, whose `match` follows that same order, and finally `main`. It must print `Yellow`.'
+lines:
+  - '#[derive(Debug)]'
+  - 'enum Light { Red, Green, Yellow }'
+  - 'impl Light {'
+  - '    fn next(self) -> Light {'
+  - '        match self {'
+  - '            Light::Red => Light::Green,'
+  - '            Light::Green => Light::Yellow,'
+  - '            Light::Yellow => Light::Red,'
+  - '        }'
+  - '    }'
+  - '}'
+  - 'fn main() {'
+  - '    println!("{:?}", Light::Red.next().next());'
+  - '}'
+hints:
+  - es: 'El `#[derive(Debug)]` va justo encima del enum, y las llaves de cierre van de dentro hacia fuera: `match`, `fn` y por último `impl`.'
+    en: 'The `#[derive(Debug)]` goes right above the enum, and the closing braces go from the inside out: `match`, `fn` and finally `impl`.'

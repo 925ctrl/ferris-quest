@@ -1,0 +1,34 @@
+kind: fill
+prompt:
+  es: 'Completa la puerta con typestate: `unlock` solo existe en una puerta cerrada con llave (`Door<Locked>`) y devuelve una abierta (`Door<Unlocked>`). Debe imprimir `abierta`.'
+  en: 'Complete the typestate door: `unlock` only exists on a locked door (`Door<Locked>`) and returns an unlocked one (`Door<Unlocked>`). It must print `abierta`.'
+code: |-
+  struct Locked;
+  struct Unlocked;
+
+  struct Door<State> {
+      state: State,
+  }
+
+  impl Door<___> {
+      fn unlock(self) -> Door<___> {
+          let Locked = self.state;
+          Door { state: Unlocked }
+      }
+  }
+
+  impl Door<Unlocked> {
+      fn describe(&self) -> &'static str {
+          let Unlocked = self.state;
+          "abierta"
+      }
+  }
+
+  fn main() {
+      let door = Door { state: Locked };
+      println!("{}", door.unlock().describe());
+  }
+answers: ['Locked', 'Unlocked']
+hints:
+  - es: 'El primer `impl` es para el estado de partida y `unlock` devuelve el estado siguiente.'
+    en: 'The first `impl` is for the starting state and `unlock` returns the next state.'

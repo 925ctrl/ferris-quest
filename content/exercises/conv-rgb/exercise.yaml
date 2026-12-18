@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Haz que el color `Rgb` encaje con el resto de Rust. `FromStr`: `"#ff8800"` (o en mayúsculas) se convierte en `Rgb { r: 255, g: 136, b: 0 }`; cualquier otra forma da `ColorError::BadFormat`. `Display`: se muestra como `#ff8800`, en minúsculas. `TryFrom<(i32, i32, i32)>`: da `ColorError::OutOfRange` si algún valor no está entre 0 y 255. `From<Rgb> for u32`: el color como número `0xRRGGBB`.'
+  en: 'Make the `Rgb` color fit with the rest of Rust. `FromStr`: `"#ff8800"` (or in uppercase) becomes `Rgb { r: 255, g: 136, b: 0 }`; any other form gives `ColorError::BadFormat`. `Display`: it shows as `#ff8800`, in lowercase. `TryFrom<(i32, i32, i32)>`: gives `ColorError::OutOfRange` if any value is not between 0 and 255. `From<Rgb> for u32`: the color as the number `0xRRGGBB`.'
+goals:
+  parses_hex:
+    es: '`"#ff8800".parse()` y `"#FF8800".parse()` dan `Rgb { r: 255, g: 136, b: 0 }`'
+    en: '`"#ff8800".parse()` and `"#FF8800".parse()` give `Rgb { r: 255, g: 136, b: 0 }`'
+  rejects_bad_text:
+    es: '`"ff8800"`, `"#ff88"`, `"#gg0000"` y `"#ff88001"` dan `BadFormat`'
+    en: '`"ff8800"`, `"#ff88"`, `"#gg0000"` and `"#ff88001"` give `BadFormat`'
+  displays_hex:
+    es: '`Rgb { r: 10, g: 0, b: 255 }.to_string()` es `"#0a00ff"`, y vuelve a parsearse igual'
+    en: '`Rgb { r: 10, g: 0, b: 255 }.to_string()` is `"#0a00ff"`, and it parses back the same'
+  tries_from_tuple:
+    es: '`Rgb::try_from((1, 2, 3))` funciona y `(256, 0, 0)` o `(0, -1, 0)` dan `OutOfRange`'
+    en: '`Rgb::try_from((1, 2, 3))` works and `(256, 0, 0)` or `(0, -1, 0)` give `OutOfRange`'
+  converts_to_number:
+    es: '`u32::from(Rgb { r: 255, g: 136, b: 0 })` es `0xFF8800`, y `.into()` también funciona'
+    en: '`u32::from(Rgb { r: 255, g: 136, b: 0 })` is `0xFF8800`, and `.into()` works too'
+hints:
+  - es: '`from_str`: `let hex = text.strip_prefix(''#'').ok_or(ColorError::BadFormat)?;`, comprueba que `hex.len() == 6` y que todo sea `is_ascii_hexdigit`, y lee cada par con `u8::from_str_radix(&hex[0..2], 16)`.'
+    en: '`from_str`: `let hex = text.strip_prefix(''#'').ok_or(ColorError::BadFormat)?;`, check that `hex.len() == 6` and that everything `is_ascii_hexdigit`, and read each pair with `u8::from_str_radix(&hex[0..2], 16)`.'
+  - es: '`Display`: `write!(f, "#{:02x}{:02x}{:02x}", self.r, self.g, self.b)`.'
+    en: '`Display`: `write!(f, "#{:02x}{:02x}{:02x}", self.r, self.g, self.b)`.'
+  - es: '`TryFrom`: `u8::try_from(r).map_err(|_| ColorError::OutOfRange)?` para cada valor. `From`: `(u32::from(c.r) << 16) | (u32::from(c.g) << 8) | u32::from(c.b)`.'
+    en: '`TryFrom`: `u8::try_from(r).map_err(|_| ColorError::OutOfRange)?` for each value. `From`: `(u32::from(c.r) << 16) | (u32::from(c.g) << 8) | u32::from(c.b)`.'

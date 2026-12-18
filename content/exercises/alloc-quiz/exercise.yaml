@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una función cuenta las vocales de un texto. ¿Qué firma es la más idiomática?'
+  en: 'A function counts the vowels in a text. Which signature is the most idiomatic?'
+options:
+  - es: '`fn vowels(text: String) -> usize`'
+    en: '`fn vowels(text: String) -> usize`'
+  - es: '`fn vowels(text: &String) -> usize`'
+    en: '`fn vowels(text: &String) -> usize`'
+  - es: '`fn vowels(text: &str) -> usize`'
+    en: '`fn vowels(text: &str) -> usize`'
+answer: 2
+explain:
+  es: 'Solo lee el texto, así que lo pide prestado. `&str` acepta literales y `&String` sin copiar nada; `String` obligaría a crear o ceder uno.'
+  en: 'It only reads the text, so it borrows it. `&str` accepts literals and `&String` without copying anything; `String` would force creating or giving one up.'
+hints:
+  - es: 'Pide prestado lo que solo vas a leer.'
+    en: 'Borrow what you are only going to read.'

@@ -1,0 +1,35 @@
+kind: fill
+prompt:
+  es: 'Completa el error: el trait de la biblioteca estándar que se implementa y el método que devuelve la causa. Debe imprimir el mensaje y, debajo, su causa.'
+  en: 'Complete the error: the standard library trait being implemented and the method that returns the cause. It must print the message and, below it, its cause.'
+code: |-
+  use std::error::Error;
+  use std::fmt;
+  use std::num::ParseIntError;
+
+  #[derive(Debug)]
+  struct AgeError {
+      cause: ParseIntError,
+  }
+
+  impl fmt::Display for AgeError {
+      fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+          write!(f, "invalid age")
+      }
+  }
+
+  impl ___ for AgeError {
+      fn ___(&self) -> Option<&(dyn Error + 'static)> {
+          Some(&self.cause)
+      }
+  }
+
+  fn main() {
+      let err = AgeError { cause: "doce".parse::<u8>().unwrap_err() };
+      println!("{err}");
+      println!("  caused by: {}", err.source().unwrap());
+  }
+answers: ['Error', 'source']
+hints:
+  - es: 'El trait es `Error` (ya importado) y el método que da la causa se llama `source`.'
+    en: 'The trait is `Error` (already imported) and the method that gives the cause is called `source`.'

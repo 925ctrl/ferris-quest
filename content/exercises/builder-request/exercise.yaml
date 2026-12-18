@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe un builder de peticiones HTTP. `Request::builder(url)` empieza con método `"GET"`, sin cabeceras y con un timeout de 30 segundos. `method(m)`, `header(nombre, valor)` (se acumulan en orden) y `timeout(segundos)` cambian las opciones y se pueden encadenar. `build()` da `Err(BuildError::BadUrl)` si la URL no empieza por `http://` o `https://`, `Err(BuildError::ZeroTimeout)` si el timeout es 0, y si no, la `Request`.'
+  en: 'Write a builder for HTTP requests. `Request::builder(url)` starts with method `"GET"`, no headers and a 30-second timeout. `method(m)`, `header(name, value)` (they pile up in order) and `timeout(seconds)` change the options and can be chained. `build()` gives `Err(BuildError::BadUrl)` if the URL does not start with `http://` or `https://`, `Err(BuildError::ZeroTimeout)` if the timeout is 0, and otherwise the `Request`.'
+goals:
+  defaults:
+    es: 'Sin opciones: método `GET`, sin cabeceras y timeout 30'
+    en: 'With no options: method `GET`, no headers and timeout 30'
+  chains_options:
+    es: 'Se pueden encadenar método, dos cabeceras (en orden) y timeout'
+    en: 'Method, two headers (in order) and timeout can be chained'
+  accepts_str_and_string:
+    es: '`builder`, `method` y `header` aceptan `&str` y `String`'
+    en: '`builder`, `method` and `header` accept `&str` and `String`'
+  rejects_bad_url:
+    es: '`"ftp://x"` y `"localhost"` dan `BadUrl`'
+    en: '`"ftp://x"` and `"localhost"` give `BadUrl`'
+  rejects_zero_timeout:
+    es: 'Un timeout de 0 da `ZeroTimeout`'
+    en: 'A timeout of 0 gives `ZeroTimeout`'
+hints:
+  - es: '`builder`: `RequestBuilder { url: url.into(), method: "GET".to_string(), headers: Vec::new(), timeout_secs: 30 }`.'
+    en: '`builder`: `RequestBuilder { url: url.into(), method: "GET".to_string(), headers: Vec::new(), timeout_secs: 30 }`.'
+  - es: 'Cada opción: `fn header(mut self, ...) -> RequestBuilder { self.headers.push((name.into(), value.into())); self }`.'
+    en: 'Each option: `fn header(mut self, ...) -> RequestBuilder { self.headers.push((name.into(), value.into())); self }`.'
+  - es: '`build`: comprueba con `starts_with` y `self.timeout_secs == 0`, y mueve los campos a la `Request`.'
+    en: '`build`: check with `starts_with` and `self.timeout_secs == 0`, and move the fields into the `Request`.'
