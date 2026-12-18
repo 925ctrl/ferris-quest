@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe dos macros recursivas. `count!(...)` cuenta cuántos tokens recibe (`count!()` da 0) y debe poder usarse en una `const`. `max_all!(a, b, ...)` da el mayor de una o más expresiones, evaluando cada una una sola vez.'
+  en: 'Write two recursive macros. `count!(...)` counts how many tokens it receives (`count!()` gives 0) and must be usable in a `const`. `max_all!(a, b, ...)` gives the largest of one or more expressions, evaluating each one only once.'
+goals:
+  counts_tokens:
+    es: '`count!(a b c)` da 3 y `count!()` da 0'
+    en: '`count!(a b c)` gives 3 and `count!()` gives 0'
+  counts_in_const:
+    es: '`const N: usize = count!(x y z w);` vale 4'
+    en: '`const N: usize = count!(x y z w);` is 4'
+  max_of_many:
+    es: '`max_all!(3, 9, 2)` da 9 y `max_all!(4)` da 4'
+    en: '`max_all!(3, 9, 2)` gives 9 and `max_all!(4)` gives 4'
+  max_evaluates_once:
+    es: '`max_all!` evalúa cada argumento una sola vez'
+    en: '`max_all!` evaluates each argument only once'
+hints:
+  - es: '`count!`: el caso base `() => { 0usize };` y la regla `($head:tt $($rest:tt)*) => { 1usize + count!($($rest)*) };`.'
+    en: '`count!`: the base case `() => { 0usize };` and the rule `($head:tt $($rest:tt)*) => { 1usize + count!($($rest)*) };`.'
+  - es: '`max_all!` es como `min_of!` de la lección, pero con `>`.'
+    en: '`max_all!` is like `min_of!` in the lesson, but with `>`.'

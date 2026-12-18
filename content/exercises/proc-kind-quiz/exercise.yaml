@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`#[tokio::main]` va encima de `async fn main()` y lo convierte en un `main` normal que arranca el runtime. ¿Qué tipo de macro procedural es?'
+  en: '`#[tokio::main]` goes above `async fn main()` and turns it into a normal `main` that starts the runtime. What kind of procedural macro is it?'
+options:
+  - es: 'Una macro derive.'
+    en: 'A derive macro.'
+  - es: 'Una macro de atributo: recibe el item marcado y devuelve el código que lo reemplaza.'
+    en: 'An attribute macro: it receives the marked item and returns the code that replaces it.'
+  - es: 'Una macro tipo función.'
+    en: 'A function-like macro.'
+answer: 1
+explain:
+  es: 'Se escribe como un atributo `#[...]` sobre una función y la reemplaza. Un derive solo añade código y solo va en structs, enums o unions.'
+  en: 'It is written as an `#[...]` attribute on a function and replaces it. A derive only adds code and only goes on structs, enums or unions.'
+hints:
+  - es: 'Fíjate en cómo se escribe y en que cambia la función, no solo le añade algo.'
+    en: 'Look at how it is written and at the fact that it changes the function, rather than just adding to it.'

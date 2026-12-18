@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Necesitas un contador global de visitas que varios threads incrementan. ¿Qué es lo idiomático en Rust?'
+  en: 'You need a global visit counter that several threads increment. What is idiomatic in Rust?'
+options:
+  - es: '`static mut VISITS: u32` y `unsafe { VISITS += 1 }` en cada thread.'
+    en: '`static mut VISITS: u32` and `unsafe { VISITS += 1 }` in each thread.'
+  - es: '`static VISITS: AtomicU32` y `VISITS.fetch_add(1, Ordering::Relaxed)`, sin `unsafe`.'
+    en: '`static VISITS: AtomicU32` and `VISITS.fetch_add(1, Ordering::Relaxed)`, with no `unsafe`.'
+  - es: 'Una variable local en `main` pasada a cada thread como `&mut`.'
+    en: 'A local variable in `main` passed to each thread as `&mut`.'
+answer: 1
+explain:
+  es: 'Con `static mut`, dos threads incrementando a la vez son una carrera de datos: UB. Un atómico sincroniza por dentro y es seguro.'
+  en: 'With `static mut`, two threads incrementing at once are a data race: UB. An atomic synchronizes internally and is safe.'
+hints:
+  - es: '¿Qué pasa si dos threads hacen `VISITS += 1` a la vez sobre un `static mut`?'
+    en: 'What happens if two threads do `VISITS += 1` at the same time on a `static mut`?'

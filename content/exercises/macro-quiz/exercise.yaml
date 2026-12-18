@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuál de estas cosas puede hacer una macro pero **no** una función?'
+  en: 'Which of these can a macro do but a function **cannot**?'
+options:
+  - es: 'Aceptar un número variable de argumentos y generar definiciones como funciones o `impl`.'
+    en: 'Accept a variable number of arguments and generate definitions such as functions or `impl` blocks.'
+  - es: 'Devolver un valor de un tipo genérico.'
+    en: 'Return a value of a generic type.'
+  - es: 'Ejecutarse más rápido, porque las macros no se compilan.'
+    en: 'Run faster, because macros are not compiled.'
+answer: 0
+explain:
+  es: 'Una macro recibe trozos de código y produce código, así que puede aceptar cualquier cantidad de argumentos y crear items. Lo que produce se compila igual que el resto.'
+  en: 'A macro receives pieces of code and produces code, so it can accept any number of arguments and create items. What it produces is compiled like everything else.'
+hints:
+  - es: 'Piensa en `println!` y en la macro `getter!` de la lección.'
+    en: 'Think of `println!` and the `getter!` macro in the lesson.'

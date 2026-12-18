@@ -1,0 +1,18 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: crea un puntero crudo mutable a `hp` y, en un bloque que lo permita, súmale 5 a través de él. Debe imprimir `25`.'
+  en: 'Fill in the gaps: create a mutable raw pointer to `hp` and, in a block that allows it, add 5 through it. It must print `25`.'
+code: |-
+  fn main() {
+      let mut hp = 20;
+      let ptr = &raw ___ hp;
+      // SAFETY: `ptr` points to `hp`, which is alive and not borrowed elsewhere.
+      ___ {
+          *ptr += 5;
+      }
+      println!("{hp}");
+  }
+answers: ['mut', 'unsafe']
+hints:
+  - es: 'Un puntero crudo mutable se crea con `&raw mut`, y se desreferencia dentro de `unsafe { ... }`.'
+    en: 'A mutable raw pointer is created with `&raw mut`, and it is dereferenced inside `unsafe { ... }`.'

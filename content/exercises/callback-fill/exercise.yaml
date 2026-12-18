@@ -1,0 +1,34 @@
+kind: fill
+prompt:
+  es: 'Completa el callback para que `qsort` ordene de mayor a menor: la ABI de la función y la comparación (de `b` con `a`, para invertir el orden). Debe imprimir `[9, 5, 2]`.'
+  en: 'Complete the callback so that `qsort` sorts from largest to smallest: the function''s ABI and the comparison (of `b` with `a`, to reverse the order). It must print `[9, 5, 2]`.'
+code: |-
+  use std::ffi::{c_int, c_void};
+
+  unsafe extern "C" {
+      fn qsort(
+          base: *mut c_void,
+          count: usize,
+          size: usize,
+          compare: extern "C" fn(*const c_void, *const c_void) -> c_int,
+      );
+  }
+
+  ___ "C" fn descending(a: *const c_void, b: *const c_void) -> c_int {
+      // SAFETY: qsort only passes pointers to elements of our [i32] array.
+      let (a, b) = unsafe { (*(a as *const i32), *(b as *const i32)) };
+      b.___(&a) as c_int
+  }
+
+  fn main() {
+      let mut values = [2, 9, 5];
+      // SAFETY: `values` has 3 elements of 4 bytes, and `descending` compares i32s.
+      unsafe { qsort(values.as_mut_ptr().cast(), values.len(), size_of::<i32>(), descending) };
+      println!("{values:?}");
+  }
+answers: ['extern', 'cmp']
+hints:
+  - es: 'Una función de Rust que C puede llamar se declara `extern "C" fn`.'
+    en: 'A Rust function that C can call is declared `extern "C" fn`.'
+  - es: '`b.cmp(&a)` da un `Ordering`, que convertido a número vale -1, 0 o 1.'
+    en: '`b.cmp(&a)` gives an `Ordering`, which as a number is -1, 0 or 1.'

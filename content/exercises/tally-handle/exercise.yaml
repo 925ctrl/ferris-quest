@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Una API para C sobre un contador `Tally`, con handle opaco. `fq_tally_new()` crea un contador vacío en el heap y da su puntero. `fq_tally_add(t, n)` suma `n` y cuenta una entrada más. `fq_tally_total(t)` da la suma y `fq_tally_count(t)` cuántas entradas lleva. `fq_tally_free(t)` lo libera. Con un puntero nulo, `add` no hace nada, `total` y `count` dan 0 y `free` no hace nada.'
+  en: 'A C API over a `Tally` counter, with an opaque handle. `fq_tally_new()` creates an empty counter on the heap and gives its pointer. `fq_tally_add(t, n)` adds `n` and counts one more entry. `fq_tally_total(t)` gives the sum and `fq_tally_count(t)` how many entries it has. `fq_tally_free(t)` frees it. With a null pointer, `add` does nothing, `total` and `count` give 0 and `free` does nothing.'
+goals:
+  starts_empty:
+    es: 'Un contador nuevo no es nulo y tiene total 0 y 0 entradas'
+    en: 'A new counter is not null and has total 0 and 0 entries'
+  adds_entries:
+    es: 'Sumar 5, 10 y 0 da total 15 con 3 entradas'
+    en: 'Adding 5, 10 and 0 gives total 15 with 3 entries'
+  counters_are_independent:
+    es: 'Dos contadores no se mezclan'
+    en: 'Two counters do not mix'
+  null_is_harmless:
+    es: 'Con un puntero nulo nada falla: `total` y `count` dan 0'
+    en: 'With a null pointer nothing fails: `total` and `count` give 0'
+  free_drops_tally:
+    es: '`fq_tally_free` suelta el contador (se comprueba con `TALLIES_ALIVE`)'
+    en: '`fq_tally_free` drops the counter (checked with `TALLIES_ALIVE`)'
+hints:
+  - es: '`fq_tally_new`: `Box::into_raw(Box::new(Tally::new()))`. `Tally::new` ya cuenta en `TALLIES_ALIVE`, y su `Drop` descuenta.'
+    en: '`fq_tally_new`: `Box::into_raw(Box::new(Tally::new()))`. `Tally::new` already counts in `TALLIES_ALIVE`, and its `Drop` uncounts.'
+  - es: 'Para leer o modificar: `if let Some(tally) = unsafe { t.as_mut() } { ... }`. `as_mut` y `as_ref` dan `None` si el puntero es nulo.'
+    en: 'To read or modify: `if let Some(tally) = unsafe { t.as_mut() } { ... }`. `as_mut` and `as_ref` give `None` if the pointer is null.'
+  - es: '`fq_tally_free`: si no es nulo, `drop(unsafe { Box::from_raw(t) })`.'
+    en: '`fq_tally_free`: if it is not null, `drop(unsafe { Box::from_raw(t) })`.'

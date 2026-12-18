@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un bloque `unsafe` con UB pasa todos tus tests. ¿Qué significa eso?'
+  en: 'An `unsafe` block with UB passes all your tests. What does that mean?'
+options:
+  - es: 'Que el UB no era real: si los tests pasan, el código es correcto.'
+    en: 'That the UB was not real: if the tests pass, the code is correct.'
+  - es: 'Nada bueno: el UB puede no notarse hoy y fallar con otro compilador, otra máquina u otras optimizaciones. Herramientas como Miri lo detectan.'
+    en: 'Nothing good: UB may go unnoticed today and fail with another compiler, another machine or other optimizations. Tools like Miri detect it.'
+  - es: 'Que el compilador lo ha corregido automáticamente.'
+    en: 'That the compiler has fixed it automatically.'
+answer: 1
+explain:
+  es: 'El UB no es un error que salta: el programa deja de tener significado, y "parece que funciona" es uno de los resultados posibles. Miri ejecuta los tests buscando UB.'
+  en: 'UB is not an error that shows up: the program stops having any meaning, and "it seems to work" is one of the possible outcomes. Miri runs the tests looking for UB.'
+hints:
+  - es: '¿El UB es un error que siempre salta al ejecutar?'
+    en: 'Is UB an error that always shows up when running?'

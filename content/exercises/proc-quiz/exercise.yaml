@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué una macro procedural tiene que vivir en un crate aparte, con `proc-macro = true`?'
+  en: 'Why does a procedural macro have to live in a separate crate, with `proc-macro = true`?'
+options:
+  - es: 'Porque el compilador tiene que compilarla primero para poder ejecutarla mientras compila los crates que la usan.'
+    en: 'Because the compiler has to build it first so it can run it while compiling the crates that use it.'
+  - es: 'Porque las macros procedurales no pueden ser `pub`.'
+    en: 'Because procedural macros cannot be `pub`.'
+  - es: 'Porque solo funcionan con la versión nightly de Rust.'
+    en: 'Because they only work with the nightly version of Rust.'
+answer: 0
+explain:
+  es: 'Una macro procedural es código que se ejecuta durante la compilación, así que tiene que estar compilada antes que el código que la usa.'
+  en: 'A procedural macro is code that runs during compilation, so it has to be built before the code that uses it.'
+hints:
+  - es: 'Una macro procedural es una función que se ejecuta... ¿cuándo?'
+    en: 'A procedural macro is a function that runs... when?'

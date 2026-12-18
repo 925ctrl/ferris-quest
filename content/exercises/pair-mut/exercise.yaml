@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `pair_mut(values, i, j)`, una función **segura** que da `Some((&mut values[i], &mut values[j]))`: dos referencias mutables a dos elementos distintos a la vez. Da `None` si `i == j` o si alguno se sale del slice. Con eso, escribe `swap_ends(values)`, que intercambia el primer y el último elemento (sin hacer nada si hay menos de dos).'
+  en: 'Write `pair_mut(values, i, j)`, a **safe** function that gives `Some((&mut values[i], &mut values[j]))`: two mutable references to two different elements at once. It gives `None` if `i == j` or if either is out of the slice. With it, write `swap_ends(values)`, which swaps the first and the last element (doing nothing if there are fewer than two).'
+goals:
+  gives_two_refs:
+    es: '`pair_mut(&mut [1, 2, 3], 0, 2)` deja modificar los dos elementos a la vez'
+    en: '`pair_mut(&mut [1, 2, 3], 0, 2)` lets you change both elements at once'
+  keeps_argument_order:
+    es: 'Con `i > j`, la primera referencia sigue siendo la de `i`'
+    en: 'With `i > j`, the first reference is still the one for `i`'
+  same_index_is_none:
+    es: '`pair_mut(v, 1, 1)` da `None`'
+    en: '`pair_mut(v, 1, 1)` gives `None`'
+  out_of_bounds_is_none:
+    es: 'Un índice fuera del slice da `None`, también con un slice vacío'
+    en: 'An index outside the slice gives `None`, also with an empty slice'
+  swaps_ends:
+    es: '`swap_ends` convierte `[1, 2, 3, 4]` en `[4, 2, 3, 1]` y deja igual `[7]` y `[]`'
+    en: '`swap_ends` turns `[1, 2, 3, 4]` into `[4, 2, 3, 1]` and leaves `[7]` and `[]` unchanged'
+hints:
+  - es: 'Primero las comprobaciones: `if i == j || i >= values.len() || j >= values.len() { return None; }`.'
+    en: 'First the checks: `if i == j || i >= values.len() || j >= values.len() { return None; }`.'
+  - es: 'Después, con `let ptr = values.as_mut_ptr();`, crea las dos referencias en un bloque `unsafe`: `Some((&mut *ptr.add(i), &mut *ptr.add(j)))`.'
+    en: 'Then, with `let ptr = values.as_mut_ptr();`, create both references in an `unsafe` block: `Some((&mut *ptr.add(i), &mut *ptr.add(j)))`.'
+  - es: '`swap_ends`: si `values.len() >= 2`, usa `pair_mut(values, 0, len - 1)` y `std::mem::swap(a, b)`.'
+    en: '`swap_ends`: if `values.len() >= 2`, use `pair_mut(values, 0, len - 1)` and `std::mem::swap(a, b)`.'

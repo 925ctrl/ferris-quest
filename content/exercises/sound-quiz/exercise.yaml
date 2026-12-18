@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`pub fn nth(values: &[u32], i: usize) -> u32 { unsafe { *values.get_unchecked(i) } }` es una función segura. ¿Qué le pasa?'
+  en: '`pub fn nth(values: &[u32], i: usize) -> u32 { unsafe { *values.get_unchecked(i) } }` is a safe function. What is wrong with it?'
+options:
+  - es: 'Nada: `values` es una referencia, así que siempre es válida.'
+    en: 'Nothing: `values` is a reference, so it is always valid.'
+  - es: 'Es unsound: `nth(&[], 5)` lee fuera del slice desde código seguro, y eso es UB.'
+    en: 'It is unsound: `nth(&[], 5)` reads outside the slice from safe code, and that is UB.'
+  - es: 'No compila, porque `get_unchecked` no existe para slices.'
+    en: 'It does not compile, because `get_unchecked` does not exist for slices.'
+answer: 1
+explain:
+  es: 'El slice es válido, pero nada comprueba que `i` esté dentro. Hay que comprobar `i < values.len()` antes, o marcar la función `unsafe fn` y documentarlo.'
+  en: 'The slice is valid, but nothing checks that `i` is inside it. You must check `i < values.len()` first, or mark the function `unsafe fn` and document it.'
+hints:
+  - es: '¿Hay algún argumento que, desde código seguro, haga que el `unsafe` lea donde no debe?'
+    en: 'Is there any argument that, from safe code, makes the `unsafe` read where it should not?'

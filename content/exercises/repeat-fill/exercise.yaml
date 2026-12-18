@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa la macro `shout_all`: en el patrón, cero o más expresiones separadas por comas; en el resultado, un `println!` por cada una. Debe imprimir `¡A!` y `¡B!`.'
+  en: 'Complete the `shout_all` macro: in the pattern, zero or more expressions separated by commas; in the result, one `println!` for each. It must print `¡A!` and `¡B!`.'
+code: |-
+  macro_rules! shout_all {
+      ( $( $word:expr ),___ ) => {
+          $(
+              println!("¡{}!", $word);
+          )___
+      };
+  }
+
+  fn main() {
+      shout_all!("A", "B");
+  }
+answers: ['*', '*']
+hints:
+  - es: 'Cero o más se escribe con `*`, tanto en el patrón como en el resultado.'
+    en: 'Zero or more is written with `*`, both in the pattern and in the result.'

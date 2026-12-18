@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`let ptr = CString::new("hola").unwrap().as_ptr();` y luego pasas `ptr` a una función de C. Olvida los avisos del compilador: ¿qué pasa?'
+  en: '`let ptr = CString::new("hi").unwrap().as_ptr();` and then you pass `ptr` to a C function. Forget about compiler warnings: what happens?'
+options:
+  - es: 'Funciona: `as_ptr` copia el texto para C.'
+    en: 'It works: `as_ptr` copies the text for C.'
+  - es: 'Da un error de compilación del borrow checker, porque el `CString` no vive lo suficiente.'
+    en: 'It gives a borrow checker compile error, because the `CString` does not live long enough.'
+  - es: 'Compila, pero es UB: el `CString` temporal se libera al final de la línea y `ptr` queda colgando.'
+    en: 'It compiles, but it is UB: the temporary `CString` is freed at the end of the line and `ptr` is left dangling.'
+answer: 2
+explain:
+  es: 'Los punteros crudos no tienen lifetime, así que el compilador no puede impedirlo (en casos simples, como mucho avisa). Guarda el `CString` en una variable que viva mientras C use el puntero.'
+  en: 'Raw pointers have no lifetime, so the compiler cannot prevent it (in simple cases, it warns at most). Keep the `CString` in a variable that lives while C uses the pointer.'
+hints:
+  - es: '¿Cuándo se suelta un valor temporal que no se guarda en ninguna variable?'
+    en: 'When is a temporary value that is not stored in any variable dropped?'

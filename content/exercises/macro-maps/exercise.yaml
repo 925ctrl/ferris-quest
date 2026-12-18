@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe dos macros con repeticiones. `hashmap!{ clave => valor, ... }` crea un `HashMap` con esos pares; acepta cero pares y una coma final. `sum!(a, b, ...)` suma todos sus argumentos; `sum!()` da 0.'
+  en: 'Write two macros with repetitions. `hashmap!{ key => value, ... }` creates a `HashMap` with those pairs; it accepts zero pairs and a trailing comma. `sum!(a, b, ...)` adds up all its arguments; `sum!()` gives 0.'
+goals:
+  builds_map:
+    es: '`hashmap!{ "oro" => 3, "plata" => 5 }` tiene 2 entradas con esos valores'
+    en: '`hashmap!{ "gold" => 3, "silver" => 5 }` has 2 entries with those values'
+  empty_map:
+    es: '`hashmap!{}` crea un mapa vacío'
+    en: '`hashmap!{}` creates an empty map'
+  trailing_comma:
+    es: '`hashmap!` acepta una coma después del último par'
+    en: '`hashmap!` accepts a comma after the last pair'
+  sums_values:
+    es: '`sum!(1, 2, 3)` da 6 y `sum!(5)` da 5'
+    en: '`sum!(1, 2, 3)` gives 6 and `sum!(5)` gives 5'
+  sum_of_nothing:
+    es: '`sum!()` da 0'
+    en: '`sum!()` gives 0'
+hints:
+  - es: 'El patrón de `hashmap!` es `( $( $key:expr => $value:expr ),* $(,)? )`.'
+    en: 'The pattern of `hashmap!` is `( $( $key:expr => $value:expr ),* $(,)? )`.'
+  - es: 'Su resultado: `{{ #[allow(unused_mut)] let mut map = ::std::collections::HashMap::new(); $( map.insert($key, $value); )* map }}`.'
+    en: 'Its result: `{{ #[allow(unused_mut)] let mut map = ::std::collections::HashMap::new(); $( map.insert($key, $value); )* map }}`.'
+  - es: '`sum!`: `( $( $n:expr ),* ) => { 0 $( + $n )* };`.'
+    en: '`sum!`: `( $( $n:expr ),* ) => { 0 $( + $n )* };`.'

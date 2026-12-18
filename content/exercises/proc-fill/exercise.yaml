@@ -1,0 +1,37 @@
+kind: fill
+prompt:
+  es: 'Completa el derive `Describe`, que añade `fn describe() -> &''static str` con el nombre del tipo: el atributo que registra un derive, el tipo de los tokens y el método que convierte el texto en tokens.'
+  en: 'Complete the `Describe` derive, which adds `fn describe() -> &''static str` with the type''s name: the attribute that registers a derive, the type of the tokens and the method that turns the text into tokens.'
+code: |-
+  //! ```
+  //! use describe::Describe;
+  //!
+  //! #[derive(Describe)]
+  //! struct Torch;
+  //!
+  //! assert_eq!(Torch::describe(), "Torch");
+  //! ```
+  use proc_macro::{TokenStream, TokenTree};
+
+  #[___(Describe)]
+  pub fn derive_describe(input: ___) -> TokenStream {
+      let mut tokens = input.into_iter();
+      let mut name = String::new();
+      while let Some(token) = tokens.next() {
+          if let TokenTree::Ident(word) = &token {
+              if word.to_string() == "struct" {
+                  name = tokens.next().unwrap().to_string();
+                  break;
+              }
+          }
+      }
+      format!("impl {name} {{ fn describe() -> &'static str {{ \"{name}\" }} }}")
+          .___()
+          .unwrap()
+  }
+answers: ['proc_macro_derive', 'TokenStream', 'parse']
+hints:
+  - es: 'Un derive se registra con `#[proc_macro_derive(Nombre)]`.'
+    en: 'A derive is registered with `#[proc_macro_derive(Name)]`.'
+  - es: 'La entrada y la salida son `TokenStream`, y un texto se convierte en tokens con `.parse()`.'
+    en: 'Input and output are `TokenStream`, and a text becomes tokens with `.parse()`.'

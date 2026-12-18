@@ -1,0 +1,17 @@
+kind: order
+prompt:
+  es: 'Ordena la macro recursiva `chain!`, que une palabras con `-`: primero la regla de una sola palabra (el caso base), luego la regla recursiva, y al final `main`. Debe imprimir `a-b-c`.'
+  en: 'Put the recursive `chain!` macro in order, which joins words with `-`: first the single-word rule (the base case), then the recursive rule, and finally `main`. It must print `a-b-c`.'
+lines:
+  - 'macro_rules! chain {'
+  - '    ($word:expr) => { String::from($word) };'
+  - '    ($word:expr, $($rest:expr),+) => {'
+  - '        format!("{}-{}", $word, chain!($($rest),+))'
+  - '    };'
+  - '}'
+  - 'fn main() {'
+  - '    println!("{}", chain!("a", "b", "c"));'
+  - '}'
+hints:
+  - es: 'La macro se define antes de usarla, y su cierre `}` va antes de `fn main`.'
+    en: 'The macro is defined before it is used, and its closing `}` goes before `fn main`.'
