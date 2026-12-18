@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Los sensores escriben lecturas separadas por espacios. Escribe tres funciones: `parse_all(text)` da todas las lecturas como `Vec<u32>`, o el primer `ParseIntError` si alguna está mal; `parse_valid(text)` da solo las lecturas buenas, en orden; y `count_broken(text)` cuenta cuántas lecturas no se pueden leer.'
+  en: 'The sensors write readings separated by spaces. Write three functions: `parse_all(text)` gives every reading as a `Vec<u32>`, or the first `ParseIntError` if any is wrong; `parse_valid(text)` gives only the good readings, in order; and `count_broken(text)` counts how many readings cannot be read.'
+goals:
+  parses_all:
+    es: '`parse_all("4 8 15")` da `Ok([4, 8, 15])`'
+    en: '`parse_all("4 8 15")` gives `Ok([4, 8, 15])`'
+  all_fails_on_bad:
+    es: '`parse_all("4 ?? 15")` da `Err`'
+    en: '`parse_all("4 ?? 15")` gives `Err`'
+  keeps_valid:
+    es: '`parse_valid("4 ?? 15 broken 16")` da `[4, 15, 16]`'
+    en: '`parse_valid("4 ?? 15 broken 16")` gives `[4, 15, 16]`'
+  counts_broken:
+    es: '`count_broken("4 ?? 15 broken 16")` da 2 y `count_broken("1 2")` da 0'
+    en: '`count_broken("4 ?? 15 broken 16")` gives 2 and `count_broken("1 2")` gives 0'
+hints:
+  - es: '`text.split_whitespace().map(|w| w.parse::<u32>()).collect()`: el tipo de retorno de la función le dice a `collect` qué construir.'
+    en: '`text.split_whitespace().map(|w| w.parse::<u32>()).collect()`: the function''s return type tells `collect` what to build.'
+  - es: '`filter_map(|w| w.parse().ok())` para las buenas; `filter(|w| w.parse::<u32>().is_err()).count()` para las rotas.'
+    en: '`filter_map(|w| w.parse().ok())` for the good ones; `filter(|w| w.parse::<u32>().is_err()).count()` for the broken ones.'

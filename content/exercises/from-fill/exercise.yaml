@@ -1,0 +1,31 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: enseña a `SpellError` a crearse a partir de un `ParseIntError`, para que el `?` de `power` compile. Debe imprimir `Ok(9) true`.'
+  en: 'Fill in the gaps: teach `SpellError` how to be made from a `ParseIntError`, so the `?` in `power` compiles. It must print `Ok(9) true`.'
+code: |-
+  use std::num::ParseIntError;
+
+  #[derive(Debug)]
+  enum SpellError {
+      BadNumber(ParseIntError),
+  }
+
+  impl ___<ParseIntError> for SpellError {
+      fn ___(e: ParseIntError) -> Self {
+          SpellError::BadNumber(e)
+      }
+  }
+
+  fn power(text: &str) -> Result<u32, SpellError> {
+      let n: u32 = text.parse()?;
+      Ok(n * n)
+  }
+
+  fn main() {
+      let broken = matches!(power("x"), Err(SpellError::BadNumber(e)) if !e.to_string().is_empty());
+      println!("{:?} {broken}", power("3"));
+  }
+answers: ['From', 'from']
+hints:
+  - es: 'El trait y su método se llaman igual, uno con mayúscula y otro sin ella.'
+    en: 'The trait and its method have the same name, one capitalized and one not.'

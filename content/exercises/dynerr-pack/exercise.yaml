@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Cada línea de la lista de la mochila es `objeto necesarios tengo`, como `"rope 3 5"`. Implementa `Display` para `Shortage` (`missing <missing> <item>`) y el trait `Error`. Escribe `pack(line)`, que devuelve cuántas unidades sobran. Si la línea no tiene exactamente tres palabras, devuelve el error de texto `expected: item needed have`; si un número no se puede leer, el error de `parse` con `?`; si tienes menos de los necesarios, un `Shortage`.'
+  en: 'Each line of the backpack list is `item needed have`, such as `"rope 3 5"`. Implement `Display` for `Shortage` (`missing <missing> <item>`) and the `Error` trait. Write `pack(line)`, which returns how many units are spare. If the line does not have exactly three words, return the text error `expected: item needed have`; if a number cannot be read, the error from `parse` with `?`; if you have fewer than needed, a `Shortage`.'
+goals:
+  counts_spare:
+    es: '`pack("rope 3 5")` da `Ok(2)` y `pack("lamp 1 1")` da `Ok(0)`'
+    en: '`pack("rope 3 5")` gives `Ok(2)` and `pack("lamp 1 1")` gives `Ok(0)`'
+  shortage_message:
+    es: '`Shortage { item: "rope", missing: 2 }` se imprime `missing 2 rope`'
+    en: '`Shortage { item: "rope", missing: 2 }` prints `missing 2 rope`'
+  reports_shortage:
+    es: 'El error de `pack("rope 5 3")` se imprime `missing 2 rope`'
+    en: 'The error of `pack("rope 5 3")` prints `missing 2 rope`'
+  passes_parse_error:
+    es: 'El error de `pack("rope five 3")` es el de `parse`: `invalid digit found in string`'
+    en: 'The error of `pack("rope five 3")` is the one from `parse`: `invalid digit found in string`'
+  rejects_bad_format:
+    es: '`pack("rope 5")` y `pack("rope 5 3 1")` dan el error `expected: item needed have`'
+    en: '`pack("rope 5")` and `pack("rope 5 3 1")` give the error `expected: item needed have`'
+hints:
+  - es: '`let words: Vec<&str> = line.split_whitespace().collect();` y, si `words.len() != 3`, `return Err("expected: item needed have".into());`.'
+    en: '`let words: Vec<&str> = line.split_whitespace().collect();` and, if `words.len() != 3`, `return Err("expected: item needed have".into());`.'
+  - es: '`let needed: u32 = words[1].parse()?;` (igual para `have`). Si falta, `return Err(Box::new(Shortage { item: words[0].to_string(), missing: needed - have }));`.'
+    en: '`let needed: u32 = words[1].parse()?;` (the same for `have`). If short, `return Err(Box::new(Shortage { item: words[0].to_string(), missing: needed - have }));`.'
+  - es: 'El trait `Error` no necesita nada dentro: `impl Error for Shortage {}`.'
+    en: 'The `Error` trait needs nothing inside: `impl Error for Shortage {}`.'

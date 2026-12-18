@@ -1,0 +1,25 @@
+kind: code
+prompt:
+  es: 'Escribe dos funciones usando `?`: `total(a, b)` lee dos números (sin espacios alrededor) y devuelve su suma; `total_all(items)` suma todos los números de la lista. Si algún texto no es un número, las dos devuelven el `ParseIntError` de `parse`.'
+  en: 'Write two functions using `?`: `total(a, b)` reads two numbers (without the spaces around them) and returns their sum; `total_all(items)` adds up all the numbers in the list. If any text is not a number, both return the `ParseIntError` from `parse`.'
+goals:
+  adds_two:
+    es: '`total(" 2", "3 ")` da `Ok(5)`'
+    en: '`total(" 2", "3 ")` gives `Ok(5)`'
+  rejects_bad_pair:
+    es: '`total("2", "three")` y `total("x", "3")` dan `Err`'
+    en: '`total("2", "three")` and `total("x", "3")` give `Err`'
+  adds_list:
+    es: '`total_all(&["1", " 2", "3"])` da `Ok(6)`'
+    en: '`total_all(&["1", " 2", "3"])` gives `Ok(6)`'
+  empty_list_is_zero:
+    es: '`total_all(&[])` da `Ok(0)`'
+    en: '`total_all(&[])` gives `Ok(0)`'
+  stops_at_bad_item:
+    es: '`total_all(&["1", "mud", "3"])` da `Err`'
+    en: '`total_all(&["1", "mud", "3"])` gives `Err`'
+hints:
+  - es: '`let x: u32 = a.trim().parse()?;` y lo mismo para `b`. Termina con `Ok(x + y)`.'
+    en: '`let x: u32 = a.trim().parse()?;` and the same for `b`. Finish with `Ok(x + y)`.'
+  - es: 'En `total_all`, un `for` con `sum += item.trim().parse::<u32>()?;` y al final `Ok(sum)`.'
+    en: 'In `total_all`, a `for` with `sum += item.trim().parse::<u32>()?;` and at the end `Ok(sum)`.'

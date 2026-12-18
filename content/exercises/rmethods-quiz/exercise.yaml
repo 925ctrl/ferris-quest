@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué hace `map_err` sobre un `Result`?'
+  en: 'What does `map_err` do to a `Result`?'
+options:
+  - es: 'Cambia el valor de `Err` con una closure y deja el `Ok` igual.'
+    en: 'It changes the `Err` value with a closure and leaves the `Ok` alone.'
+  - es: 'Cambia el valor de `Ok` y tira el error.'
+    en: 'It changes the `Ok` value and throws the error away.'
+  - es: 'Convierte el `Result` en un `Option`.'
+    en: 'It turns the `Result` into an `Option`.'
+answer: 0
+explain:
+  es: '`map` transforma el éxito y `map_err` transforma el error. Para pasar a `Option` está `ok()`.'
+  en: '`map` transforms success and `map_err` transforms the error. To go to an `Option` there is `ok()`.'
+hints:
+  - es: 'Fíjate en el nombre: `err`.'
+    en: 'Look at the name: `err`.'

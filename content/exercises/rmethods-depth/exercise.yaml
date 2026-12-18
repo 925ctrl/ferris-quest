@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe tres funciones sin usar `match`: `parse_depth(text)` lee una profundidad (sin espacios alrededor) y, si no es un número, da `Err("not a depth: <texto limpio>")`; `depth_or_zero(text)` da la profundidad o 0; y `find_lantern(lanterns, name)` da `Ok(posición)` del farol o `Err("no lantern called <name>")`.'
+  en: 'Write three functions without using `match`: `parse_depth(text)` reads a depth (without the spaces around it) and, if it is not a number, gives `Err("not a depth: <trimmed text>")`; `depth_or_zero(text)` gives the depth or 0; and `find_lantern(lanterns, name)` gives `Ok(position)` of the lantern or `Err("no lantern called <name>")`.'
+goals:
+  parses_depth:
+    es: '`parse_depth(" 12 ")` da `Ok(12)`'
+    en: '`parse_depth(" 12 ")` gives `Ok(12)`'
+  explains_bad_depth:
+    es: '`parse_depth(" deep ")` da `Err("not a depth: deep")`'
+    en: '`parse_depth(" deep ")` gives `Err("not a depth: deep")`'
+  falls_back_to_zero:
+    es: '`depth_or_zero("8")` da 8 y `depth_or_zero("mud")` da 0'
+    en: '`depth_or_zero("8")` gives 8 and `depth_or_zero("mud")` gives 0'
+  finds_lantern:
+    es: '`find_lantern(&["red", "blue"], "blue")` da `Ok(1)`'
+    en: '`find_lantern(&["red", "blue"], "blue")` gives `Ok(1)`'
+  explains_missing_lantern:
+    es: '`find_lantern(&["red"], "green")` da `Err("no lantern called green")`'
+    en: '`find_lantern(&["red"], "green")` gives `Err("no lantern called green")`'
+hints:
+  - es: '`let text = text.trim();` y después `text.parse::<u32>().map_err(|_| format!("not a depth: {text}"))`.'
+    en: '`let text = text.trim();` and then `text.parse::<u32>().map_err(|_| format!("not a depth: {text}"))`.'
+  - es: '`depth_or_zero` puede reutilizar `parse_depth` con `unwrap_or(0)`.'
+    en: '`depth_or_zero` can reuse `parse_depth` with `unwrap_or(0)`.'
+  - es: '`lanterns.iter().position(|&l| l == name)` da un `Option<usize>`; termínalo con `ok_or(format!(...))`.'
+    en: '`lanterns.iter().position(|&l| l == name)` gives an `Option<usize>`; finish it with `ok_or(format!(...))`.'

@@ -1,0 +1,38 @@
+kind: code
+prompt:
+  es: 'Escribe `cross(route, energy)`: recorre los pasos separados por comas (sin espacios, ignorando los vacíos). `rock` cuesta 1, `mud` 3, `water` 5 y `rest N` recupera `N`. Devuelve la energía que queda, o un `Box<dyn Error>`: `unknown terrain: <paso>`, el error de `parse` si `N` no es un número, o un `Exhausted { step, needed, left }` si un paso cuesta más de lo que queda (implementa `Display` y `Error` para él). Después escribe `best_route(routes, energy)`, que da `Some((posición, energía que queda))` de la ruta que deja más energía (la primera si hay empate), ignorando las que fallan.'
+  en: 'Write `cross(route, energy)`: go over the comma-separated steps (without spaces, ignoring empty ones). `rock` costs 1, `mud` 3, `water` 5 and `rest N` recovers `N`. Return the energy left, or a `Box<dyn Error>`: `unknown terrain: <step>`, the error from `parse` if `N` is not a number, or an `Exhausted { step, needed, left }` if a step costs more than what is left (implement `Display` and `Error` for it). Then write `best_route(routes, energy)`, which gives `Some((position, energy left))` of the route that leaves the most energy (the first on a tie), ignoring those that fail.'
+goals:
+  crosses_route:
+    es: '`cross("mud, rock, rest 4, water", 10)` da 5'
+    en: '`cross("mud, rock, rest 4, water", 10)` gives 5'
+  empty_steps_are_free:
+    es: '`cross("", 7)` da 7 y `cross("rock,, rock ,", 7)` da 5'
+    en: '`cross("", 7)` gives 7 and `cross("rock,, rock ,", 7)` gives 5'
+  unknown_terrain:
+    es: 'El error de `cross("rock, lava", 10)` se imprime `unknown terrain: lava`'
+    en: 'The error of `cross("rock, lava", 10)` prints `unknown terrain: lava`'
+  bad_rest:
+    es: 'El error de `cross("rest lots", 10)` es el de `parse`: `invalid digit found in string`'
+    en: 'The error of `cross("rest lots", 10)` is the one from `parse`: `invalid digit found in string`'
+  exhausted_message:
+    es: '`Exhausted { step: 3, needed: 5, left: 2 }` se imprime `exhausted at step 3: needed 5, had 2`'
+    en: '`Exhausted { step: 3, needed: 5, left: 2 }` prints `exhausted at step 3: needed 5, had 2`'
+  runs_out:
+    es: 'El error de `cross("mud, rock, water", 6)` se imprime `exhausted at step 3: needed 5, had 2`'
+    en: 'The error of `cross("mud, rock, water", 6)` prints `exhausted at step 3: needed 5, had 2`'
+  picks_best_route:
+    es: '`best_route(&["water", "lava", "rock", "mud, rest 2"], 6)` da `Some((2, 5))`'
+    en: '`best_route(&["water", "lava", "rock", "mud, rest 2"], 6)` gives `Some((2, 5))`'
+  best_route_tie_and_none:
+    es: 'Con empate gana la primera ruta, y si todas fallan da `None`'
+    en: 'On a tie the first route wins, and if they all fail it gives `None`'
+hints:
+  - es: 'Junta los pasos buenos: `let steps: Vec<&str> = route.split('','').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();` y recórrelos con `enumerate()`.'
+    en: 'Gather the good steps: `let steps: Vec<&str> = route.split('','').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();` and go over them with `enumerate()`.'
+  - es: 'Para `rest N`: `if let Some(n) = step.strip_prefix("rest ") { energy += n.trim().parse::<u32>()?; continue; }`. `strip_prefix` da el resto del texto si empieza por ese prefijo.'
+    en: 'For `rest N`: `if let Some(n) = step.strip_prefix("rest ") { energy += n.trim().parse::<u32>()?; continue; }`. `strip_prefix` gives the rest of the text if it starts with that prefix.'
+  - es: 'El coste con un `match step`, y la rama `other => return Err(format!("unknown terrain: {other}").into())`. Si `cost > energy`, `return Err(Box::new(Exhausted { ... }))`.'
+    en: 'The cost with a `match step`, and the arm `other => return Err(format!("unknown terrain: {other}").into())`. If `cost > energy`, `return Err(Box::new(Exhausted { ... }))`.'
+  - es: 'En `best_route`, recorre `routes.iter().enumerate()`, haz `if let Ok(left) = cross(route, energy)` y guarda el mejor con `>` estricto para que gane el primero.'
+    en: 'In `best_route`, go over `routes.iter().enumerate()`, do `if let Ok(left) = cross(route, energy)` and keep the best one with a strict `>` so the first one wins.'

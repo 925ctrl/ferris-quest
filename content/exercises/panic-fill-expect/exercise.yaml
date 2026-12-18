@@ -1,0 +1,15 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: lee un número fijo explicando por qué no puede fallar, y saca el primer farol con el atajo sin mensaje. Debe imprimir `40 3`.'
+  en: 'Fill in the gaps: read a fixed number explaining why it cannot fail, and take the first lantern with the shortcut that has no message. It must print `40 3`.'
+code: |-
+  fn main() {
+      let depth: u32 = "40".parse().___("40 is a fixed number");
+      let lanterns = vec![3, 1, 4];
+      let first = lanterns.first().___();
+      println!("{depth} {first}");
+  }
+answers: ['expect', 'unwrap']
+hints:
+  - es: 'El primero lleva un mensaje entre paréntesis; el segundo no.'
+    en: 'The first one takes a message in parentheses; the second does not.'

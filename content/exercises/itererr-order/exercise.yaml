@@ -1,0 +1,16 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: lee los números de un texto y colecciónalos en un `Result` que falle si alguno está mal. Debe imprimir `Ok([4, 8, 15])`.'
+  en: 'Put the lines in order: read the numbers from a text and collect them into a `Result` that fails if any is wrong. It must print `Ok([4, 8, 15])`.'
+lines:
+  - 'fn main() {'
+  - '    let text = "4 8 15";'
+  - '    let numbers: Result<Vec<u32>, _> = text'
+  - '        .split_whitespace()'
+  - '        .map(|w| w.parse::<u32>())'
+  - '        .collect();'
+  - '    println!("{numbers:?}");'
+  - '}'
+hints:
+  - es: 'Primero se trocea el texto, después se lee cada trozo y al final se colecciona.'
+    en: 'First the text is split, then each piece is read and finally everything is collected.'

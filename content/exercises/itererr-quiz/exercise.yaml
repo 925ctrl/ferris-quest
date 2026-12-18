@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué da `"1 x 3".split_whitespace().map(|w| w.parse::<u32>()).collect::<Result<Vec<u32>, _>>()`?'
+  en: 'What does `"1 x 3".split_whitespace().map(|w| w.parse::<u32>()).collect::<Result<Vec<u32>, _>>()` give?'
+options:
+  - es: 'Un `Err` con el error de `"x"`.'
+    en: 'An `Err` with the error from `"x"`.'
+  - es: '`Ok([1, 3])`'
+    en: '`Ok([1, 3])`'
+  - es: '`[Ok(1), Err(...), Ok(3)]`'
+    en: '`[Ok(1), Err(...), Ok(3)]`'
+answer: 0
+explain:
+  es: 'Al coleccionar en un `Result<Vec<_>, _>`, el primer `Err` lo para todo. Para quedarte con `[1, 3]` usarías `filter_map(|w| w.parse().ok())`.'
+  en: 'When collecting into a `Result<Vec<_>, _>`, the first `Err` stops everything. To keep `[1, 3]` you would use `filter_map(|w| w.parse().ok())`.'
+hints:
+  - es: 'Mira el tipo que se pide: es un solo `Result`, no un `Vec` de ellos.'
+    en: 'Look at the type being asked for: it is a single `Result`, not a `Vec` of them.'

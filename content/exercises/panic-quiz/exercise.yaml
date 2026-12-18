@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿En qué se diferencia `expect("mensaje")` de `unwrap()`?'
+  en: 'How is `expect("message")` different from `unwrap()`?'
+options:
+  - es: 'Hacen lo mismo, pero si fallan `expect` muestra tu mensaje en el panic.'
+    en: 'They do the same, but when they fail `expect` shows your message in the panic.'
+  - es: '`expect` nunca provoca un panic: devuelve el mensaje en vez del valor.'
+    en: '`expect` never panics: it returns the message instead of the value.'
+  - es: '`expect` solo funciona con `Option` y `unwrap` solo con `Result`.'
+    en: '`expect` only works with `Option` and `unwrap` only with `Result`.'
+answer: 0
+explain:
+  es: 'Los dos dan el valor si todo va bien y paran el programa si no. El mensaje de `expect` explica qué suposición se rompió.'
+  en: 'Both give the value when all is well and stop the program otherwise. The `expect` message explains which assumption broke.'
+hints:
+  - es: 'Piensa en qué pasa cuando hay `None` o `Err`: ¿sigue el programa?'
+    en: 'Think about what happens when there is `None` or `Err`: does the program go on?'

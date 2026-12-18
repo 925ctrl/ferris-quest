@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tu función devuelve `Result<u32, Box<dyn Error>>`. ¿Cuál de estas líneas NO sirve para devolver un error?'
+  en: 'Your function returns `Result<u32, Box<dyn Error>>`. Which of these lines does NOT work to return an error?'
+options:
+  - es: '`return Err(DepthError::Empty);`, con un enum propio sin meterlo en la caja.'
+    en: '`return Err(DepthError::Empty);`, with your own enum without putting it in the box.'
+  - es: '`let n: u32 = text.parse()?;`'
+    en: '`let n: u32 = text.parse()?;`'
+  - es: '`return Err("no hay ranas".into());`'
+    en: '`return Err("there are no frogs".into());`'
+answer: 0
+explain:
+  es: 'El error tiene que ir dentro de un `Box`: con `Box::new(...)`, con `.into()` o con `?`, que hace la conversión solo. Un `DepthError` a secas no es un `Box<dyn Error>`.'
+  en: 'The error has to go inside a `Box`: with `Box::new(...)`, with `.into()` or with `?`, which converts on its own. A bare `DepthError` is not a `Box<dyn Error>`.'
+hints:
+  - es: '¿Cuál de las tres no convierte nada?'
+    en: 'Which of the three converts nothing?'

@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: un `main` que acepta cualquier error, y un texto convertido en error. Debe imprimir `3 frogs`.'
+  en: 'Fill in the gaps: a `main` that accepts any error, and a text turned into an error. It must print `3 frogs`.'
+code: |-
+  use std::error::Error;
+
+  fn main() -> Result<(), Box<dyn ___>> {
+      let frogs: u32 = "3".parse()?;
+      if frogs == 0 {
+          return Err("no frogs".___());
+      }
+      println!("{frogs} frogs");
+      Ok(())
+  }
+answers: ['Error', 'into']
+hints:
+  - es: 'El trait que importa la primera línea.'
+    en: 'The trait the first line imports.'
+  - es: 'El método que convierte un valor en el tipo que se espera, el otro lado de `From`.'
+    en: 'The method that turns a value into the expected type, the other side of `From`.'

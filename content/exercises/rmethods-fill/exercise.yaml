@@ -1,0 +1,17 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: duplica el número leído sin abrir el `Result`, y convierte un `Option` vacío en un error con explicación. Debe imprimir `Ok(14) Err("no lantern")`.'
+  en: 'Fill in the gaps: double the number you read without opening the `Result`, and turn an empty `Option` into an error with an explanation. It must print `Ok(14) Err("no lantern")`.'
+code: |-
+  fn main() {
+      let doubled = "7".parse::<u32>().___(|n| n * 2);
+      let lantern: Option<&str> = None;
+      let found = lantern.___("no lantern");
+      println!("{doubled:?} {found:?}");
+  }
+answers: ['map', 'ok_or']
+hints:
+  - es: 'El primero transforma el valor de `Ok`.'
+    en: 'The first one transforms the `Ok` value.'
+  - es: 'El segundo pasa de `Option` a `Result`: "ok, o este error".'
+    en: 'The second goes from `Option` to `Result`: "ok, or this error".'

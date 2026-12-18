@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tu función devuelve `Result<u32, RecipeError>` y dentro haces `text.parse::<u32>()?`. ¿Qué necesita `?` para compilar?'
+  en: 'Your function returns `Result<u32, RecipeError>` and inside you write `text.parse::<u32>()?`. What does `?` need in order to compile?'
+options:
+  - es: 'Un `impl From<ParseIntError> for RecipeError`, para poder convertir el error de `parse`.'
+    en: 'An `impl From<ParseIntError> for RecipeError`, so it can convert the error from `parse`.'
+  - es: 'Nada: `?` convierte cualquier error en cualquier otro.'
+    en: 'Nothing: `?` turns any error into any other.'
+  - es: 'Que `RecipeError` tenga `#[derive(Debug)]`.'
+    en: 'That `RecipeError` has `#[derive(Debug)]`.'
+answer: 0
+explain:
+  es: '`?` llama a `From::from(e)` con el error. Si no hay forma de convertir un `ParseIntError` en `RecipeError`, el compilador se queja.'
+  en: '`?` calls `From::from(e)` on the error. If there is no way to turn a `ParseIntError` into a `RecipeError`, the compiler complains.'
+hints:
+  - es: 'Recuerda el paso extra: `return Err(From::from(e))`.'
+    en: 'Remember the extra step: `return Err(From::from(e))`.'

@@ -1,0 +1,33 @@
+kind: code
+prompt:
+  es: 'Cada línea del recetario es `nombre: gotas`. Implementa `From<ParseIntError>` para `PotionError` (caso `BadAmount`). Escribe `parse_ingredient(line)`, que da `(nombre limpio, gotas)`: si no hay `:`, `MissingColon`; si el nombre queda vacío, `NoName`; si las gotas no son un número, el error de `parse` convertido con `?`. Y escribe `total_drops(recipe)`, que suma las gotas de todas las líneas que no estén vacías y para en el primer error.'
+  en: 'Each line of the recipe book is `name: drops`. Implement `From<ParseIntError>` for `PotionError` (the `BadAmount` case). Write `parse_ingredient(line)`, which gives `(trimmed name, drops)`: if there is no `:`, `MissingColon`; if the name is empty, `NoName`; if the drops are not a number, the error from `parse` converted with `?`. And write `total_drops(recipe)`, which adds up the drops of every non-empty line and stops at the first error.'
+goals:
+  converts_parse_error:
+    es: '`PotionError::from(error_de_parse)` da `PotionError::BadAmount(error_de_parse)`'
+    en: '`PotionError::from(parse_error)` gives `PotionError::BadAmount(parse_error)`'
+  parses_ingredient:
+    es: '`parse_ingredient(" toad eye : 3 ")` da `Ok(("toad eye", 3))`'
+    en: '`parse_ingredient(" toad eye : 3 ")` gives `Ok(("toad eye", 3))`'
+  missing_colon:
+    es: '`parse_ingredient("snail slime")` da `Err(MissingColon)`'
+    en: '`parse_ingredient("snail slime")` gives `Err(MissingColon)`'
+  no_name:
+    es: '`parse_ingredient("  : 4")` da `Err(NoName)`'
+    en: '`parse_ingredient("  : 4")` gives `Err(NoName)`'
+  bad_amount:
+    es: '`parse_ingredient("moss: lots")` da `Err(BadAmount(...))`'
+    en: '`parse_ingredient("moss: lots")` gives `Err(BadAmount(...))`'
+  totals_recipe:
+    es: '`total_drops("toad eye: 3\n\nmoss: 4\n")` da `Ok(7)`'
+    en: '`total_drops("toad eye: 3\n\nmoss: 4\n")` gives `Ok(7)`'
+  total_stops_at_error:
+    es: '`total_drops("moss: 4\nslime")` da `Err(MissingColon)`'
+    en: '`total_drops("moss: 4\nslime")` gives `Err(MissingColon)`'
+hints:
+  - es: '`fn from(e: ParseIntError) -> Self { PotionError::BadAmount(e) }`.'
+    en: '`fn from(e: ParseIntError) -> Self { PotionError::BadAmount(e) }`.'
+  - es: '`let (name, drops) = line.split_once('':'').ok_or(PotionError::MissingColon)?;` y después `let drops: u32 = drops.trim().parse()?;`.'
+    en: '`let (name, drops) = line.split_once('':'').ok_or(PotionError::MissingColon)?;` and then `let drops: u32 = drops.trim().parse()?;`.'
+  - es: 'En `total_drops`, recorre `recipe.lines()`, salta las que `trim().is_empty()` y suma `parse_ingredient(line)?.1`.'
+    en: 'In `total_drops`, go over `recipe.lines()`, skip those where `trim().is_empty()` and add `parse_ingredient(line)?.1`.'

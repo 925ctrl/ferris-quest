@@ -1,0 +1,25 @@
+kind: code
+prompt:
+  es: 'El puente colgante aguanta un peso máximo. Escribe `check_load(text, max)`, que lee el peso de la carga (sin espacios alrededor) y lo devuelve si cabe. Si el texto está vacío, `BridgeError::NoLoad`; si no es un número, `BridgeError::BadWeight(texto limpio)`; si pasa de `max`, `BridgeError::TooHeavy { weight, max }`. Después implementa `Display` para `BridgeError` con estos mensajes: `nothing to carry`, `''<texto>'' is not a weight` y `<weight> kg is over the limit of <max> kg`.'
+  en: 'The rope bridge holds a maximum weight. Write `check_load(text, max)`, which reads the weight of the load (without the spaces around it) and returns it if it fits. If the text is empty, `BridgeError::NoLoad`; if it is not a number, `BridgeError::BadWeight(trimmed text)`; if it is over `max`, `BridgeError::TooHeavy { weight, max }`. Then implement `Display` for `BridgeError` with these messages: `nothing to carry`, `''<text>'' is not a weight` and `<weight> kg is over the limit of <max> kg`.'
+goals:
+  accepts_load:
+    es: '`check_load(" 80 ", 100)` da `Ok(80)`, y `check_load("100", 100)` da `Ok(100)`'
+    en: '`check_load(" 80 ", 100)` gives `Ok(80)`, and `check_load("100", 100)` gives `Ok(100)`'
+  empty_load:
+    es: '`check_load("  ", 100)` da `Err(BridgeError::NoLoad)`'
+    en: '`check_load("  ", 100)` gives `Err(BridgeError::NoLoad)`'
+  bad_weight:
+    es: '`check_load(" heavy ", 100)` da `Err(BridgeError::BadWeight("heavy"))`'
+    en: '`check_load(" heavy ", 100)` gives `Err(BridgeError::BadWeight("heavy"))`'
+  too_heavy:
+    es: '`check_load("150", 100)` da `Err(BridgeError::TooHeavy { weight: 150, max: 100 })`'
+    en: '`check_load("150", 100)` gives `Err(BridgeError::TooHeavy { weight: 150, max: 100 })`'
+  readable_messages:
+    es: 'Los tres errores se imprimen con `{}` como dice el enunciado'
+    en: 'The three errors print with `{}` as the task says'
+hints:
+  - es: 'Sigue el ejemplo de `parse_depth`: `trim`, comprobar `is_empty`, `parse` con `map_err(...)?` y al final comparar con `max`.'
+    en: 'Follow the `parse_depth` example: `trim`, check `is_empty`, `parse` with `map_err(...)?` and finally compare with `max`.'
+  - es: 'En `fmt`, un `match self` con un `write!` por caso. Para el caso con llaves: `BridgeError::TooHeavy { weight, max } => write!(f, "{weight} kg is over the limit of {max} kg")`.'
+    en: 'In `fmt`, a `match self` with one `write!` per case. For the case with braces: `BridgeError::TooHeavy { weight, max } => write!(f, "{weight} kg is over the limit of {max} kg")`.'
