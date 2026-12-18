@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `price_list(items)`: recibe parejas `(producto, precio)` y devuelve un `HashMap<String, u32>`. Si un producto aparece varias veces, se queda el precio más **bajo**. Después escribe `cost(prices, product, amount)`, que devuelve `Some(precio × cantidad)` o `None` si el producto no está.'
+  en: 'Write `price_list(items)`: it takes `(product, price)` pairs and returns a `HashMap<String, u32>`. If a product appears several times, the **lowest** price is kept. Then write `cost(prices, product, amount)`, which returns `Some(price × amount)` or `None` if the product is not there.'
+goals:
+  builds_the_list:
+    es: '`[("uva", 3), ("kiwi", 2)]` da un mapa con 2 productos: uva a 3 y kiwi a 2'
+    en: '`[("uva", 3), ("kiwi", 2)]` gives a map with 2 products: uva at 3 and kiwi at 2'
+  keeps_lowest_price:
+    es: '`[("uva", 3), ("uva", 1), ("uva", 5)]` deja la uva a 1'
+    en: '`[("uva", 3), ("uva", 1), ("uva", 5)]` leaves uva at 1'
+  costs_known_product:
+    es: '4 kiwis a 2 cuestan `Some(8)`'
+    en: '4 kiwis at 2 cost `Some(8)`'
+  unknown_product:
+    es: 'Un producto que no está da `None`'
+    en: 'A product that is not there gives `None`'
+hints:
+  - es: 'En `price_list`, recorre `for &(name, price) in items` y consulta si ya hay precio con `prices.get(name)`.'
+    en: 'In `price_list`, loop `for &(name, price) in items` and check for an existing price with `prices.get(name)`.'
+  - es: 'Inserta con `prices.insert(name.to_string(), price)` cuando no haya precio o el nuevo sea menor: `match prices.get(name) { Some(&old) if old <= price => {}, _ => { ... } }`.'
+    en: 'Insert with `prices.insert(name.to_string(), price)` when there is no price or the new one is lower: `match prices.get(name) { Some(&old) if old <= price => {}, _ => { ... } }`.'
+  - es: 'En `cost`, `prices.get(product).map(|&price| price * amount)`.'
+    en: 'In `cost`, `prices.get(product).map(|&price| price * amount)`.'

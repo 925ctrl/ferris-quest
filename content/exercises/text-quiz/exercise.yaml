@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuántos trozos da `"  uva   pera ".split_whitespace()`?'
+  en: 'How many pieces does `"  uva   pera ".split_whitespace()` give?'
+options:
+  - es: '2: `"uva"` y `"pera"`.'
+    en: '2: `"uva"` and `"pera"`.'
+  - es: '7, uno por cada espacio y palabra.'
+    en: '7, one for each space and word.'
+  - es: '3, porque hay un trozo vacío al principio.'
+    en: '3, because there is an empty piece at the start.'
+answer: 0
+explain:
+  es: '`split_whitespace` trata cualquier cantidad de espacios seguidos como un solo separador y no da trozos vacíos. Con `split('' '')` sí saldrían trozos vacíos.'
+  en: '`split_whitespace` treats any run of spaces as a single separator and gives no empty pieces. With `split('' '')` you would get empty pieces.'
+hints:
+  - es: 'Este método se salta los vacíos.'
+    en: 'This method skips the empty ones.'

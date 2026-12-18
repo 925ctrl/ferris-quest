@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'El mercado tiene una lista de `Stall { name, sales }`. Escribe `top_stalls(stalls, n)`, que devuelve los nombres de los `n` puestos que más vendieron, de más a menos (si hay menos de `n`, todos). Escribe también `sales_of(stalls, name)`, que devuelve `Some(ventas)` del puesto con ese nombre o `None`, y `all_sold(stalls)`, que dice si todos vendieron algo.'
+  en: 'The market has a list of `Stall { name, sales }`. Write `top_stalls(stalls, n)`, which returns the names of the `n` stalls that sold the most, from most to least (if there are fewer than `n`, all of them). Also write `sales_of(stalls, name)`, which returns `Some(sales)` for the stall with that name or `None`, and `all_sold(stalls)`, which says whether every stall sold something.'
+goals:
+  ranks_top_two:
+    es: 'El top 2 de queso (8), pan (15) y miel (11) es `["pan", "miel"]`'
+    en: 'The top 2 of queso (8), pan (15) and miel (11) is `["pan", "miel"]`'
+  fewer_than_n:
+    es: 'Pedir el top 5 de tres puestos da los tres, ordenados'
+    en: 'Asking for the top 5 of three stalls gives all three, in order'
+  finds_by_name:
+    es: '`sales_of` da `Some(11)` para `"miel"` y `None` para `"vino"`'
+    en: '`sales_of` gives `Some(11)` for `"miel"` and `None` for `"vino"`'
+  checks_all_sold:
+    es: '`all_sold` es `true` si todos vendieron y `false` si uno vendió 0'
+    en: '`all_sold` is `true` if all of them sold and `false` if one sold 0'
+hints:
+  - es: 'En `top_stalls`, copia las referencias a un vector: `let mut ranked: Vec<&Stall> = stalls.iter().collect();`, ordénalo con `sort_by_key(|s| s.sales)` y dale la vuelta con `reverse()`.'
+    en: 'In `top_stalls`, copy the references into a vector: `let mut ranked: Vec<&Stall> = stalls.iter().collect();`, sort it with `sort_by_key(|s| s.sales)` and flip it with `reverse()`.'
+  - es: 'Después, `ranked.iter().take(n).map(|s| s.name.clone()).collect()`. `take(n)` da como mucho los `n` primeros.'
+    en: 'Then, `ranked.iter().take(n).map(|s| s.name.clone()).collect()`. `take(n)` gives at most the first `n`.'
+  - es: '`sales_of` es `stalls.iter().find(|s| s.name == name).map(|s| s.sales)` y `all_sold` usa `all`.'
+    en: '`sales_of` is `stalls.iter().find(|s| s.name == name).map(|s| s.sales)` and `all_sold` uses `all`.'

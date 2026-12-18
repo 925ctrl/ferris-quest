@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: limpia la lista, pásala a minúsculas y recorre sus productos separados por `;`. Debe imprimir `- pan`, `- miel` y `- té`.'
+  en: 'Fill in the gaps: clean up the list, turn it to lowercase and go over its items separated by `;`. It must print `- pan`, `- miel` and `- té`.'
+code: |-
+  fn main() {
+      let raw = "  PAN;Miel;TÉ \n";
+      let list = raw.___().___();
+      for item in list.___(';') {
+          println!("- {item}");
+      }
+  }
+answers: ['trim', 'to_lowercase', 'split']
+hints:
+  - es: 'Primero quita los espacios y el salto de línea de los extremos.'
+    en: 'First remove the spaces and the line break at the ends.'
+  - es: 'Después pasa todo a minúsculas.'
+    en: 'Then turn everything into lowercase.'
+  - es: 'Por último, parte el texto por el separador.'
+    en: 'Finally, split the text by the separator.'

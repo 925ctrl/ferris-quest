@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `shopping_list(note)`: la nota tiene un producto por línea, con espacios y mayúsculas sueltas, y algunas líneas vacías o que empiezan por `#` (comentarios). Devuelve un `Vec<String>` con los productos limpios y en minúsculas, en orden. Después escribe `count_long(items, min)`, que cuenta cuántos productos tienen al menos `min` letras.'
+  en: 'Write `shopping_list(note)`: the note has one item per line, with stray spaces and capitals, and some lines that are empty or start with `#` (comments). Return a `Vec<String>` with the items clean and lowercase, in order. Then write `count_long(items, min)`, which counts how many items have at least `min` letters.'
+goals:
+  cleans_items:
+    es: '`"  Pan\nMIEL \nhigos"` da `["pan", "miel", "higos"]`'
+    en: '`"  Pan\nMIEL \nhigos"` gives `["pan", "miel", "higos"]`'
+  skips_blank_and_comments:
+    es: '`"# fruta\npera\n\n   \n# fin"` da `["pera"]`'
+    en: '`"# fruta\npera\n\n   \n# fin"` gives `["pera"]`'
+  counts_long_items:
+    es: '`count_long` de `["pan", "piña", "sandía"]` con 4 da 2 (`ñ` e `í` cuentan como una letra)'
+    en: '`count_long` of `["pan", "piña", "sandía"]` with 4 gives 2 (`ñ` and `í` count as one letter)'
+hints:
+  - es: '`note.lines().map(|l| l.trim()).filter(|l| ...).map(|l| l.to_lowercase()).collect()`.'
+    en: '`note.lines().map(|l| l.trim()).filter(|l| ...).map(|l| l.to_lowercase()).collect()`.'
+  - es: 'El filtro deja pasar las líneas que no están vacías y no empiezan por `#`: `!l.is_empty() && !l.starts_with(''#'')`.'
+    en: 'The filter lets through lines that are not empty and do not start with `#`: `!l.is_empty() && !l.starts_with(''#'')`.'
+  - es: 'En `count_long`, cuenta letras con `chars().count()`, no con `len()`: `items.iter().filter(|s| s.chars().count() >= min).count()`.'
+    en: 'In `count_long`, count letters with `chars().count()`, not `len()`: `items.iter().filter(|s| s.chars().count() >= min).count()`.'

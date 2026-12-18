@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Escribe `tally(sales)`: cada venta es un texto como `"uva"` o `"  Uva "`. Limpia los espacios, pásalo a minúsculas y cuenta cuántas veces se vendió cada producto en un `HashMap<String, u32>`. Ignora las ventas vacías.'
+  en: 'Write `tally(sales)`: each sale is a text such as `"uva"` or `"  Uva "`. Trim the spaces, turn it to lowercase and count how many times each product was sold in a `HashMap<String, u32>`. Ignore empty sales.'
+goals:
+  counts_each_product:
+    es: '`["uva", "kiwi", "uva"]` da uva: 2 y kiwi: 1'
+    en: '`["uva", "kiwi", "uva"]` gives uva: 2 and kiwi: 1'
+  normalizes_names:
+    es: '`["Uva", "  uva ", "UVA"]` da uva: 3 y nada más'
+    en: '`["Uva", "  uva ", "UVA"]` gives uva: 3 and nothing else'
+  skips_empty:
+    es: '`["", "   ", "pera"]` da solo pera: 1'
+    en: '`["", "   ", "pera"]` gives only pera: 1'
+hints:
+  - es: 'Para cada venta: `let name = sale.trim().to_lowercase();` y, si `name.is_empty()`, salta con `continue`.'
+    en: 'For each sale: `let name = sale.trim().to_lowercase();` and, if `name.is_empty()`, skip it with `continue`.'
+  - es: '`*counts.entry(name).or_insert(0) += 1;`'
+    en: '`*counts.entry(name).or_insert(0) += 1;`'

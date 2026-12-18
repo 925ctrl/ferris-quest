@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué imprime `println!("{}", "año".len());`?'
+  en: 'What does `println!("{}", "año".len());` print?'
+options:
+  - es: '`3`'
+    en: '`3`'
+  - es: '`4`'
+    en: '`4`'
+  - es: No compila.
+    en: It does not compile.
+answer: 1
+explain:
+  es: '`len()` cuenta bytes. En UTF-8 la `a` y la `o` ocupan 1 byte cada una, pero la `ñ` ocupa 2: en total 4. Para contar letras usa `chars().count()`.'
+  en: '`len()` counts bytes. In UTF-8 `a` and `o` take 1 byte each, but `ñ` takes 2: 4 in total. To count letters use `chars().count()`.'
+hints:
+  - es: '¿`len()` cuenta letras o bytes?'
+    en: 'Does `len()` count letters or bytes?'

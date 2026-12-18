@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `daily_report(log)`: cada línea del registro es `producto cantidad`, como `"Uva 3"`. Suma las cantidades de cada producto (sin importar mayúsculas ni espacios) y devuelve un `Vec<(String, u32)>` ordenado alfabéticamente por producto. Ignora las líneas vacías o mal escritas. Después escribe `best_seller(report)`, que devuelve `Some(nombre)` del producto con más unidades (si hay empate, el primero en orden alfabético), o `None` si el informe está vacío.'
+  en: 'Write `daily_report(log)`: each line of the log is `product amount`, such as `"Uva 3"`. Add up the amounts for each product (ignoring case and spaces) and return a `Vec<(String, u32)>` sorted alphabetically by product. Ignore empty or malformed lines. Then write `best_seller(report)`, which returns `Some(name)` of the product with the most units (on a tie, the first in alphabetical order), or `None` if the report is empty.'
+goals:
+  sums_and_sorts:
+    es: '`"uva 3\npan 2\nuva 4"` da `[("pan", 2), ("uva", 7)]`'
+    en: '`"uva 3\npan 2\nuva 4"` gives `[("pan", 2), ("uva", 7)]`'
+  normalizes_names:
+    es: '`"  Miel 1\nMIEL   2"` da `[("miel", 3)]`'
+    en: '`"  Miel 1\nMIEL   2"` gives `[("miel", 3)]`'
+  skips_bad_lines:
+    es: '`"pan dos\n\nhigo\nqueso 5 extra\nhigo 1"` da `[("higo", 1)]`'
+    en: '`"pan dos\n\nhigo\nqueso 5 extra\nhigo 1"` gives `[("higo", 1)]`'
+  picks_best_seller:
+    es: '`best_seller` da `Some("uva")` para el primer informe y `None` para uno vacío'
+    en: '`best_seller` gives `Some("uva")` for the first report and `None` for an empty one'
+  best_seller_tie:
+    es: 'Con un empate entre `"higo"` y `"pan"`, `best_seller` da `Some("higo")`'
+    en: 'With a tie between `"higo"` and `"pan"`, `best_seller` gives `Some("higo")`'
+hints:
+  - es: 'Por cada línea: `let words: Vec<&str> = line.split_whitespace().collect();` y sigue solo si `words.len() == 2` y `words[1].parse::<u32>()` es `Ok`. Una línea con tres palabras está mal escrita.'
+    en: 'For each line: `let words: Vec<&str> = line.split_whitespace().collect();` and continue only if `words.len() == 2` and `words[1].parse::<u32>()` is `Ok`. A line with three words is malformed.'
+  - es: 'Suma en un `HashMap<String, u32>` con `entry(words[0].to_lowercase()).or_insert(0)`. Al final, `let mut report: Vec<(String, u32)> = totals.into_iter().collect(); report.sort();`: las tuplas se ordenan por su primer elemento.'
+    en: 'Add up into a `HashMap<String, u32>` with `entry(words[0].to_lowercase()).or_insert(0)`. At the end, `let mut report: Vec<(String, u32)> = totals.into_iter().collect(); report.sort();`: tuples sort by their first element.'
+  - es: 'En `best_seller`, recorre el informe guardando el mejor como en la lección de iteradores, con `>=` para que gane el primero; termina con `.map(|(name, _)| name.clone())`.'
+    en: 'In `best_seller`, go over the report keeping the best one as in the iterators lesson, with `>=` so the first one wins; finish with `.map(|(name, _)| name.clone())`.'

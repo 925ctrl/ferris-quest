@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué hace `v.iter().map(|x| x * 2);` si no se encadena nada más?'
+  en: 'What does `v.iter().map(|x| x * 2);` do if nothing else is chained?'
+options:
+  - es: 'Nada: los iteradores son perezosos y nadie consume este.'
+    en: 'Nothing: iterators are lazy and nobody consumes this one.'
+  - es: 'Duplica los elementos de `v` en su sitio.'
+    en: 'It doubles the elements of `v` in place.'
+  - es: 'Crea un `Vec` nuevo con los dobles.'
+    en: 'It creates a new `Vec` with the doubles.'
+answer: 0
+explain:
+  es: '`map` solo describe una transformación. Hasta que algo la consuma (`collect`, `sum`, un `for`...) no se recorre ningún elemento. El compilador incluso avisa con un warning.'
+  en: '`map` only describes a transformation. Until something consumes it (`collect`, `sum`, a `for`...) no element is visited. The compiler even warns about it.'
+hints:
+  - es: 'Recuerda cómo terminaban todas las cadenas de la lección.'
+    en: 'Remember how every chain in the lesson ended.'

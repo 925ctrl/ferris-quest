@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `best_hour(sales)`: `sales[i]` son las ventas de la hora `i`. Devuelve `Some((hora, ventas))` de la hora que más vendió (si hay empate, la primera), o `None` si no hay horas. Escribe también `total(sales)`, la suma de todas.'
+  en: 'Write `best_hour(sales)`: `sales[i]` is the sales of hour `i`. Return `Some((hour, sales))` for the hour that sold the most (on a tie, the first one), or `None` if there are no hours. Also write `total(sales)`, the sum of all of them.'
+goals:
+  finds_best:
+    es: '`[3, 9, 4]` da `Some((1, 9))`'
+    en: '`[3, 9, 4]` gives `Some((1, 9))`'
+  first_on_tie:
+    es: '`[5, 2, 5]` da `Some((0, 5))`'
+    en: '`[5, 2, 5]` gives `Some((0, 5))`'
+  no_hours:
+    es: 'Un slice vacío da `None`'
+    en: 'An empty slice gives `None`'
+  adds_total:
+    es: '`total` de `[3, 9, 4]` es 16 y de `[]` es 0'
+    en: '`total` of `[3, 9, 4]` is 16 and of `[]` is 0'
+hints:
+  - es: '`total` es una línea: `sales.iter().sum()`.'
+    en: '`total` is one line: `sales.iter().sum()`.'
+  - es: 'En `best_hour`, guarda `let mut best: Option<(usize, u32)> = None;` y recorre `for (hour, &amount) in sales.iter().enumerate()`.'
+    en: 'In `best_hour`, keep `let mut best: Option<(usize, u32)> = None;` and loop `for (hour, &amount) in sales.iter().enumerate()`.'
+  - es: 'Actualiza `best` con un `match best { Some((_, top)) if top >= amount => {}, _ => best = Some((hour, amount)) }`. Usar `>=` hace que gane la primera en un empate.'
+    en: 'Update `best` with a `match best { Some((_, top)) if top >= amount => {}, _ => best = Some((hour, amount)) }`. Using `>=` makes the first one win a tie.'

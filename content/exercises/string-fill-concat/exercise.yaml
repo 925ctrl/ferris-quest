@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: arma la etiqueta de precio con `format!`, añádele un carácter y cuenta sus letras. Debe imprimir `uva: 3 monedas! (15 letras)`.'
+  en: 'Fill in the gaps: build the price tag with `format!`, add one character to it and count its letters. It must print `uva: 3 monedas! (15 letras)`.'
+code: |-
+  fn main() {
+      let fruit = "uva";
+      let price = 3;
+      let mut tag = ___!("{fruit}: {price} monedas");
+      tag.push(___);
+      let letters = tag.___().count();
+      println!("{tag} ({letters} letras)");
+  }
+answers: ['format', "'!'", 'chars']
+hints:
+  - es: 'La macro que funciona como `println!` pero devuelve un `String`.'
+    en: 'The macro that works like `println!` but returns a `String`.'
+  - es: '`push` recibe un `char`, que se escribe entre comillas simples.'
+    en: '`push` takes a `char`, which is written in single quotes.'
+  - es: 'Para contar letras y no bytes, recorre los caracteres.'
+    en: 'To count letters rather than bytes, go over the characters.'

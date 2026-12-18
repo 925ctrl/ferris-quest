@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: numera los puestos empezando en 1 y suma sus ventas. Debe imprimir `1. fruta`, `2. pan` y `Ventas: 17`.'
+  en: 'Fill in the gaps: number the stalls starting at 1 and add up their sales. It must print `1. fruta`, `2. pan` and `Ventas: 17`.'
+code: |-
+  fn main() {
+      let stalls = vec!["fruta", "pan"];
+      let sales = vec![12, 5];
+      for (i, stall) in stalls.iter().___() {
+          println!("{}. {stall}", i + 1);
+      }
+      let total: u32 = sales.iter().___();
+      println!("Ventas: {total}");
+  }
+answers: ['enumerate', 'sum']
+hints:
+  - es: 'El método que da parejas `(posición, elemento)`.'
+    en: 'The method that gives `(position, element)` pairs.'
+  - es: 'El método que suma todos los elementos.'
+    en: 'The method that adds up all the elements.'

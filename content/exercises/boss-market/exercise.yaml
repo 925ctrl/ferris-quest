@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Completa los métodos de `Market`: `new()` crea un mercado sin existencias, `restock(item, amount)` añade unidades, `stock(item)` dice cuántas hay (0 si el producto no existe), `sell(item, amount)` vende y devuelve `Ok(lo que queda)`, o un error sin tocar nada, y `sold_out()` devuelve los productos con 0 unidades, ordenados alfabéticamente.'
+  en: 'Complete the `Market` methods: `new()` creates a market with no stock, `restock(item, amount)` adds units, `stock(item)` says how many there are (0 if the product does not exist), `sell(item, amount)` sells and returns `Ok(what is left)`, or an error without touching anything, and `sold_out()` returns the products with 0 units, sorted alphabetically.'
+goals:
+  restocks_and_counts:
+    es: 'Reponer 5 + 3 peras y 2 higos deja 8 peras, 2 higos y 0 de lo que no existe'
+    en: 'Restocking 5 + 3 pears and 2 figs leaves 8 pears, 2 figs and 0 of anything else'
+  sells_and_reports_rest:
+    es: 'Vender 3 de 8 peras da `Ok(5)` y deja 5'
+    en: 'Selling 3 of 8 pears gives `Ok(5)` and leaves 5'
+  unknown_item:
+    es: 'Vender algo que nunca se repuso da `Err(SellError::Unknown)`'
+    en: 'Selling something that was never restocked gives `Err(SellError::Unknown)`'
+  not_enough:
+    es: 'Vender 4 cuando hay 2 da `Err(SellError::NotEnough(2))` y siguen quedando 2'
+    en: 'Selling 4 when there are 2 gives `Err(SellError::NotEnough(2))` and 2 are still left'
+  lists_sold_out:
+    es: 'Tras agotar la uva y el higo, `sold_out()` da `["higo", "uva"]`'
+    en: 'After selling out the grapes and figs, `sold_out()` gives `["higo", "uva"]`'
+hints:
+  - es: '`new` devuelve `Self { stock: HashMap::new() }` y `restock` es `*self.stock.entry(item.to_string()).or_insert(0) += amount;`.'
+    en: '`new` returns `Self { stock: HashMap::new() }` and `restock` is `*self.stock.entry(item.to_string()).or_insert(0) += amount;`.'
+  - es: 'En `sell`, `let Some(units) = self.stock.get_mut(item) else { return Err(SellError::Unknown); };`. `get_mut` es como `get`, pero da un `&mut u32`.'
+    en: 'In `sell`, `let Some(units) = self.stock.get_mut(item) else { return Err(SellError::Unknown); };`. `get_mut` is like `get`, but gives a `&mut u32`.'
+  - es: 'En `sold_out`, filtra las parejas con 0, quédate con el nombre clonado, haz `collect` en un `Vec<String>` y ordénalo con `sort()`: el orden de un `HashMap` no está garantizado.'
+    en: 'In `sold_out`, filter the pairs with 0, keep the cloned name, `collect` into a `Vec<String>` and `sort()` it: a `HashMap` order is not guaranteed.'

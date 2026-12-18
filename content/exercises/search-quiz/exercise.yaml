@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tienes `let mut v = vec![3, 1, 3, 2, 1];`. ¿Cuánto vale `v` después de `v.dedup();` (sin ordenar antes)?'
+  en: 'You have `let mut v = vec![3, 1, 3, 2, 1];`. What is `v` after `v.dedup();` (without sorting first)?'
+options:
+  - es: '`[3, 1, 3, 2, 1]`'
+    en: '`[3, 1, 3, 2, 1]`'
+  - es: '`[3, 1, 2]`'
+    en: '`[3, 1, 2]`'
+  - es: '`[1, 2, 3]`'
+    en: '`[1, 2, 3]`'
+answer: 0
+explain:
+  es: '`dedup` solo quita repetidos que estén seguidos, y aquí no hay ninguno. Para quitar todos los repetidos, primero `sort()` y después `dedup()`, que daría `[1, 2, 3]`.'
+  en: '`dedup` only removes repeats that are next to each other, and there are none here. To remove every repeat, first `sort()` and then `dedup()`, which would give `[1, 2, 3]`.'
+hints:
+  - es: '¿Hay algún número repetido justo al lado de sí mismo?'
+    en: 'Is any number repeated right next to itself?'

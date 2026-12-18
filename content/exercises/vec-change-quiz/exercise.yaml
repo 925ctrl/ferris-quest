@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tienes `let mut v = vec![4, 8, 15];`. Después de `let x = v.remove(0);`, ¿cuánto vale `v`?'
+  en: 'You have `let mut v = vec![4, 8, 15];`. After `let x = v.remove(0);`, what is `v`?'
+options:
+  - es: '`[8, 15]`'
+    en: '`[8, 15]`'
+  - es: '`[4, 8]`'
+    en: '`[4, 8]`'
+  - es: '`[0, 8, 15]`'
+    en: '`[0, 8, 15]`'
+answer: 0
+explain:
+  es: '`remove(0)` saca el elemento de la posición 0 (el `4`, que queda en `x`) y mueve los demás hacia delante. El que saca el último es `pop()`.'
+  en: '`remove(0)` takes out the element at position 0 (the `4`, now in `x`) and shifts the rest forward. The one that takes out the last is `pop()`.'
+hints:
+  - es: 'El `0` es una posición, no un valor.'
+    en: 'The `0` is a position, not a value.'

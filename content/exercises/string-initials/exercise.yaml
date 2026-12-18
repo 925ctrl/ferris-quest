@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `initials(words)`: devuelve un `String` con la primera letra de cada palabra del slice, saltándose las palabras vacías. Por ejemplo, `["Ñoño", "Ana"]` da `"ÑA"`.'
+  en: 'Write `initials(words)`: it returns a `String` with the first letter of each word in the slice, skipping empty words. For example, `["Ñoño", "Ana"]` gives `"ÑA"`.'
+goals:
+  simple_names:
+    es: '`["Lola", "Paco", "Rita"]` da `"LPR"`'
+    en: '`["Lola", "Paco", "Rita"]` gives `"LPR"`'
+  multibyte_letters:
+    es: '`["Ñoño", "Élia", "🦀 Ferris"]` da `"ÑÉ🦀"`'
+    en: '`["Ñoño", "Élia", "🦀 Ferris"]` gives `"ÑÉ🦀"`'
+  skips_empty:
+    es: '`["", "Uva", ""]` da `"U"` y un slice vacío da `""`'
+    en: '`["", "Uva", ""]` gives `"U"` and an empty slice gives `""`'
+hints:
+  - es: 'Empieza con `let mut result = String::new();` y recorre `for word in words`.'
+    en: 'Start with `let mut result = String::new();` and loop `for word in words`.'
+  - es: '`word.chars().next()` da un `Option<char>`: con `if let Some(c) = ...` haz `result.push(c)`.'
+    en: '`word.chars().next()` gives an `Option<char>`: with `if let Some(c) = ...` do `result.push(c)`.'
+  - es: 'No uses `&word[0..1]`: con `Ñ` cortarías un carácter por la mitad y el programa haría panic.'
+    en: 'Do not use `&word[0..1]`: with `Ñ` you would cut a character in half and the program would panic.'
