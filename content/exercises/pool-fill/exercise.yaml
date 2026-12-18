@@ -1,0 +1,34 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: el receptor se comparte con `Arc<Mutex<...>>`, el worker toma el candado para recibir y `main` cierra el canal para que el worker termine. Debe imprimir `6`.'
+  en: 'Fill in the gaps: the receiver is shared with `Arc<Mutex<...>>`, the worker takes the lock to receive and `main` closes the channel so the worker finishes. It must print `6`.'
+code: |-
+  use std::sync::mpsc;
+  use std::sync::{Arc, Mutex};
+  use std::thread;
+
+  fn main() {
+      let (tx, rx) = mpsc::channel::<u32>();
+      let rx = ___::new(Mutex::new(rx));
+      let worker_rx = Arc::clone(&rx);
+      let worker = thread::spawn(move || {
+          let mut total = 0;
+          loop {
+              let message = worker_rx.___().unwrap().recv();
+              match message {
+                  Ok(n) => total += n,
+                  Err(_) => break,
+              }
+          }
+          total
+      });
+      for n in [1, 2, 3] {
+          tx.send(n).unwrap();
+      }
+      ___(tx);
+      println!("{}", worker.join().unwrap());
+  }
+answers: ['Arc', 'lock', 'drop']
+hints:
+  - es: 'Sin soltar `tx`, el canal nunca se cierra y el worker no sale del `loop`.'
+    en: 'Without dropping `tx`, the channel never closes and the worker never leaves its `loop`.'

@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: lanza un thread que calcula `6 * 7` y espera su resultado. Debe imprimir `42`.'
+  en: 'Fill in the gaps: launch a thread that computes `6 * 7` and wait for its result. It must print `42`.'
+code: |-
+  use std::thread;
+
+  fn main() {
+      let handle = thread::___(|| 6 * 7);
+      let answer = handle.___().unwrap();
+      println!("{answer}");
+  }
+answers: ['spawn', 'join']
+hints:
+  - es: 'Se lanza con `spawn` y se espera con `join`.'
+    en: 'It is launched with `spawn` and waited for with `join`.'

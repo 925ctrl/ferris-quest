@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: '`process(orders, stock, workers)` atiende los pedidos con `workers` threads lanzados con `thread::spawn` (0 cuenta como 1). Los pedidos esperan en un `Arc<Mutex<VecDeque<Order>>>`: cada worker saca uno, lo atiende y repite hasta vaciar la cola. Atender es, con el stock (`Arc<Mutex<HashMap<String, u32>>>`) bloqueado: `"unknown item: <item>"` si el arma no existe, `"out of <item>"` si no hay suficientes, o restarlas. Los resultados viajan por un canal. Devuelve el `Report` (`done` con los `id` atendidos, ordenados; `failed` con `(id, motivo)`, ordenados por `id`) y el stock que queda.'
+  en: '`process(orders, stock, workers)` serves the orders with `workers` threads launched with `thread::spawn` (0 counts as 1). The orders wait in an `Arc<Mutex<VecDeque<Order>>>`: each worker takes one, serves it and repeats until the queue is empty. Serving is, with the stock (`Arc<Mutex<HashMap<String, u32>>>`) locked: `"unknown item: <item>"` if the weapon does not exist, `"out of <item>"` if there are not enough, or subtracting them. The results travel through a channel. Return the `Report` (`done` with the served `id`s, sorted; `failed` with `(id, reason)`, sorted by `id`) and the stock that is left.'
+goals:
+  serves_all:
+    es: 'Con stock suficiente, todos los pedidos van a `done` en orden y el stock baja lo pedido'
+    en: 'With enough stock, every order goes to `done` in order and the stock goes down by what was ordered'
+  reports_shortage:
+    es: '5 pedidos de 1 espada con 3 en stock: 3 atendidos, 2 fallan con `"out of sword"` y no quedan espadas'
+    en: '5 orders of 1 sword with 3 in stock: 3 served, 2 fail with `"out of sword"` and no swords are left'
+  unknown_items:
+    es: 'Un pedido de `dragon` falla con `"unknown item: dragon"`'
+    en: 'An order for `dragon` fails with `"unknown item: dragon"`'
+  never_oversells:
+    es: '200 pedidos de 1 flecha con 150 en stock y 8 workers: exactamente 150 atendidos, 50 fallidos y 0 flechas'
+    en: '200 orders of 1 arrow with 150 in stock and 8 workers: exactly 150 served, 50 failed and 0 arrows'
+  no_orders:
+    es: 'Sin pedidos, el informe está vacío y el stock no cambia (también con 0 workers)'
+    en: 'With no orders, the report is empty and the stock does not change (also with 0 workers)'
+hints:
+  - es: 'Prepara `let queue = Arc::new(Mutex::new(VecDeque::from(orders)));`, el stock en `Arc::new(Mutex::new(stock))` y un canal. Cada worker recibe clones de los dos `Arc` y del emisor.'
+    en: 'Set up `let queue = Arc::new(Mutex::new(VecDeque::from(orders)));`, the stock in `Arc::new(Mutex::new(stock))` and a channel. Each worker gets clones of both `Arc`s and of the sender.'
+  - es: 'El worker: `loop { let next = queue.lock().unwrap().pop_front(); let Some(order) = next else { break }; ... }`. Para atender, `let mut stock = stock.lock().unwrap();` y `match stock.get_mut(&order.item)`.'
+    en: 'The worker: `loop { let next = queue.lock().unwrap().pop_front(); let Some(order) = next else { break }; ... }`. To serve, `let mut stock = stock.lock().unwrap();` and `match stock.get_mut(&order.item)`.'
+  - es: 'Tras lanzar los workers, `drop(tx)`, recoge con `for result in rx` y ordena `done` y `failed`. Espera a los workers con `join` y devuelve una copia del stock: `stock.lock().unwrap().clone()`.'
+    en: 'After launching the workers, `drop(tx)`, collect with `for result in rx` and sort `done` and `failed`. Wait for the workers with `join` and return a copy of the stock: `stock.lock().unwrap().clone()`.'

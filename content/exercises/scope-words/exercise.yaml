@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'El escriba del castillo trabaja con varios threads a la vez, usando `thread::scope` para no copiar los pergaminos. `word_counts(texts)` cuenta las palabras de cada texto en su propio thread y devuelve las cuentas en el orden de los textos. `uppercase_all(lines, parts)` parte las líneas en `parts` trozos seguidos (tamaño `len / parts` redondeado hacia arriba; `parts` 0 cuenta como 1) y cada thread pasa su trozo a mayúsculas, cambiando las líneas en su sitio.'
+  en: 'The castle scribe works with several threads at once, using `thread::scope` so the scrolls are not copied. `word_counts(texts)` counts the words of each text on its own thread and returns the counts in the order of the texts. `uppercase_all(lines, parts)` cuts the lines into `parts` consecutive pieces (size `len / parts` rounded up; `parts` 0 counts as 1) and each thread turns its piece into uppercase, changing the lines in place.'
+goals:
+  counts_words:
+    es: '`word_counts(&["the king", "a b c", ""])` da `[2, 3, 0]`'
+    en: '`word_counts(&["the king", "a b c", ""])` gives `[2, 3, 0]`'
+  no_texts:
+    es: 'Sin textos da una lista vacía'
+    en: 'With no texts it gives an empty list'
+  uppercases_in_place:
+    es: '`uppercase_all` con 2 trozos deja `["ANA", "LEO", "MIA"]`'
+    en: '`uppercase_all` with 2 pieces leaves `["ANA", "LEO", "MIA"]`'
+  odd_parts:
+    es: 'Funciona con más trozos que líneas, con `parts = 0` y sin líneas'
+    en: 'It works with more pieces than lines, with `parts = 0` and with no lines'
+hints:
+  - es: '`word_counts`: dentro de `thread::scope(|s| ...)`, crea los handles con `texts.iter().map(|t| s.spawn(move || t.split_whitespace().count())).collect::<Vec<_>>()` y después haz `join` de cada uno.'
+    en: '`word_counts`: inside `thread::scope(|s| ...)`, create the handles with `texts.iter().map(|t| s.spawn(move || t.split_whitespace().count())).collect::<Vec<_>>()` and then `join` each one.'
+  - es: 'La closure de `scope` puede devolver un valor, y `scope` lo devuelve: `thread::scope(|s| { ...; handles.into_iter().map(|h| h.join().unwrap()).collect() })`.'
+    en: 'The `scope` closure can return a value, and `scope` returns it: `thread::scope(|s| { ...; handles.into_iter().map(|h| h.join().unwrap()).collect() })`.'
+  - es: '`uppercase_all`: `for part in lines.chunks_mut(size)`, un `s.spawn(move || ...)` que hace `*line = line.to_uppercase()` en cada línea.'
+    en: '`uppercase_all`: `for part in lines.chunks_mut(size)`, an `s.spawn(move || ...)` that does `*line = line.to_uppercase()` on each line.'

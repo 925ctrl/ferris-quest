@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'La configuración del castillo se lee muchísimo y se cambia poco. Guarda los valores en un `RwLock<HashMap<String, String>>` y cuenta las lecturas y escrituras con dos `AtomicUsize`. Todos los métodos reciben `&self`: `new()`, `get(key)` (una copia del valor, y suma una lectura), `set(key, value)` (suma una escritura), `reads()` y `writes()`. Escribe también `read_storm(config, keys, threads)`: lanza `threads` threads en un `thread::scope`, cada uno lee todas las `keys`, y devuelve cuántos valores encontraron entre todos.'
+  en: 'The castle configuration is read a lot and changed little. Keep the values in a `RwLock<HashMap<String, String>>` and count reads and writes with two `AtomicUsize`. Every method takes `&self`: `new()`, `get(key)` (a copy of the value, and it adds one read), `set(key, value)` (adds one write), `reads()` and `writes()`. Also write `read_storm(config, keys, threads)`: it launches `threads` threads in a `thread::scope`, each one reads all the `keys`, and it returns how many values they found in total.'
+goals:
+  sets_and_gets:
+    es: 'Tras `set("gate", "closed")`, `get("gate")` da `Some("closed")` y `get("moat")` da `None`'
+    en: 'After `set("gate", "closed")`, `get("gate")` gives `Some("closed")` and `get("moat")` gives `None`'
+  counts_reads_and_writes:
+    es: 'Dos `set` y tres `get` dejan 2 escrituras y 3 lecturas'
+    en: 'Two `set`s and three `get`s leave 2 writes and 3 reads'
+  storm_counts_found:
+    es: 'Con 2 claves conocidas y 1 desconocida, 5 threads encuentran 10 valores y hacen 15 lecturas'
+    en: 'With 2 known keys and 1 unknown, 5 threads find 10 values and do 15 reads'
+  writes_from_threads:
+    es: '8 threads que hacen `set` a la vez dejan 8 escrituras y 8 claves'
+    en: '8 threads doing `set` at once leave 8 writes and 8 keys'
+hints:
+  - es: '`get`: `self.reads.fetch_add(1, Ordering::Relaxed);` y después `self.values.read().unwrap().get(key).cloned()`.'
+    en: '`get`: `self.reads.fetch_add(1, Ordering::Relaxed);` and then `self.values.read().unwrap().get(key).cloned()`.'
+  - es: '`set`: `self.values.write().unwrap().insert(key.to_string(), value.to_string());` y suma una escritura.'
+    en: '`set`: `self.values.write().unwrap().insert(key.to_string(), value.to_string());` and add one write.'
+  - es: '`read_storm`: en el scope, cada thread devuelve `keys.iter().filter(|k| config.get(k).is_some()).count()`; recoge los handles y suma lo que da cada `join`.'
+    en: '`read_storm`: in the scope, each thread returns `keys.iter().filter(|k| config.get(k).is_some()).count()`; collect the handles and add up what each `join` gives.'

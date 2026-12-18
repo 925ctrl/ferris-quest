@@ -1,0 +1,22 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: crea el `Arc`, haz un clon para el thread y toma el candado dentro. Debe imprimir `[1, 2]`.'
+  en: 'Fill in the gaps: create the `Arc`, make a clone for the thread and take the lock inside it. It must print `[1, 2]`.'
+code: |-
+  use std::sync::{Arc, Mutex};
+  use std::thread;
+
+  fn main() {
+      let list = ___::new(Mutex::new(vec![1]));
+      let copy = Arc::___(&list);
+      thread::spawn(move || {
+          copy.___().unwrap().push(2);
+      })
+      .join()
+      .unwrap();
+      println!("{:?}", list.lock().unwrap());
+  }
+answers: ['Arc', 'clone', 'lock']
+hints:
+  - es: '`Arc::new`, `Arc::clone` y `lock`.'
+    en: '`Arc::new`, `Arc::clone` and `lock`.'

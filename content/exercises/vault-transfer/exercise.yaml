@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Las cámaras del tesoro son un `Vec<Mutex<u32>>`. Escribe `Vaults::new(amounts)`, `balance(i)` (`None` si no existe) y `transfer(from, to, amount)`, que mueve oro entre dos cámaras **bloqueando siempre primero la de índice menor**. Errores, comprobados antes de mover nada: `"no vault: <i>"` si un índice no existe (primero `from`, luego `to`), `"same vault"` si son la misma y `"not enough gold in <from>"` si no alcanza. Escribe también `total()`, la suma de todas. Los tests lanzan miles de transferencias en sentidos opuestos a la vez: una solución con deadlock se queda colgada.'
+  en: 'The treasure vaults are a `Vec<Mutex<u32>>`. Write `Vaults::new(amounts)`, `balance(i)` (`None` if it does not exist) and `transfer(from, to, amount)`, which moves gold between two vaults **always locking the lower index first**. Errors, checked before moving anything: `"no vault: <i>"` if an index does not exist (first `from`, then `to`), `"same vault"` if they are the same and `"not enough gold in <from>"` if there is not enough. Also write `total()`, the sum of all of them. The tests launch thousands of transfers in opposite directions at once: a solution with a deadlock hangs.'
+goals:
+  moves_gold:
+    es: 'Con `[100, 50]`, transferir 30 de la 0 a la 1 deja `[70, 80]`'
+    en: 'With `[100, 50]`, transferring 30 from 0 to 1 leaves `[70, 80]`'
+  reports_errors:
+    es: 'Cámara inexistente, la misma cámara o sin oro suficiente dan su error y no cambian nada'
+    en: 'A missing vault, the same vault or not enough gold give their error and change nothing'
+  opposite_transfers_finish:
+    es: 'Dos threads con 2000 transferencias opuestas terminan y el total sigue siendo el mismo'
+    en: 'Two threads with 2000 opposite transfers finish and the total stays the same'
+  many_vaults_keep_total:
+    es: '6 threads moviendo oro en círculo entre 3 cámaras conservan el total'
+    en: '6 threads moving gold in a circle among 3 vaults keep the total'
+hints:
+  - es: 'Comprueba los errores antes de bloquear. Después, `let (low, high) = if from < to { (from, to) } else { (to, from) };` y bloquea `low` y luego `high`.'
+    en: 'Check the errors before locking. Then `let (low, high) = if from < to { (from, to) } else { (to, from) };` and lock `low` and then `high`.'
+  - es: 'Con los dos guards, elige cuál es el origen: `let (src, dst) = if from < to { (&mut *a, &mut *b) } else { (&mut *b, &mut *a) };`. Ahora sí puedes comprobar el saldo y mover el oro.'
+    en: 'With both guards, pick which one is the source: `let (src, dst) = if from < to { (&mut *a, &mut *b) } else { (&mut *b, &mut *a) };`. Now you can check the balance and move the gold.'
+  - es: '`total`: `self.vaults.iter().map(|v| *v.lock().unwrap()).sum()`.'
+    en: '`total`: `self.vaults.iter().map(|v| *v.lock().unwrap()).sum()`.'

@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: '`word_frequencies(texts, workers)` reparte los textos en `workers` trozos seguidos (tamaño redondeado hacia arriba; 0 cuenta como 1), cuenta cada trozo en un thread de un `thread::scope` con su propio `HashMap` y junta los mapas al final. Una palabra es un grupo seguido de letras (`is_alphabetic`), contada en minúsculas. `top_words(frequencies, n)` da las `n` más repetidas como `(palabra, veces)`, de más a menos, y en orden alfabético si empatan.'
+  en: '`word_frequencies(texts, workers)` splits the texts into `workers` consecutive pieces (size rounded up; 0 counts as 1), counts each piece on a thread of a `thread::scope` with its own `HashMap` and merges the maps at the end. A word is a consecutive run of letters (`is_alphabetic`), counted in lowercase. `top_words(frequencies, n)` gives the `n` most repeated ones as `(word, times)`, from most to fewest, and in alphabetical order on a tie.'
+goals:
+  counts_words:
+    es: '`"Long live the King! long"` cuenta `long` 2 veces y `live`, `the` y `king` 1 vez'
+    en: '`"Long live the King! long"` counts `long` 2 times and `live`, `the` and `king` once'
+  splits_on_non_letters:
+    es: '`"sword,shield--sword 3 times"` cuenta `sword` 2, `shield` 1 y `times` 1'
+    en: '`"sword,shield--sword 3 times"` counts `sword` 2, `shield` 1 and `times` 1'
+  workers_agree:
+    es: 'Con 300 textos, 1, 4 y 0 workers dan el mismo resultado'
+    en: 'With 300 texts, 1, 4 and 0 workers give the same result'
+  ranks_top_words:
+    es: '`top_words` da `[("long", 2), ("king", 1)]` con `n = 2`: más veces primero, y en orden alfabético si empatan'
+    en: '`top_words` gives `[("long", 2), ("king", 1)]` with `n = 2`: most times first, and alphabetical on a tie'
+  handles_empty:
+    es: 'Sin textos el mapa está vacío, y `top_words` con `n` mayor que el número de palabras las da todas'
+    en: 'With no texts the map is empty, and `top_words` with `n` bigger than the number of words gives them all'
+hints:
+  - es: 'Para contar un texto: `text.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty())` y, por cada palabra, `*counts.entry(w.to_lowercase()).or_insert(0) += 1`.'
+    en: 'To count one text: `text.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty())` and, for each word, `*counts.entry(w.to_lowercase()).or_insert(0) += 1`.'
+  - es: 'En el scope, cada `s.spawn(move || ...)` devuelve su `HashMap`. Junta con `for (word, n) in partial { *total.entry(word).or_insert(0) += n; }`.'
+    en: 'In the scope, each `s.spawn(move || ...)` returns its `HashMap`. Merge with `for (word, n) in partial { *total.entry(word).or_insert(0) += n; }`.'
+  - es: '`top_words`: pasa el mapa a un `Vec`, ordénalo con `sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)))` y quédate con `n` usando `truncate`.'
+    en: '`top_words`: turn the map into a `Vec`, sort it with `sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)))` and keep `n` with `truncate`.'

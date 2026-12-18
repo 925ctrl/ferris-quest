@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Varios threads transfieren oro entre cámaras, cada una con su `Mutex`. ¿Qué regla evita los deadlocks?'
+  en: 'Several threads transfer gold between vaults, each one with its own `Mutex`. Which rule prevents deadlocks?'
+options:
+  - es: 'Que todos los threads bloqueen las cámaras siempre en el mismo orden, por ejemplo de menor a mayor índice.'
+    en: 'That every thread always locks the vaults in the same order, for example from lower to higher index.'
+  - es: 'Que cada thread bloquee primero la cámara de origen y luego la de destino.'
+    en: 'That each thread locks the source vault first and then the destination.'
+  - es: 'Ninguna: el compilador de Rust ya impide los deadlocks.'
+    en: 'None: the Rust compiler already prevents deadlocks.'
+answer: 0
+explain:
+  es: '«Origen y luego destino» da órdenes distintos según la dirección, y dos transferencias opuestas se esperan entre sí. Con un orden fijo no puede haber un ciclo de esperas. El compilador impide las data races, no los deadlocks.'
+  en: '"Source then destination" gives different orders depending on the direction, and two opposite transfers wait for each other. With a fixed order there can be no cycle of waits. The compiler prevents data races, not deadlocks.'
+hints:
+  - es: 'Piensa en una transferencia de A a B y otra de B a A al mismo tiempo.'
+    en: 'Think about a transfer from A to B and another from B to A at the same time.'

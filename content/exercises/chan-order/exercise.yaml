@@ -1,0 +1,17 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: los dos `use` en orden alfabético, y en `main` el canal, un thread que envía `7` y la recepción. Debe imprimir `7`.'
+  en: 'Put the lines in order: the two `use` lines in alphabetical order, and in `main` the channel, a thread that sends `7` and the receiving. It must print `7`.'
+lines:
+  - 'use std::sync::mpsc;'
+  - 'use std::thread;'
+  - 'fn main() {'
+  - '    let (tx, rx) = mpsc::channel();'
+  - '    thread::spawn(move || {'
+  - '        tx.send(7).unwrap();'
+  - '    });'
+  - '    println!("{}", rx.recv().unwrap());'
+  - '}'
+hints:
+  - es: 'El canal se crea antes del thread, porque el thread se lleva `tx` con `move`.'
+    en: 'The channel is created before the thread, because the thread takes `tx` with `move`.'
