@@ -7,9 +7,10 @@
 //     ordering exercise, once solved, compiles and runs;
 //   - every lesson exists in both languages with the same structure;
 //   - every lesson sits in a zone folder from content/zones.yaml, with at most one boss per zone.
+//   - code that uses `tokio::` is built with Cargo against the tokio crate instead of bare rustc.
 // Usage: node scripts/verify-content.ts
 import { execFile } from 'node:child_process';
-import { mkdtemp, readdir, readFile, rm, writeFile, access } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile, access } from 'node:fs/promises';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { promisify } from 'node:util';
@@ -112,7 +113,7 @@ function blockJob(lesson: Lesson, block: Block): Job | null {
   } catch (e) {
     return { label, task: async () => (e as Error).message };
   }
-  return mode && rustJob(label, block.code, mode);
+  return mode && snippetJob(label, block.code, mode);
 }
 
 /** Compiles `code` (as a binary if it has `fn main`, else as a library) and checks it behaves as `mode` says. */
@@ -142,9 +143,9 @@ function exerciseJobs({ id, data, files }: LoadedExercise): Job[] {
     case 'quiz':
       return [];
     case 'fill':
-      return [rustJob(`exercise ${id}: filled-in code runs`, filledCode(data.code, data.answers), { mode: 'run' })];
+      return [snippetJob(`exercise ${id}: filled-in code runs`, filledCode(data.code, data.answers), { mode: 'run' })];
     case 'order':
-      return [rustJob(`exercise ${id}: ordered lines run`, orderedCode(data.lines), { mode: 'run' })];
+      return [snippetJob(`exercise ${id}: ordered lines run`, orderedCode(data.lines), { mode: 'run' })];
     case 'code':
       return codeJobs(id, files!, Object.keys(data.goals));
   }
@@ -188,6 +189,81 @@ function codeJobs(id: string, files: { starter: string; solution: string; tests:
       },
     },
   ];
+}
+
+// ---------- tokio ----------
+// rustc alone cannot build code that uses the tokio crate, so snippets that mention `tokio::`
+// are built as binaries of one cached Cargo project that depends on tokio. Cargo builds are
+// serialized (they share one target folder); the first one downloads and compiles tokio.
+
+type Mode = NonNullable<ReturnType<typeof rustMode>>;
+
+/** Lesson blocks and fill/order exercises: plain rustc, or Cargo + tokio when the code uses tokio. */
+function snippetJob(label: string, code: string, mode: Mode): Job {
+  return /\btokio::/.test(code) ? tokioJob(label, code, mode) : rustJob(label, code, mode);
+}
+
+const TOKIO_PROJECT = join(tmpdir(), 'ferris-quest-tokio');
+const TOKIO_MANIFEST = `[package]
+name = "fq-tokio"
+version = "0.0.0"
+edition = "${EDITION}"
+publish = false
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+`;
+let cargoQueue: Promise<unknown> = Promise.resolve();
+let tokioBins = 0;
+
+/** Runs `fn` after every Cargo build queued before it. */
+function serialized<T>(fn: () => Promise<T>): Promise<T> {
+  const next = cargoQueue.then(fn, fn);
+  cargoQueue = next.catch(() => undefined);
+  return next;
+}
+
+function tokioJob(label: string, code: string, mode: Mode): Job {
+  const bin = `snippet${tokioBins++}`;
+  return {
+    label,
+    task: async () => {
+      if (mode.mode === 'should_panic') return 'should_panic is not supported for tokio snippets';
+      if (!/\bfn main\s*\(/.test(code)) return 'tokio snippets must have a `fn main`';
+      const src = join(TOKIO_PROJECT, 'src', 'bin', `${bin}.rs`);
+      const built = await serialized(async () => {
+        await mkdir(join(TOKIO_PROJECT, 'src', 'bin'), { recursive: true });
+        await writeFile(join(TOKIO_PROJECT, 'Cargo.toml'), TOKIO_MANIFEST);
+        await writeFile(src, code);
+        try {
+          await run('cargo', ['build', '--quiet', '--bin', bin], {
+            cwd: TOKIO_PROJECT,
+            env: { ...process.env, RUSTFLAGS: '-D warnings' },
+            timeout: 600_000,
+            maxBuffer: 16 * 1024 * 1024,
+          });
+          return { ok: true, stderr: '' };
+        } catch (e) {
+          return { ok: false, stderr: String((e as { stderr?: string }).stderr ?? e) };
+        } finally {
+          await rm(src, { force: true });
+        }
+      });
+      if (mode.mode === 'compile_fail') {
+        if (built.ok) return `expected compile error ${mode.code}, but it compiled`;
+        return built.stderr.includes(`error[${mode.code}]`) ? null : `expected error[${mode.code}], got:\n${built.stderr}`;
+      }
+      if (!built.ok) return `does not compile:\n${built.stderr}`;
+      if (mode.mode === 'no_run') return null;
+      try {
+        await run(join(TOKIO_PROJECT, 'target', 'debug', bin), [], { timeout: RUN_TIMEOUT_MS });
+        return null;
+      } catch (e) {
+        const err = e as { stdout?: string; stderr?: string };
+        return `panicked or failed at runtime:\n${err.stdout ?? ''}${err.stderr ?? String(e)}`;
+      }
+    },
+  };
 }
 
 // ---------- parity ----------

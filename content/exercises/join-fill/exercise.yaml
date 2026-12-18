@@ -1,0 +1,29 @@
+kind: fill
+prompt:
+  es: 'Completa el bucle del ejecutor: saca la primera tarea de la cola, hazle `poll` y, si sigue pendiente, devuélvela al final. Debe imprimir `3 tasks done`.'
+  en: 'Complete the executor loop: take the first task out of the queue, poll it and, if it is still pending, put it back at the end. It must print `3 tasks done`.'
+code: |-
+  use std::collections::VecDeque;
+  use std::pin::Pin;
+  use std::task::{Context, Waker};
+
+  fn main() {
+      let mut queue: VecDeque<Pin<Box<dyn Future<Output = ()>>>> = VecDeque::new();
+      for _ in 0..3 {
+          queue.push_back(Box::pin(async {}));
+      }
+      let mut cx = Context::from_waker(Waker::noop());
+      let mut done = 0;
+      while let Some(mut task) = queue.___() {
+          if task.as_mut().___(&mut cx).is_pending() {
+              queue.___(task);
+          } else {
+              done += 1;
+          }
+      }
+      println!("{done} tasks done");
+  }
+answers: ['pop_front', 'poll', 'push_back']
+hints:
+  - es: 'Una cola `VecDeque` se usa con `pop_front` y `push_back`.'
+    en: 'A `VecDeque` queue is used with `pop_front` and `push_back`.'

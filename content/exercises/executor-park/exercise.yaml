@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Construye un ejecutor que duerme. `ThreadWaker` guarda el `Thread` que ejecuta el future: implementa `Wake` para que `wake` lo despierte con `unpark()`. `block_on(future)` fija el future, crea un `Waker` a partir de `Arc::new(ThreadWaker(thread::current()))` y hace `poll` en bucle: con `Ready` devuelve el valor, con `Pending` hace `thread::park()`. Escribe también `yield_now()`, un future que la primera vez se despierta a sí mismo y da `Pending`, y la segunda da `Ready(())`.'
+  en: 'Build an executor that sleeps. `ThreadWaker` keeps the `Thread` that runs the future: implement `Wake` so that `wake` wakes it with `unpark()`. `block_on(future)` pins the future, creates a `Waker` from `Arc::new(ThreadWaker(thread::current()))` and polls in a loop: with `Ready` it returns the value, with `Pending` it calls `thread::park()`. Also write `yield_now()`, a future that the first time wakes itself and gives `Pending`, and the second time gives `Ready(())`.'
+goals:
+  runs_ready_future:
+    es: '`block_on(async { 7 })` da 7'
+    en: '`block_on(async { 7 })` gives 7'
+  yields_and_finishes:
+    es: 'Un future que hace `yield_now().await` dos veces termina (no se queda dormido para siempre)'
+    en: 'A future that does `yield_now().await` twice finishes (it does not sleep forever)'
+  yield_is_pending_once:
+    es: '`yield_now()` da `Pending` en el primer `poll` y `Ready` en el segundo'
+    en: '`yield_now()` gives `Pending` on the first `poll` and `Ready` on the second'
+  sleeps_until_woken:
+    es: 'Un future despertado desde otro thread a los 30 ms recibe como mucho 3 `poll`: el ejecutor duerme en vez de preguntar sin parar'
+    en: 'A future woken from another thread after 30 ms gets at most 3 `poll`s: the executor sleeps instead of asking non-stop'
+hints:
+  - es: '`impl Wake for ThreadWaker { fn wake(self: Arc<Self>) { self.0.unpark(); } }`.'
+    en: '`impl Wake for ThreadWaker { fn wake(self: Arc<Self>) { self.0.unpark(); } }`.'
+  - es: 'En `block_on`: `let mut future = pin!(future);`, `let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));` y `let mut cx = Context::from_waker(&waker);`. Después, el `loop` con un `match`.'
+    en: 'In `block_on`: `let mut future = pin!(future);`, `let waker = Waker::from(Arc::new(ThreadWaker(thread::current())));` and `let mut cx = Context::from_waker(&waker);`. Then the `loop` with a `match`.'
+  - es: '`yield_now`: `let mut yielded = false; poll_fn(move |cx| if yielded { Poll::Ready(()) } else { yielded = true; cx.waker().wake_by_ref(); Poll::Pending })`.'
+    en: '`yield_now`: `let mut yielded = false; poll_fn(move |cx| if yielded { Poll::Ready(()) } else { yielded = true; cx.waker().wake_by_ref(); Poll::Pending })`.'

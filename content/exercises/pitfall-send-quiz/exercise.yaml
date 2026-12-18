@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una tarea de `tokio::spawn` crea un `Rc`, hace un `.await` y después usa el `Rc`. No compila: «future cannot be sent between threads safely». ¿Por qué?'
+  en: 'A `tokio::spawn` task creates an `Rc`, does an `.await` and then uses the `Rc`. It does not compile: "future cannot be sent between threads safely". Why?'
+options:
+  - es: 'El `Rc` vive a través del `.await`, así que se guarda en el future, y la tarea puede cambiar de thread en ese `.await`; un `Rc` no es `Send`.'
+    en: 'The `Rc` lives across the `.await`, so it is stored in the future, and the task can change threads at that `.await`; an `Rc` is not `Send`.'
+  - es: 'Porque `Rc` no se puede usar nunca dentro de un bloque async.'
+    en: 'Because `Rc` can never be used inside an async block.'
+  - es: 'Porque `tokio::spawn` solo acepta futures que devuelven `()`.'
+    en: 'Because `tokio::spawn` only accepts futures that return `()`.'
+answer: 0
+explain:
+  es: 'Lo que cruza un `.await` forma parte del future, y las tareas de tokio viajan entre threads. Se arregla con `Arc` o haciendo que el `Rc` termine antes del `.await`.'
+  en: 'Whatever crosses an `.await` becomes part of the future, and tokio tasks travel between threads. It is fixed with `Arc` or by making the `Rc` end before the `.await`.'
+hints:
+  - es: 'Solo importa lo que sigue vivo a través de un `.await`.'
+    en: 'Only what stays alive across an `.await` matters.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué no se puede guardar en un `Vec<Box<dyn Sentinel>>` un trait `Sentinel` que tiene `async fn allows(&self) -> bool`?'
+  en: 'Why can a `Sentinel` trait with `async fn allows(&self) -> bool` not be stored in a `Vec<Box<dyn Sentinel>>`?'
+options:
+  - es: 'Porque cada implementación devuelve un future de un tipo distinto, y `dyn` necesita que el tipo de retorno sea uno solo.'
+    en: 'Because each implementation returns a future of a different type, and `dyn` needs the return type to be a single one.'
+  - es: 'Porque los traits nunca se pueden usar con `dyn`.'
+    en: 'Because traits can never be used with `dyn`.'
+  - es: 'Porque los métodos async no pueden recibir `&self`.'
+    en: 'Because async methods cannot take `&self`.'
+answer: 0
+explain:
+  es: 'Un `async fn` devuelve un future anónimo propio de cada implementación. Por eso estos traits se usan con genéricos, o se escribe a mano un método que devuelva `Pin<Box<dyn Future>>`.'
+  en: 'An `async fn` returns an anonymous future specific to each implementation. That is why these traits are used with generics, or a method returning `Pin<Box<dyn Future>>` is written by hand.'
+hints:
+  - es: '¿De qué tipo es el future que devuelve cada `async fn`?'
+    en: 'What is the type of the future each `async fn` returns?'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Escribes `let f = send_message("hola");`, donde `send_message` es un `async fn` que imprime algo, y luego no usas `f`. ¿Qué se imprime?'
+  en: 'You write `let f = send_message("hi");`, where `send_message` is an `async fn` that prints something, and then you never use `f`. What gets printed?'
+options:
+  - es: 'Nada: un future no hace nada hasta que alguien lo ejecuta o le hace `.await`.'
+    en: 'Nothing: a future does nothing until someone runs it or `.await`s it.'
+  - es: 'El mensaje, en cuanto se llama a la función.'
+    en: 'The message, as soon as the function is called.'
+  - es: 'El mensaje, pero en un thread aparte.'
+    en: 'The message, but on a separate thread.'
+answer: 0
+explain:
+  es: 'Los futures son perezosos: llamar a un `async fn` solo crea el future. Su cuerpo corre cuando un ejecutor lo hace avanzar.'
+  en: 'Futures are lazy: calling an `async fn` only creates the future. Its body runs when an executor drives it forward.'
+hints:
+  - es: '¿Qué devuelve un `async fn`?'
+    en: 'What does an `async fn` return?'

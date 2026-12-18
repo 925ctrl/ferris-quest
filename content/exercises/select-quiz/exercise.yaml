@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En un `tokio::select!` entre `guardar_en_disco()` y un `sleep` de 1 s, gana el `sleep`. ¿Qué le pasa al future de `guardar_en_disco()`?'
+  en: 'In a `tokio::select!` between `save_to_disk()` and a 1 s `sleep`, the `sleep` wins. What happens to the `save_to_disk()` future?'
+options:
+  - es: 'Se suelta (`drop`): se queda parado en su último `.await` y el resto de su código no se ejecuta nunca.'
+    en: 'It is dropped: it stays stopped at its last `.await` and the rest of its code never runs.'
+  - es: 'Sigue ejecutándose en segundo plano hasta terminar.'
+    en: 'It keeps running in the background until it finishes.'
+  - es: 'tokio espera a que termine antes de seguir.'
+    en: 'tokio waits for it to finish before going on.'
+answer: 0
+explain:
+  es: 'Cancelar un future en Rust es dejar de hacerle `poll` y soltarlo. Si necesitas que algo termine pase lo que pase, lánzalo con `tokio::spawn`, que sí sigue por su cuenta.'
+  en: 'Cancelling a future in Rust means to stop polling it and drop it. If something must finish no matter what, launch it with `tokio::spawn`, which does keep going on its own.'
+hints:
+  - es: 'Un future solo avanza cuando alguien le hace `poll`.'
+    en: 'A future only moves forward when someone polls it.'

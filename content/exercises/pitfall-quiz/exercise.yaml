@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Escribes `save_report();` dentro de una función async, donde `save_report` es un `async fn`, y el compilador da el aviso «futures do nothing unless you `.await` or poll them». ¿Qué pasa al ejecutar el programa?'
+  en: 'You write `save_report();` inside an async function, where `save_report` is an `async fn`, and the compiler gives the warning "futures do nothing unless you `.await` or poll them". What happens when the program runs?'
+options:
+  - es: 'El informe no se guarda: se crea el future y se suelta sin que nadie le haga `poll`.'
+    en: 'The report is not saved: the future is created and dropped without anyone polling it.'
+  - es: 'El informe se guarda en segundo plano.'
+    en: 'The report is saved in the background.'
+  - es: 'El programa se para con un panic.'
+    en: 'The program stops with a panic.'
+answer: 0
+explain:
+  es: 'Los futures son perezosos: llamar a un `async fn` solo crea el future. Sin `.await` (ni `spawn`), su código no llega a ejecutarse.'
+  en: 'Futures are lazy: calling an `async fn` only creates the future. Without `.await` (or `spawn`), its code never runs.'
+hints:
+  - es: 'Recuerda la primera lección: ¿qué hace un `async fn` al llamarlo?'
+    en: 'Remember the first lesson: what does an `async fn` do when you call it?'

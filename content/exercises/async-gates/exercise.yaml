@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Las puertas de la ciudadela tienen guardianes async. Implementa el trait `Gate` (con `async fn open(&self, visitor) -> bool` y `fn name(&self) -> &str`) para `Password` (abre si el visitante dice la palabra) y `GuestList` (abre si está en la lista). `pass(first, second, visitor)` intenta las dos puertas en orden y da `Ok(())` o `Err("stopped at <nombre de la puerta>")`. `retry(attempts, task)` llama a la closure async `task(1)`, `task(2)`... hasta que dé `Ok`, y devuelve ese `Ok`; si se acaban los intentos, el último `Err`, o `Err("no attempts")` si `attempts` es 0.'
+  en: 'The citadel gates have async guardians. Implement the `Gate` trait (with `async fn open(&self, visitor) -> bool` and `fn name(&self) -> &str`) for `Password` (it opens if the visitor says the word) and `GuestList` (it opens if they are on the list). `pass(first, second, visitor)` tries both gates in order and gives `Ok(())` or `Err("stopped at <gate name>")`. `retry(attempts, task)` calls the async closure `task(1)`, `task(2)`... until it gives `Ok`, and returns that `Ok`; if the attempts run out, the last `Err`, or `Err("no attempts")` if `attempts` is 0.'
+goals:
+  gates_open:
+    es: 'La contraseña `"moon"` abre a `"moon"` y no a `"sun"`; la lista `[Ana, Leo]` abre a `Leo` y no a `Eva`'
+    en: 'The password `"moon"` opens for `"moon"` and not for `"sun"`; the list `[Ana, Leo]` opens for `Leo` and not for `Eva`'
+  pass_both_gates:
+    es: '`pass` deja pasar a quien abre las dos puertas'
+    en: '`pass` lets through whoever opens both gates'
+  pass_reports_gate:
+    es: '`pass` dice en qué puerta se paró: `"stopped at north"` o `"stopped at guests"`'
+    en: '`pass` says at which gate it stopped: `"stopped at north"` or `"stopped at guests"`'
+  retries_until_ok:
+    es: 'Con una closure que falla dos veces, `retry(5, ...)` da el `Ok` del tercer intento y la llama 3 veces'
+    en: 'With a closure that fails twice, `retry(5, ...)` gives the `Ok` of the third attempt and calls it 3 times'
+  retry_gives_up:
+    es: 'Si nunca sale bien, `retry(2, ...)` da el último error, y `retry(0, ...)` da `Err("no attempts")`'
+    en: 'If it never works, `retry(2, ...)` gives the last error, and `retry(0, ...)` gives `Err("no attempts")`'
+hints:
+  - es: '`Password`: `async fn open(&self, visitor: &str) -> bool { visitor == self.word }`. `GuestList`: `self.names.iter().any(|n| n == visitor)`.'
+    en: '`Password`: `async fn open(&self, visitor: &str) -> bool { visitor == self.word }`. `GuestList`: `self.names.iter().any(|n| n == visitor)`.'
+  - es: '`pass`: `if !first.open(visitor).await { return Err(format!("stopped at {}", first.name())); }` y lo mismo con `second`.'
+    en: '`pass`: `if !first.open(visitor).await { return Err(format!("stopped at {}", first.name())); }` and the same with `second`.'
+  - es: '`retry`: `let mut last = Err(String::from("no attempts")); for n in 1..=attempts { last = task(n).await; if last.is_ok() { break; } } last`.'
+    en: '`retry`: `let mut last = Err(String::from("no attempts")); for n in 1..=attempts { last = task(n).await; if last.is_ok() { break; } } last`.'

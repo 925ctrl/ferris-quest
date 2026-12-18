@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa el programa con tokio: el atributo que crea el runtime, la función que lanza una tarea y la espera de su resultado. Debe imprimir `42`.'
+  en: 'Complete the tokio program: the attribute that creates the runtime, the function that launches a task and the wait for its result. It must print `42`.'
+code: |-
+  use std::time::Duration;
+
+  #[tokio::___]
+  async fn main() {
+      let handle = tokio::___(async {
+          tokio::time::sleep(Duration::from_millis(10)).await;
+          6 * 7
+      });
+      let answer = handle.___.unwrap();
+      println!("{answer}");
+  }
+answers: ['main', 'spawn', 'await']
+hints:
+  - es: '`#[tokio::main]`, `tokio::spawn` y `.await` sobre el `JoinHandle`.'
+    en: '`#[tokio::main]`, `tokio::spawn` and `.await` on the `JoinHandle`.'

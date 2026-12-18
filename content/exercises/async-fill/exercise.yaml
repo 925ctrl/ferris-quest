@@ -1,0 +1,34 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `double` es una función asíncrona y `quadruple` espera su resultado. Debe imprimir `20`.'
+  en: 'Fill in the gaps: `double` is an asynchronous function and `quadruple` waits for its result. It must print `20`.'
+code: |-
+  use std::pin::pin;
+  use std::task::{Context, Poll, Waker};
+
+  ___ fn double(n: u32) -> u32 {
+      n * 2
+  }
+
+  async fn quadruple(n: u32) -> u32 {
+      let twice = double(n).___;
+      double(twice).await
+  }
+
+  fn main() {
+      println!("{}", block_on(quadruple(5)));
+  }
+
+  fn block_on<F: Future>(future: F) -> F::Output {
+      let mut future = pin!(future);
+      let mut cx = Context::from_waker(Waker::noop());
+      loop {
+          if let Poll::Ready(value) = future.as_mut().poll(&mut cx) {
+              return value;
+          }
+      }
+  }
+answers: ['async', 'await']
+hints:
+  - es: 'La función se marca con `async` y su resultado se espera con `.await`.'
+    en: 'The function is marked with `async` and its result is waited for with `.await`.'

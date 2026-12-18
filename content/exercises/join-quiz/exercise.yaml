@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '`a` y `b` son dos futures que esperan un segundo cada uno (sin usar el procesador). ¿Cuánto tarda `a.await; b.await;` y cuánto `join2(a, b).await`?'
+  en: '`a` and `b` are two futures that wait one second each (without using the processor). How long does `a.await; b.await;` take, and how long does `join2(a, b).await` take?'
+options:
+  - es: 'Dos segundos y un segundo: `join2` espera los dos a la vez.'
+    en: 'Two seconds and one second: `join2` waits for both at the same time.'
+  - es: 'Un segundo en los dos casos.'
+    en: 'One second in both cases.'
+  - es: 'Dos segundos en los dos casos, porque solo hay un thread.'
+    en: 'Two seconds in both cases, because there is only one thread.'
+answer: 0
+explain:
+  es: 'Con `.await` seguidos, `b` no empieza hasta que `a` termina. `join2` hace `poll` a los dos por turnos, así que sus esperas se solapan, aunque haya un solo thread.'
+  en: 'With consecutive `.await`s, `b` does not start until `a` finishes. `join2` polls both in turns, so their waits overlap, even with a single thread.'
+hints:
+  - es: 'Recuerda que los futures no hacen nada hasta que alguien les hace `poll`.'
+    en: 'Remember that futures do nothing until someone polls them.'

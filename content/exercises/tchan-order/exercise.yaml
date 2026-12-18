@@ -1,0 +1,17 @@
+kind: order
+prompt:
+  es: 'Ordena el programa: el `use`, el atributo, `main`, la creación del canal `oneshot`, una tarea que envía `21 * 2` por él y la espera de la respuesta. Debe imprimir `42`.'
+  en: 'Put the program in order: the `use`, the attribute, `main`, the creation of the `oneshot` channel, a task that sends `21 * 2` through it and the wait for the answer. It must print `42`.'
+lines:
+  - 'use tokio::sync::oneshot;'
+  - '#[tokio::main]'
+  - 'async fn main() {'
+  - '    let (reply, answer) = oneshot::channel();'
+  - '    tokio::spawn(async move {'
+  - '        reply.send(21 * 2).unwrap();'
+  - '    });'
+  - '    println!("{}", answer.await.unwrap());'
+  - '}'
+hints:
+  - es: 'Primero se crea el canal; la tarea se lleva el emisor `reply` y `main` se queda esperando en `answer`.'
+    en: 'First the channel is created; the task takes the `reply` sender and `main` waits on `answer`.'

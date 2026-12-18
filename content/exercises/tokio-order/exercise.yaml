@@ -1,0 +1,17 @@
+kind: order
+prompt:
+  es: 'Ordena el programa: el `use`, el atributo de tokio, `main`, una tarea que espera 10 ms y devuelve 5, y la espera de su resultado. Debe imprimir `5`.'
+  en: 'Put the program in order: the `use`, the tokio attribute, `main`, a task that waits 10 ms and returns 5, and the wait for its result. It must print `5`.'
+lines:
+  - 'use std::time::Duration;'
+  - '#[tokio::main]'
+  - 'async fn main() {'
+  - '    let task = tokio::spawn(async {'
+  - '        tokio::time::sleep(Duration::from_millis(10)).await;'
+  - '        5'
+  - '    });'
+  - '    println!("{}", task.await.unwrap());'
+  - '}'
+hints:
+  - es: 'El atributo va justo encima de `async fn main`. Dentro de la tarea, primero la espera y después el valor.'
+    en: 'The attribute goes right above `async fn main`. Inside the task, first the wait and then the value.'

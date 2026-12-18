@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tu future devuelve `Poll::Pending` pero nunca guarda ni llama al waker. Con un ejecutor de verdad (no uno que pregunta sin parar), ¿qué pasa?'
+  en: 'Your future returns `Poll::Pending` but never keeps or calls the waker. With a real executor (not one that keeps asking), what happens?'
+options:
+  - es: 'El future se queda dormido para siempre: nadie avisa al ejecutor de que vuelva a hacerle `poll`.'
+    en: 'The future sleeps forever: nobody tells the executor to `poll` it again.'
+  - es: 'El ejecutor lo vuelve a preguntar cada milisegundo.'
+    en: 'The executor asks it again every millisecond.'
+  - es: 'No compila: el compilador exige llamar al waker.'
+    en: 'It does not compile: the compiler requires calling the waker.'
+answer: 0
+explain:
+  es: 'La regla del trait: quien devuelve `Pending` se encarga de que alguien llame al waker cuando pueda avanzar. El compilador no lo comprueba.'
+  en: 'The trait''s rule: whoever returns `Pending` makes sure someone calls the waker when it can move forward. The compiler does not check it.'
+hints:
+  - es: '¿Para qué sirve el waker que llega en el `Context`?'
+    en: 'What is the waker that comes in the `Context` for?'

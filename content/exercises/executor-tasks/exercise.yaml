@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe tu ejecutor de tareas. `Executor::new()` empieza con la cola vacía; `spawn(task)` la mete al final (en una `Box::pin`); `pending()` dice cuántas hay; y `run()` hace la ronda: saca la primera, le hace `poll` con `Waker::noop()` y, si sigue pendiente, la pone al final, hasta vaciar la cola. `run` devuelve cuántos `poll` hizo en total. Escribe también `join_all(futures)`: espera a una lista de futures fijados, haciéndoles `poll` por turnos, y da sus resultados en el orden de la lista. `yield_now` ya está escrito.'
+  en: 'Write your task executor. `Executor::new()` starts with an empty queue; `spawn(task)` puts it at the back (in a `Box::pin`); `pending()` says how many there are; and `run()` does the rounds: it takes the first one out, polls it with `Waker::noop()` and, if it is still pending, puts it at the back, until the queue is empty. `run` returns how many `poll`s it made in total. Also write `join_all(futures)`: it waits for a list of pinned futures, polling them in turns, and gives their results in list order. `yield_now` is already written.'
+goals:
+  spawns_and_counts:
+    es: 'Tras dos `spawn`, `pending()` da 2, y después de `run()` da 0'
+    en: 'After two `spawn`s, `pending()` gives 2, and after `run()` it gives 0'
+  interleaves_tasks:
+    es: 'Dos tareas con una pausa cada una dejan el registro `["a1", "b1", "a2", "b2"]`'
+    en: 'Two tasks with one pause each leave the log `["a1", "b1", "a2", "b2"]`'
+  counts_polls:
+    es: 'Esas dos tareas necesitan 4 `poll` en total; una sin pausas, 1'
+    en: 'Those two tasks need 4 `poll`s in total; one without pauses, 1'
+  joins_all_in_order:
+    es: '`join_all` de tres futures con distintas pausas da sus resultados en el orden de la lista'
+    en: '`join_all` of three futures with different pauses gives their results in list order'
+  join_all_interleaves:
+    es: '`join_all` intercala los futures: el registro queda `["x1", "y1", "x2", "y2"]`'
+    en: '`join_all` interleaves the futures: the log ends up `["x1", "y1", "x2", "y2"]`'
+hints:
+  - es: '`run`: `let mut cx = Context::from_waker(Waker::noop());` y un `while let Some(mut task) = self.queue.pop_front()`, contando cada `poll`.'
+    en: '`run`: `let mut cx = Context::from_waker(Waker::noop());` and a `while let Some(mut task) = self.queue.pop_front()`, counting every `poll`.'
+  - es: '`join_all`: guarda `let mut results: Vec<Option<T>> = futures.iter().map(|_| None).collect();` y usa `poll_fn(|cx| ...)` para hacer `poll` a cada future que aún no tenga resultado.'
+    en: '`join_all`: keep `let mut results: Vec<Option<T>> = futures.iter().map(|_| None).collect();` and use `poll_fn(|cx| ...)` to poll every future that has no result yet.'
+  - es: 'Cuando `results.iter().all(Option::is_some)`, devuelve `Poll::Ready(results.iter_mut().map(|r| r.take().unwrap()).collect())`; si no, `Poll::Pending`.'
+    en: 'When `results.iter().all(Option::is_some)`, return `Poll::Ready(results.iter_mut().map(|r| r.take().unwrap()).collect())`; otherwise, `Poll::Pending`.'

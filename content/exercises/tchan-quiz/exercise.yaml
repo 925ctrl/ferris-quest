@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una tarea necesita tener un cerrojo cogido mientras espera una respuesta de red con `.await`. ¿Qué `Mutex` debe usar?'
+  en: 'A task needs to hold a lock while it waits for a network answer with `.await`. Which `Mutex` should it use?'
+options:
+  - es: '`tokio::sync::Mutex`: su `lock().await` espera sin bloquear el thread, y su guard puede cruzar un `.await`.'
+    en: '`tokio::sync::Mutex`: its `lock().await` waits without blocking the thread, and its guard can cross an `.await`.'
+  - es: '`std::sync::Mutex`, porque es más rápido en todos los casos.'
+    en: '`std::sync::Mutex`, because it is faster in every case.'
+  - es: 'Ninguno: en async no se pueden usar cerrojos.'
+    en: 'Neither: locks cannot be used in async.'
+answer: 0
+explain:
+  es: 'El `Mutex` de `std` va bien para secciones cortas sin `.await`. Si el guard tiene que vivir durante una espera, el de tokio deja que las demás tareas sigan avanzando mientras tanto.'
+  en: 'The `std` `Mutex` is fine for short sections without `.await`. If the guard has to live through a wait, tokio''s lets the other tasks keep moving forward meanwhile.'
+hints:
+  - es: '¿Cuál de los dos tiene un `lock()` que se espera con `.await`?'
+    en: 'Which of the two has a `lock()` you wait for with `.await`?'
