@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Para que tu struct sea un iterador, ¿qué tienes que escribir en `impl Iterator for TuStruct`?'
+  en: 'For your struct to be an iterator, what do you have to write in `impl Iterator for YourStruct`?'
+options:
+  - es: '`type Item = ...;` y el método `next`. El resto (`map`, `filter`, `sum`...) viene gratis.'
+    en: '`type Item = ...;` and the `next` method. The rest (`map`, `filter`, `sum`...) comes for free.'
+  - es: '`next`, `map`, `filter` y `collect`.'
+    en: '`next`, `map`, `filter` and `collect`.'
+  - es: 'Solo un `for` dentro del struct.'
+    en: 'Only a `for` inside the struct.'
+answer: 0
+explain:
+  es: '`next` es el único método obligatorio. Los demás son métodos por defecto construidos sobre él.'
+  en: '`next` is the only required method. The others are default methods built on top of it.'
+hints:
+  - es: 'Recuerda los métodos por defecto de la Torre de los Traits.'
+    en: 'Remember the default methods from the Trait Tower.'

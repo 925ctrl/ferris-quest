@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué puede hacer una closure que una función `fn` normal no puede?'
+  en: 'What can a closure do that a normal `fn` function cannot?'
+options:
+  - es: 'Usar variables de su alrededor sin recibirlas como parámetro.'
+    en: 'Use variables around it without receiving them as parameters.'
+  - es: 'Devolver un valor.'
+    en: 'Return a value.'
+  - es: 'Recibir varios parámetros.'
+    en: 'Take several parameters.'
+answer: 0
+explain:
+  es: 'Eso es capturar el entorno. Una `fn` declarada dentro de `main` no ve las variables de `main` (error E0434).'
+  en: 'That is capturing the environment. An `fn` declared inside `main` does not see `main`''s variables (error E0434).'
+hints:
+  - es: 'Piensa en `filter(|&&c| c > limit)`: ¿de dónde sale `limit`?'
+    en: 'Think of `filter(|&&c| c > limit)`: where does `limit` come from?'

@@ -1,0 +1,16 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: comparte el mapa con una segunda barca sin copiarlo, y mira cuántos dueños tiene. Debe imprimir `2 Great River`.'
+  en: 'Fill in the gaps: share the map with a second boat without copying it, and check how many owners it has. It must print `2 Great River`.'
+code: |-
+  use std::rc::Rc;
+
+  fn main() {
+      let map = Rc::new(String::from("Great River"));
+      let second = Rc::___(&map);
+      println!("{} {}", Rc::___(&map), second);
+  }
+answers: ['clone', 'strong_count']
+hints:
+  - es: 'El primero crea otro dueño; el segundo cuenta los dueños.'
+    en: 'The first one creates another owner; the second one counts the owners.'

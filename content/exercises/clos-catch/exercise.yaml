@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe tres funciones usando closures que capturen algo: `count_over(catches, limit)` cuenta las capturas mayores que `limit`; `tag_all(names, prefix)` da cada nombre con el prefijo delante (`"river-"` + `"trout"` = `"river-trout"`); y `running_total(catches)` da el total acumulado tras cada captura.'
+  en: 'Write three functions using closures that capture something: `count_over(catches, limit)` counts the catches greater than `limit`; `tag_all(names, prefix)` gives each name with the prefix in front (`"river-"` + `"trout"` = `"river-trout"`); and `running_total(catches)` gives the running total after each catch.'
+goals:
+  counts_over_limit:
+    es: '`count_over(&[3, 12, 7, 15, 1], 5)` da 3'
+    en: '`count_over(&[3, 12, 7, 15, 1], 5)` gives 3'
+  tags_names:
+    es: '`tag_all(&["trout", "eel"], "river-")` da `["river-trout", "river-eel"]`'
+    en: '`tag_all(&["trout", "eel"], "river-")` gives `["river-trout", "river-eel"]`'
+  running_totals:
+    es: '`running_total(&[2, 5, 1])` da `[2, 7, 8]`'
+    en: '`running_total(&[2, 5, 1])` gives `[2, 7, 8]`'
+  empty_inputs:
+    es: 'Con listas vacías: 0, `[]` y `[]`'
+    en: 'With empty lists: 0, `[]` and `[]`'
+hints:
+  - es: '`catches.iter().filter(|&&c| c > limit).count()`: la closure captura `limit`.'
+    en: '`catches.iter().filter(|&&c| c > limit).count()`: the closure captures `limit`.'
+  - es: '`names.iter().map(|name| format!("{prefix}{name}")).collect()`.'
+    en: '`names.iter().map(|name| format!("{prefix}{name}")).collect()`.'
+  - es: 'Para el acumulado, `let mut total = 0;` antes, y una closure en `map` que haga `total += c;` y devuelva `total`.'
+    en: 'For the running total, `let mut total = 0;` before, and a closure in `map` that does `total += c;` and returns `total`.'

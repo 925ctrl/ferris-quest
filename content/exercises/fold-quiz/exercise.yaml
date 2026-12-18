@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué da `[2, 3, 4].iter().fold(1, |acc, x| acc * x)`?'
+  en: 'What does `[2, 3, 4].iter().fold(1, |acc, x| acc * x)` give?'
+options:
+  - es: '24'
+    en: '24'
+  - es: '9'
+    en: '9'
+  - es: '10'
+    en: '10'
+answer: 0
+explain:
+  es: 'El acumulador empieza en 1 y se multiplica por cada elemento: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24.'
+  en: 'The accumulator starts at 1 and is multiplied by each element: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24.'
+hints:
+  - es: 'Haz las cuentas paso a paso, empezando por el valor inicial.'
+    en: 'Work it out step by step, starting from the initial value.'

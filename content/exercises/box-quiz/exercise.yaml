@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué `enum Route { Stop(String, Route), End }` no compila, y `Stop(String, Box<Route>)` sí?'
+  en: 'Why does `enum Route { Stop(String, Route), End }` not compile, while `Stop(String, Box<Route>)` does?'
+options:
+  - es: 'Porque sin caja el tamaño sería infinito; con `Box` cada `Stop` guarda solo un puntero de tamaño fijo.'
+    en: 'Because without a box the size would be infinite; with `Box` each `Stop` only stores a fixed-size pointer.'
+  - es: 'Porque los enums no pueden tener `String` dentro.'
+    en: 'Because enums cannot have a `String` inside.'
+  - es: 'Porque `Box` hace que el enum sea genérico.'
+    en: 'Because `Box` makes the enum generic.'
+answer: 0
+explain:
+  es: 'Rust necesita saber cuánto ocupa cada tipo. Una `Route` dentro de otra no tiene fin; un puntero siempre ocupa lo mismo.'
+  en: 'Rust needs to know how much space each type takes. A `Route` inside another has no end; a pointer always takes the same space.'
+hints:
+  - es: '¿Cuánto ocuparía una `Route` que contiene una `Route` que contiene una `Route`...?'
+    en: 'How much space would a `Route` containing a `Route` containing a `Route`... take?'

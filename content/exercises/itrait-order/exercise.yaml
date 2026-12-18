@@ -1,0 +1,25 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: el struct `Countdown`, su `impl Iterator` (primero `type Item`, después `next`) y un `main` que lo colecciona. Debe imprimir `[3, 2, 1]`.'
+  en: 'Put the lines in order: the `Countdown` struct, its `impl Iterator` (first `type Item`, then `next`) and a `main` that collects it. It must print `[3, 2, 1]`.'
+lines:
+  - 'struct Countdown {'
+  - '    n: u32,'
+  - '}'
+  - 'impl Iterator for Countdown {'
+  - '    type Item = u32;'
+  - '    fn next(&mut self) -> Option<u32> {'
+  - '        if self.n == 0 {'
+  - '            return None;'
+  - '        }'
+  - '        self.n -= 1;'
+  - '        Some(self.n + 1)'
+  - '    }'
+  - '}'
+  - 'fn main() {'
+  - '    let v: Vec<u32> = Countdown { n: 3 }.collect();'
+  - '    println!("{v:?}");'
+  - '}'
+hints:
+  - es: 'En `next`, primero se comprueba si se acabó; si no, se baja la cuenta y se devuelve el valor de antes.'
+    en: 'In `next`, first check whether it is over; if not, lower the count and return the previous value.'

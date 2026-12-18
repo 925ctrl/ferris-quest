@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué da `[1, 2, 5, 3, 8].iter().take_while(|&&d| d < 4)`?'
+  en: 'What does `[1, 2, 5, 3, 8].iter().take_while(|&&d| d < 4)` give?'
+options:
+  - es: '`1, 2`: para en el `5`, aunque después venga un `3`.'
+    en: '`1, 2`: it stops at the `5`, even though a `3` comes later.'
+  - es: '`1, 2, 3`: todos los menores que 4.'
+    en: '`1, 2, 3`: every one less than 4.'
+  - es: '`5, 3, 8`'
+    en: '`5, 3, 8`'
+answer: 0
+explain:
+  es: '`take_while` corta en el primer elemento que no cumple la condición. Para quedarte con todos los menores que 4 usarías `filter`.'
+  en: '`take_while` cuts off at the first element that fails the condition. To keep every one less than 4 you would use `filter`.'
+hints:
+  - es: 'Fíjate en la palabra "while": "mientras".'
+    en: 'Look at the word "while".'

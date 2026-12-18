@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe cuatro funciones que reciben o devuelven closures: `apply_twice(f, x)` aplica `f` dos veces (`f(f(x))`); `make_adder(n)` devuelve una closure que suma `n`; `call_n_times(n, f)` llama `n` veces a una closure que puede cambiar lo que captura; y `compose(f, g)` devuelve una closure que hace `g(f(x))`. Todo con `i32`.'
+  en: 'Write four functions that take or return closures: `apply_twice(f, x)` applies `f` twice (`f(f(x))`); `make_adder(n)` returns a closure that adds `n`; `call_n_times(n, f)` calls a closure that may change what it captures `n` times; and `compose(f, g)` returns a closure that does `g(f(x))`. All with `i32`.'
+goals:
+  applies_twice:
+    es: '`apply_twice(|x| x + 3, 1)` da 7 y `apply_twice(|x| x * x, 3)` da 81'
+    en: '`apply_twice(|x| x + 3, 1)` gives 7 and `apply_twice(|x| x * x, 3)` gives 81'
+  makes_adder:
+    es: '`make_adder(5)(10)` da 15'
+    en: '`make_adder(5)(10)` gives 15'
+  calls_n_times:
+    es: '`call_n_times(4, || count += 1)` deja `count` en 4'
+    en: '`call_n_times(4, || count += 1)` leaves `count` at 4'
+  composes:
+    es: '`compose(make_adder(1), |x| x * 10)(2)` da 30'
+    en: '`compose(make_adder(1), |x| x * 10)(2)` gives 30'
+hints:
+  - es: '`pub fn apply_twice<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 { f(f(x)) }`.'
+    en: '`pub fn apply_twice<F: Fn(i32) -> i32>(f: F, x: i32) -> i32 { f(f(x)) }`.'
+  - es: '`make_adder(n: i32) -> impl Fn(i32) -> i32 { move |x| x + n }`. `call_n_times<F: FnMut()>(n: u32, mut f: F)`.'
+    en: '`make_adder(n: i32) -> impl Fn(i32) -> i32 { move |x| x + n }`. `call_n_times<F: FnMut()>(n: u32, mut f: F)`.'
+  - es: '`compose<F, G>(f: F, g: G) -> impl Fn(i32) -> i32` con `where F: Fn(i32) -> i32, G: Fn(i32) -> i32`, y el cuerpo `move |x| g(f(x))`.'
+    en: '`compose<F, G>(f: F, g: G) -> impl Fn(i32) -> i32` with `where F: Fn(i32) -> i32, G: Fn(i32) -> i32`, and the body `move |x| g(f(x))`.'

@@ -1,0 +1,17 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: el registro no es `mut`, pero se puede escribir en él y leerlo. Debe imprimir `["heron", "frog"]`.'
+  en: 'Fill in the gaps: the log is not `mut`, but you can write to it and read it. It must print `["heron", "frog"]`.'
+code: |-
+  use std::cell::RefCell;
+
+  fn main() {
+      let log = RefCell::new(Vec::new());
+      log.___().push("heron");
+      log.___().push("frog");
+      println!("{:?}", log.___());
+  }
+answers: ['borrow_mut', 'borrow_mut', 'borrow']
+hints:
+  - es: 'Para escribir hace falta el préstamo de escritura; para leer, el de lectura.'
+    en: 'Writing needs the write borrow; reading, the read borrow.'

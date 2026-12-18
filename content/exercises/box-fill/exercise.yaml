@@ -1,0 +1,27 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: una ruta recursiva necesita una caja para el resto, y `count` se llama a sí misma. Debe imprimir `2`.'
+  en: 'Fill in the gaps: a recursive route needs a box for the rest, and `count` calls itself. It must print `2`.'
+code: |-
+  enum Route {
+      Stop(___<Route>),
+      End,
+  }
+
+  fn count(route: &Route) -> u32 {
+      match route {
+          Route::Stop(rest) => 1 + ___(rest),
+          Route::End => 0,
+      }
+  }
+
+  fn main() {
+      let route = Route::Stop(Box::new(Route::Stop(Box::new(Route::End))));
+      println!("{}", count(&route));
+  }
+answers: ['Box', 'count']
+hints:
+  - es: 'El smart pointer que guarda su contenido en el heap.'
+    en: 'The smart pointer that stores its contents on the heap.'
+  - es: 'Para contar el resto, usa la misma función.'
+    en: 'To count the rest, use the same function.'
