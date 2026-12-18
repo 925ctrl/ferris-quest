@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `parse_order(text)`: convierte `"trigo 5"`, `"leche 2"` o `"huevos 12"` en `Some(Order { product, amount })`. Devuelve `None` si el producto no existe, si la cantidad no es un número, si es 0 o si falta alguna parte.'
+  en: 'Write `parse_order(text)`: turn `"trigo 5"`, `"leche 2"` or `"huevos 12"` into `Some(Order { product, amount })`. Return `None` if the product does not exist, if the amount is not a number, if it is 0, or if a part is missing.'
+goals:
+  parses_each_product:
+    es: '`"trigo 5"`, `"leche 2"` y `"huevos 12"` dan el pedido correcto'
+    en: '`"trigo 5"`, `"leche 2"` and `"huevos 12"` give the right order'
+  unknown_product:
+    es: '`"pollos 3"` da `None`'
+    en: '`"pollos 3"` gives `None`'
+  bad_amount:
+    es: '`"trigo cinco"` y `"trigo -2"` dan `None`'
+    en: '`"trigo cinco"` and `"trigo -2"` give `None`'
+  zero_amount:
+    es: '`"leche 0"` da `None`'
+    en: '`"leche 0"` gives `None`'
+  missing_parts:
+    es: '`"trigo"` y `""` dan `None`'
+    en: '`"trigo"` and `""` give `None`'
+hints:
+  - es: 'Empieza con `let Some((name, amount)) = text.split_once('' '') else { return None; };`.'
+    en: 'Start with `let Some((name, amount)) = text.split_once('' '') else { return None; };`.'
+  - es: 'Traduce el nombre con un `match name { "trigo" => Product::Wheat, ..., _ => return None }`.'
+    en: 'Translate the name with a `match name { "trigo" => Product::Wheat, ..., _ => return None }`.'
+  - es: 'Para la cantidad, `let Ok(amount) = amount.parse::<u32>() else { return None; };` y después comprueba que no sea 0.'
+    en: 'For the amount, `let Ok(amount) = amount.parse::<u32>() else { return None; };` and then check it is not 0.'

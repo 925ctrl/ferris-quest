@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Completa los métodos de `Barn`: `new()` crea un granero vacío, `store(product, amount)` guarda, `count(product)` dice cuánto hay, y `take(product, amount)` saca la cantidad y devuelve `Ok(lo que queda)`, o `Err(BarnError::NotEnough)` sin tocar nada si no hay suficiente.'
+  en: 'Complete the `Barn` methods: `new()` creates an empty barn, `store(product, amount)` stores, `count(product)` says how much there is, and `take(product, amount)` takes the amount out and returns `Ok(what is left)`, or `Err(BarnError::NotEnough)` without touching anything if there is not enough.'
+goals:
+  starts_empty:
+    es: Un granero nuevo tiene 0 de trigo, leche y huevos
+    en: A new barn has 0 wheat, milk and eggs
+  stores_each_product:
+    es: Guardar 5 de trigo, 2 de leche y 12 + 6 huevos deja 5, 2 y 18
+    en: Storing 5 wheat, 2 milk and 12 + 6 eggs leaves 5, 2 and 18
+  takes_and_reports_rest:
+    es: Sacar 4 huevos de 12 da `Ok(8)` y deja 8 huevos
+    en: Taking 4 eggs out of 12 gives `Ok(8)` and leaves 8 eggs
+  refuses_too_much:
+    es: Sacar 3 de leche cuando hay 2 da `Err(BarnError::NotEnough)` y siguen quedando 2
+    en: Taking 3 milk when there are 2 gives `Err(BarnError::NotEnough)` and 2 are still left
+hints:
+  - es: '`new` devuelve `Self { wheat: 0, milk: 0, eggs: 0 }`.'
+    en: '`new` returns `Self { wheat: 0, milk: 0, eggs: 0 }`.'
+  - es: 'Escribe un método `fn slot(&mut self, product: Product) -> &mut u32` con un `match` que devuelva `&mut self.wheat`, `&mut self.milk` o `&mut self.eggs`. Entonces `store` es `*self.slot(product) += amount;`.'
+    en: 'Write a method `fn slot(&mut self, product: Product) -> &mut u32` with a `match` that returns `&mut self.wheat`, `&mut self.milk` or `&mut self.eggs`. Then `store` is `*self.slot(product) += amount;`.'
+  - es: 'En `take`: `let slot = self.slot(product);`, si `*slot < amount` devuelve el error; si no, resta y devuelve `Ok(*slot)`.'
+    en: 'In `take`: `let slot = self.slot(product);`, if `*slot < amount` return the error; otherwise subtract and return `Ok(*slot)`.'

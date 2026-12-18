@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: Un método `fn harvest(self) -> String` recibe `self` sin `&`. ¿Qué pasa con la instancia después de llamar a `wheat.harvest()`?
+  en: A method `fn harvest(self) -> String` takes `self` without `&`. What happens to the instance after calling `wheat.harvest()`?
+options:
+  - es: Sigue igual, porque los métodos siempre la toman prestada.
+    en: It stays the same, because methods always borrow it.
+  - es: Se puede seguir usando, pero ya no es mutable.
+    en: It can still be used, but it is no longer mutable.
+  - es: Se mueve dentro del método y ya no se puede usar.
+    en: It moves into the method and can no longer be used.
+answer: 2
+explain:
+  es: '`self` a secas toma el ownership de la instancia, igual que un parámetro de tipo `Crop`. Para solo mirarla se usa `&self`, y para cambiarla, `&mut self`.'
+  en: 'Plain `self` takes ownership of the instance, just like a parameter of type `Crop`. To only look at it you use `&self`, and to change it, `&mut self`.'
+hints:
+  - es: Piensa en las reglas de ownership de la zona anterior.
+    en: Think of the ownership rules from the previous zone.

@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe `age_of(animals, name)`, que busca en el slice un animal con ese nombre y devuelve `Some(edad)` o `None`, y `describe(animals, name)`, que devuelve `"Lola tiene 4 años"` o `"Pepa no está en la granja"`.'
+  en: 'Write `age_of(animals, name)`, which searches the slice for an animal with that name and returns `Some(age)` or `None`, and `describe(animals, name)`, which returns `"Lola tiene 4 años"` or `"Pepa no está en la granja"`.'
+goals:
+  finds_age:
+    es: '`age_of` da `Some(4)` para `"Lola"` y `Some(2)` para `"Dolly"`'
+    en: '`age_of` gives `Some(4)` for `"Lola"` and `Some(2)` for `"Dolly"`'
+  missing_animal:
+    es: '`age_of` da `None` para `"Pepa"`'
+    en: '`age_of` gives `None` for `"Pepa"`'
+  describes_found:
+    es: '`describe` da `"Lola tiene 4 años"`'
+    en: '`describe` gives `"Lola tiene 4 años"`'
+  describes_missing:
+    es: '`describe` da `"Pepa no está en la granja"`'
+    en: '`describe` gives `"Pepa no está en la granja"`'
+hints:
+  - es: 'Recorre con `for animal in animals` y, si `animal.name == name`, haz `return Some(animal.age);`. Si el bucle termina sin encontrarlo, devuelve `None`.'
+    en: 'Loop with `for animal in animals` and, if `animal.name == name`, do `return Some(animal.age);`. If the loop ends without finding it, return `None`.'
+  - es: 'En `describe` usa `match age_of(animals, name)` con un brazo `Some(age) => format!(...)` y otro `None => format!(...)`.'
+    en: 'In `describe` use `match age_of(animals, name)` with a `Some(age) => format!(...)` arm and a `None => format!(...)` arm.'

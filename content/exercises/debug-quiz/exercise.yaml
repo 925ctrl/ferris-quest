@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué necesita un struct para poder imprimirlo con `println!("{cow:?}")`?'
+  en: 'What does a struct need so you can print it with `println!("{cow:?}")`?'
+options:
+  - es: 'Nada, `{:?}` funciona con cualquier tipo.'
+    en: 'Nothing, `{:?}` works with any type.'
+  - es: '`#[derive(Debug)]` encima de su definición.'
+    en: '`#[derive(Debug)]` above its definition.'
+  - es: Que todos sus campos sean números.
+    en: That all its fields are numbers.
+answer: 1
+explain:
+  es: '`{:?}` usa el formato `Debug`, y tus structs solo lo tienen si lo derivas con `#[derive(Debug)]`.'
+  en: '`{:?}` uses the `Debug` format, and your structs only have it if you derive it with `#[derive(Debug)]`.'
+hints:
+  - es: Hay una línea que le pide al compilador que escriba ese código por ti.
+    en: There is a line that asks the compiler to write that code for you.

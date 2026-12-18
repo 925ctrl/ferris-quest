@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué devuelve `None.unwrap_or(10)` si el `None` es de tipo `Option<u32>`?'
+  en: 'What does `None.unwrap_or(10)` return if the `None` is of type `Option<u32>`?'
+options:
+  - es: '`10`'
+    en: '`10`'
+  - es: '`None`'
+    en: '`None`'
+  - es: El programa se detiene con un panic.
+    en: The program stops with a panic.
+answer: 0
+explain:
+  es: '`unwrap_or(x)` da el valor de dentro si hay `Some`, o `x` si es `None`. El que hace panic con `None` es `unwrap()`.'
+  en: '`unwrap_or(x)` gives the inner value if there is a `Some`, or `x` if it is `None`. The one that panics on `None` is `unwrap()`.'
+hints:
+  - es: '"Or" significa "o": el valor de dentro o este otro.'
+    en: '"Or": the inner value, or this other one.'

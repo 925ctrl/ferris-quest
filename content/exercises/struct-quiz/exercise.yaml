@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tienes `let carrot = Crop { name: String::from("Zanahoria"), days_left: 3 };`. ¿Qué pasa con `carrot.days_left = 2;`?'
+  en: 'You have `let carrot = Crop { name: String::from("Zanahoria"), days_left: 3 };`. What happens with `carrot.days_left = 2;`?'
+options:
+  - es: Compila, porque solo cambia un campo.
+    en: It compiles, because it only changes one field.
+  - es: No compila, porque `carrot` no es `mut`.
+    en: It does not compile, because `carrot` is not `mut`.
+  - es: Compila, pero el valor no cambia.
+    en: It compiles, but the value does not change.
+answer: 1
+explain:
+  es: Para cambiar cualquier campo, la instancia entera tiene que declararse con `let mut`.
+  en: To change any field, the whole instance has to be declared with `let mut`.
+hints:
+  - es: Rust no deja marcar como mutable solo un campo.
+    en: Rust does not let you mark just one field as mutable.

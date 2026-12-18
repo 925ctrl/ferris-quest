@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `price(product)`, que dice cuántas monedas vale cada `Product`: un `Egg` vale 2, un `Milk(litros)` vale 3 por litro y un `Wool { kilos, dyed }` vale 10 por kilo, más 5 si está teñida.'
+  en: 'Write `price(product)`, which says how many coins each `Product` is worth: an `Egg` is worth 2, a `Milk(litres)` is worth 3 per litre and a `Wool { kilos, dyed }` is worth 10 per kilo, plus 5 if it is dyed.'
+goals:
+  egg_price:
+    es: Un `Egg` vale `2`
+    en: An `Egg` is worth `2`
+  milk_price:
+    es: '`Milk(4)` vale `12`'
+    en: '`Milk(4)` is worth `12`'
+  wool_price:
+    es: '`Wool { kilos: 3, dyed: false }` vale `30`'
+    en: '`Wool { kilos: 3, dyed: false }` is worth `30`'
+  dyed_wool_price:
+    es: '`Wool { kilos: 3, dyed: true }` vale `35`'
+    en: '`Wool { kilos: 3, dyed: true }` is worth `35`'
+hints:
+  - es: 'Usa un `match` con un brazo por variante; en `Product::Milk(liters)` la variable `liters` toma el número.'
+    en: 'Use a `match` with one arm per variant; in `Product::Milk(liters)` the `liters` variable takes the number.'
+  - es: 'En el brazo de la lana, `Product::Wool { kilos, dyed }`, usa un `if dyed` para sumar los 5 extra.'
+    en: 'In the wool arm, `Product::Wool { kilos, dyed }`, use an `if dyed` to add the extra 5.'
+  - es: 'Recibes `&Product`, así que `liters` y `kilos` son referencias; `*` los desreferencia, aunque `liters * 3` también funciona sin él.'
+    en: 'You receive `&Product`, so `liters` and `kilos` are references; `*` dereferences them, though `liters * 3` also works without it.'

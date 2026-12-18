@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Completa los métodos de `Silo`: `new(capacity)` crea un silo vacío, `fill(amount)` añade grano sin pasar de la capacidad y `is_full()` dice si está lleno.'
+  en: 'Complete the `Silo` methods: `new(capacity)` creates an empty silo, `fill(amount)` adds grain without going over capacity, and `is_full()` says whether it is full.'
+goals:
+  new_is_empty:
+    es: '`Silo::new(100)` tiene capacidad 100 y 0 de grano'
+    en: '`Silo::new(100)` has capacity 100 and 0 grain'
+  fill_adds:
+    es: Llenar 30 y luego 20 deja 50 de grano
+    en: Filling 30 and then 20 leaves 50 grain
+  fill_stops_at_capacity:
+    es: Llenar 80 y luego 50 en un silo de 100 deja 100, no 130
+    en: Filling 80 and then 50 in a 100 silo leaves 100, not 130
+  knows_when_full:
+    es: '`is_full()` es `false` con 99 de 100 y `true` con 100 de 100'
+    en: '`is_full()` is `false` at 99 of 100 and `true` at 100 of 100'
+hints:
+  - es: '`new` devuelve `Self { capacity, grain: 0 }`.'
+    en: '`new` returns `Self { capacity, grain: 0 }`.'
+  - es: 'En `fill`, suma primero y, si `self.grain > self.capacity`, iguala `self.grain = self.capacity`.'
+    en: 'In `fill`, add first and, if `self.grain > self.capacity`, set `self.grain = self.capacity`.'
+  - es: '`is_full` solo mira: `self.grain == self.capacity`.'
+    en: '`is_full` only looks: `self.grain == self.capacity`.'

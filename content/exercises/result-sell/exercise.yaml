@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `sell(stock, amount)`: vende `amount` unidades de un almacén con `stock`. Devuelve `Ok(lo que queda)`, o `Err(SellError::ZeroAmount)` si `amount` es 0, o `Err(SellError::NotEnough { missing })` si faltan unidades.'
+  en: 'Write `sell(stock, amount)`: sell `amount` units from a store holding `stock`. Return `Ok(what is left)`, or `Err(SellError::ZeroAmount)` if `amount` is 0, or `Err(SellError::NotEnough { missing })` if units are missing.'
+goals:
+  sells:
+    es: '`sell(10, 3)` da `Ok(7)`'
+    en: '`sell(10, 3)` gives `Ok(7)`'
+  sells_everything:
+    es: '`sell(5, 5)` da `Ok(0)`'
+    en: '`sell(5, 5)` gives `Ok(0)`'
+  zero_amount:
+    es: '`sell(10, 0)` da `Err(SellError::ZeroAmount)`'
+    en: '`sell(10, 0)` gives `Err(SellError::ZeroAmount)`'
+  not_enough:
+    es: '`sell(4, 7)` da `Err(SellError::NotEnough { missing: 3 })`'
+    en: '`sell(4, 7)` gives `Err(SellError::NotEnough { missing: 3 })`'
+hints:
+  - es: 'Comprueba primero `amount == 0` y haz `return Err(SellError::ZeroAmount);`.'
+    en: 'Check `amount == 0` first and do `return Err(SellError::ZeroAmount);`.'
+  - es: 'Si `amount > stock`, devuelve `Err(SellError::NotEnough { missing: amount - stock })`.'
+    en: 'If `amount > stock`, return `Err(SellError::NotEnough { missing: amount - stock })`.'
+  - es: 'Si no, `Ok(stock - amount)`.'
+    en: 'Otherwise, `Ok(stock - amount)`.'

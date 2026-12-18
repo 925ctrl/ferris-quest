@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Completa dos métodos de `Season`: `next()` devuelve la estación siguiente (después de `Winter` vuelve `Spring`) y `crop()` devuelve qué se planta: `"fresas"` en primavera, `"maíz"` en verano, `"calabazas"` en otoño y `"nada"` en invierno.'
+  en: 'Complete two `Season` methods: `next()` returns the following season (after `Winter` comes `Spring` again) and `crop()` returns what gets planted: `"fresas"` in spring, `"maíz"` in summer, `"calabazas"` in autumn and `"nada"` in winter.'
+goals:
+  spring_to_summer:
+    es: Después de `Spring` viene `Summer`
+    en: '`Summer` comes after `Spring`'
+  winter_wraps:
+    es: Después de `Winter` vuelve `Spring`
+    en: '`Spring` comes again after `Winter`'
+  full_year:
+    es: Cuatro veces `next()` desde `Autumn` vuelve a `Autumn`
+    en: Four times `next()` from `Autumn` gets back to `Autumn`
+  crops:
+    es: '`crop()` da `"fresas"`, `"maíz"`, `"calabazas"` y `"nada"`'
+    en: '`crop()` gives `"fresas"`, `"maíz"`, `"calabazas"` and `"nada"`'
+hints:
+  - es: 'Usa `match self { Season::Spring => ..., ... }` con un brazo por estación.'
+    en: 'Use `match self { Season::Spring => ..., ... }` with one arm per season.'
+  - es: 'En `crop`, cada brazo devuelve un texto fijo, por ejemplo `Season::Spring => "fresas",`.'
+    en: 'In `crop`, each arm returns a fixed text, for example `Season::Spring => "fresas",`.'

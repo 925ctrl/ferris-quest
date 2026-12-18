@@ -1,0 +1,30 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos para crear el animal con la especie `Sheep`. Debe imprimir `Dolly: Sheep`.'
+  en: 'Fill in the gaps to create the animal with the `Sheep` species. It must print `Dolly: Sheep`.'
+code: |-
+  #[derive(Debug)]
+  enum Species {
+      Cow,
+      Sheep,
+  }
+
+  struct Animal {
+      name: String,
+      species: Species,
+  }
+
+  fn main() {
+      let dolly = Animal {
+          name: String::from("Dolly"),
+          species: ___,
+      };
+      let _bessie = Species::Cow;
+      println!("{}: {:?}", dolly.name, dolly.___);
+  }
+answers: ['Species::Sheep', 'species']
+hints:
+  - es: 'Las variantes se escriben `Enum::Variante`.'
+    en: 'Variants are written `Enum::Variant`.'
+  - es: 'Para leer la especie del animal, accede al campo con un punto.'
+    en: 'To read the animal''s species, access the field with a dot.'

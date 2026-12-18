@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Cuándo conviene devolver `Result` en vez de `Option`?'
+  en: 'When should you return `Result` instead of `Option`?'
+options:
+  - es: Cuando la operación puede fallar y quien llama necesita saber por qué.
+    en: When the operation can fail and the caller needs to know why.
+  - es: Cuando el valor es un número.
+    en: When the value is a number.
+  - es: Siempre; `Option` está obsoleto.
+    en: Always; `Option` is obsolete.
+answer: 0
+explain:
+  es: '`Option` solo dice "hay o no hay". `Result` lleva en `Err` la razón del fallo, para que quien llama pueda decidir qué hacer.'
+  en: '`Option` only says "there is or there is not". `Result` carries the reason for the failure in `Err`, so the caller can decide what to do.'
+hints:
+  - es: ¿Qué lleva dentro la variante `Err`?
+    en: What does the `Err` variant carry?
