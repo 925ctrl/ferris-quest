@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En `Cargo.toml` pones `regex = "1.10.2"`. ¿Qué versión podría elegir Cargo?'
+  en: 'In `Cargo.toml` you write `regex = "1.10.2"`. Which version could Cargo pick?'
+options:
+  - es: '`1.11.0`'
+    en: '`1.11.0`'
+  - es: '`2.0.0`'
+    en: '`2.0.0`'
+  - es: '`1.10.1`'
+    en: '`1.10.1`'
+answer: 0
+explain:
+  es: 'Es un requisito caret: vale la 1.10.2 o cualquier 1.x.y más nueva. La 2.0.0 cambia el número mayor y la 1.10.1 es más vieja.'
+  en: 'It is a caret requirement: 1.10.2 or any newer 1.x.y works. 2.0.0 changes the major number and 1.10.1 is older.'
+hints:
+  - es: 'Compatible: no cambia el primer número que no sea cero, y no es más vieja.'
+    en: 'Compatible: the first number that is not zero does not change, and it is not older.'

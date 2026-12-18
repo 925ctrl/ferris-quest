@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué las ayudas compartidas de los tests de integración se ponen en `tests/common/mod.rs` y no en `tests/common.rs`?'
+  en: 'Why do the shared helpers of integration tests go in `tests/common/mod.rs` and not in `tests/common.rs`?'
+options:
+  - es: 'Porque cada `.rs` directamente en `tests/` se trata como un crate de tests, y `common.rs` saldría como uno vacío.'
+    en: 'Because every `.rs` directly in `tests/` is treated as a test crate, and `common.rs` would show up as an empty one.'
+  - es: 'Porque `tests/common.rs` no puede contener funciones `pub`.'
+    en: 'Because `tests/common.rs` cannot contain `pub` functions.'
+  - es: 'Porque Cargo borra los archivos sueltos de `tests/` al compilar.'
+    en: 'Because Cargo deletes loose files in `tests/` when building.'
+answer: 0
+explain:
+  es: 'Lo que está en una subcarpeta no se compila como crate de tests; solo entra donde lo declaras con `mod common;`.'
+  en: 'What lives in a subfolder is not compiled as a test crate; it only comes in where you declare it with `mod common;`.'
+hints:
+  - es: 'Piensa en cómo trata Cargo cada archivo que está directamente en `tests/`.'
+    en: 'Think about how Cargo treats each file directly inside `tests/`.'

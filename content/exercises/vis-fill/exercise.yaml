@@ -1,0 +1,36 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: el tipo `Cow` se ve desde cualquier sitio, `total` se ve en todo el crate pero no fuera de él, y `main` lee el campo público. Debe imprimir `Lola gave 6`.'
+  en: 'Fill in the gaps: the `Cow` type is visible from anywhere, `total` is visible in the whole crate but not outside it, and `main` reads the public field. It must print `Lola gave 6`.'
+code: |-
+  mod farm {
+      ___ struct Cow {
+          pub name: String,
+          milk: u32,
+      }
+
+      impl Cow {
+          pub fn new(name: &str) -> Self {
+              Cow { name: name.to_string(), milk: 0 }
+          }
+
+          pub fn milk_once(&mut self) {
+              self.milk += 3;
+          }
+
+          ___ fn total(&self) -> u32 {
+              self.milk
+          }
+      }
+  }
+
+  fn main() {
+      let mut cow = farm::Cow::new("Lola");
+      cow.milk_once();
+      cow.milk_once();
+      println!("{} gave {}", cow.___, cow.total());
+  }
+answers: ['pub', 'pub(crate)', 'name']
+hints:
+  - es: 'Visible en todo el crate, pero no fuera: `pub(crate)`. El único campo público es `name`.'
+    en: 'Visible in the whole crate, but not outside: `pub(crate)`. The only public field is `name`.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En `src/lib.rs` escribes `mod garden;` (con punto y coma, sin llaves). ¿Dónde busca Cargo el contenido del módulo?'
+  en: 'In `src/lib.rs` you write `mod garden;` (with a semicolon, no braces). Where does Cargo look for the module''s contents?'
+options:
+  - es: 'En `src/garden.rs` (o en la forma antigua, `src/garden/mod.rs`).'
+    en: 'In `src/garden.rs` (or in the older form, `src/garden/mod.rs`).'
+  - es: 'En ningún sitio: además hay que añadir `garden` a `Cargo.toml`.'
+    en: 'Nowhere: you also have to add `garden` to `Cargo.toml`.'
+  - es: 'En cualquier archivo `.rs` de `src/` que tenga un `pub fn`.'
+    en: 'In any `.rs` file in `src/` that has a `pub fn`.'
+answer: 0
+explain:
+  es: '`mod garden;` declara el módulo y dice que su cuerpo está en `garden.rs`, junto al archivo que lo declara.'
+  en: '`mod garden;` declares the module and says its body is in `garden.rs`, next to the file that declares it.'
+hints:
+  - es: 'El nombre del módulo y el del archivo coinciden.'
+    en: 'The module name and the file name match.'

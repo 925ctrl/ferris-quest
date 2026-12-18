@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Construye la biblioteca `toolbox`. En `parts`: `Part::new(name, weight)` acepta pesos de 1 a 100 (si no, `Err("bad weight: <peso>")`) y `weight()` lo lee. En `chests`: `Chest::new(limit)`, `load()`, `room()`, `names()` y `add(part)`, que guarda la pieza si cabe o la devuelve en el `Err` si no. Y `pack(parts, limit)`: cada pieza, en orden, al primer cofre donde quepa o a uno nuevo; si una pesa más que el límite, `Err("too heavy: <nombre>")`.'
+  en: 'Build the `toolbox` library. In `parts`: `Part::new(name, weight)` accepts weights from 1 to 100 (otherwise `Err("bad weight: <weight>")`) and `weight()` reads it. In `chests`: `Chest::new(limit)`, `load()`, `room()`, `names()` and `add(part)`, which stores the part if it fits or gives it back in the `Err` if not. And `pack(parts, limit)`: each part, in order, into the first chest where it fits or into a new one; if one weighs more than the limit, `Err("too heavy: <name>")`.'
+goals:
+  validates_parts:
+    es: '`Part::new("bolt", 5)` funciona, y los pesos 0 y 101 dan `Err("bad weight: 0")` y `Err("bad weight: 101")`'
+    en: '`Part::new("bolt", 5)` works, and weights 0 and 101 give `Err("bad weight: 0")` and `Err("bad weight: 101")`'
+  chest_tracks_room:
+    es: 'Un cofre de 10 con una pieza de 4 tiene `load()` 4, `room()` 6 y `names()` `["nut"]`'
+    en: 'A chest of 10 with a part of 4 has `load()` 4, `room()` 6 and `names()` `["nut"]`'
+  full_chest_returns_part:
+    es: 'Añadir una pieza de 7 a un cofre con sitio 6 da `Err` con esa misma pieza, y el cofre no cambia'
+    en: 'Adding a part of 7 to a chest with room 6 gives `Err` with that same part, and the chest does not change'
+  packs_first_fit:
+    es: 'Con pesos `a=5, b=7, c=4, d=3` y límite 10, los cofres son `[a, c]` y `[b, d]`'
+    en: 'With weights `a=5, b=7, c=4, d=3` and limit 10, the chests are `[a, c]` and `[b, d]`'
+  rejects_too_heavy:
+    es: 'Una pieza `anvil` de 12 con límite 10 da `Err("too heavy: anvil")`'
+    en: 'A part `anvil` of 12 with limit 10 gives `Err("too heavy: anvil")`'
+hints:
+  - es: '`Part::new`: `if !(1..=100).contains(&weight) { return Err(...) }`. `room()`: `self.limit - self.load()`.'
+    en: '`Part::new`: `if !(1..=100).contains(&weight) { return Err(...) }`. `room()`: `self.limit - self.load()`.'
+  - es: '`add`: `if part.weight() > self.room() { return Err(part); }` y si no, `self.parts.push(part); Ok(())`.'
+    en: '`add`: `if part.weight() > self.room() { return Err(part); }` and otherwise `self.parts.push(part); Ok(())`.'
+  - es: '`pack`: elige el cofre con `chests.iter_mut().find(|c| c.room() >= part.weight())`; si no hay, `chests.push(Chest::new(limit))` y usa `chests.last_mut()`. Después, `add`, convirtiendo su `Err` con `map_err` y `?` (no ocurrirá, pero hay que tratarlo).'
+    en: '`pack`: pick the chest with `chests.iter_mut().find(|c| c.room() >= part.weight())`; if there is none, `chests.push(Chest::new(limit))` and use `chests.last_mut()`. Then `add`, turning its `Err` into a message with `map_err` and `?` (it will not happen, but it has to be handled).'

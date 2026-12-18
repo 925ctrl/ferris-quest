@@ -1,0 +1,24 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `anvil` debe verse desde fuera, `strike` usa `heat` del módulo padre y `main` llama con una ruta absoluta. Debe imprimir `42`.'
+  en: 'Fill in the gaps: `anvil` must be visible from outside, `strike` uses `heat` from the parent module and `main` calls with an absolute path. It must print `42`.'
+code: |-
+  mod forge {
+      fn heat() -> u32 {
+          21
+      }
+
+      ___ mod anvil {
+          pub fn strike() -> u32 {
+              ___::heat() * 2
+          }
+      }
+  }
+
+  fn main() {
+      println!("{}", ___::forge::anvil::strike());
+  }
+answers: ['pub', 'super', 'crate']
+hints:
+  - es: 'El padre de un módulo es `super`, y la raíz del árbol es `crate`.'
+    en: 'The parent of a module is `super`, and the root of the tree is `crate`.'

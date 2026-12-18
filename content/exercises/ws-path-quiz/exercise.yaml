@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En el workspace, el miembro `server` quiere usar la biblioteca del miembro `game-common`, que está en `../game-common`. ¿Qué pone en su `Cargo.toml`?'
+  en: 'In the workspace, the `server` member wants to use the library of the `game-common` member, which is in `../game-common`. What does it write in its `Cargo.toml`?'
+options:
+  - es: '`game-common = { path = "../game-common" }`, y en el código `use game_common::...`.'
+    en: '`game-common = { path = "../game-common" }`, and in the code `use game_common::...`.'
+  - es: 'Nada: los miembros de un workspace se ven entre sí sin declararlo.'
+    en: 'Nothing: members of a workspace see each other without declaring it.'
+  - es: '`mod game_common;` en `Cargo.toml`.'
+    en: '`mod game_common;` in `Cargo.toml`.'
+answer: 0
+explain:
+  es: 'Cada dependencia se declara, también las del mismo workspace: con `path` en vez de una versión. En el código, los guiones pasan a guiones bajos.'
+  en: 'Every dependency is declared, including those in the same workspace: with `path` instead of a version. In code, dashes become underscores.'
+hints:
+  - es: 'Las dependencias locales se declaran con su ruta.'
+    en: 'Local dependencies are declared with their path.'

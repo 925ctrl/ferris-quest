@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un workspace tiene tres miembros que usan `serde`. ¿Qué comparten?'
+  en: 'A workspace has three members that use `serde`. What do they share?'
+options:
+  - es: 'Un solo `Cargo.lock` y una sola carpeta `target/`, así que `serde` se compila una vez y en la misma versión.'
+    en: 'A single `Cargo.lock` and a single `target/` folder, so `serde` is compiled once and at the same version.'
+  - es: 'Nada: cada miembro tiene su `Cargo.lock` y compila `serde` por su cuenta.'
+    en: 'Nothing: each member has its own `Cargo.lock` and compiles `serde` on its own.'
+  - es: 'Un solo `Cargo.toml`: los miembros no tienen el suyo.'
+    en: 'A single `Cargo.toml`: the members do not have their own.'
+answer: 0
+explain:
+  es: 'Cada miembro tiene su `Cargo.toml`, pero el `Cargo.lock` y `target/` son del workspace.'
+  en: 'Each member has its own `Cargo.toml`, but `Cargo.lock` and `target/` belong to the workspace.'
+hints:
+  - es: 'Piensa en lo que hay en la raíz del workspace.'
+    en: 'Think about what lives at the root of the workspace.'

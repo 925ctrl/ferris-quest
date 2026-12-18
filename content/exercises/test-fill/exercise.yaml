@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa las comprobaciones: la primera exige que dos valores sean iguales, la segunda que sean distintos y la tercera que una condición sea cierta. Debe imprimir `checks passed`.'
+  en: 'Complete the checks: the first requires two values to be equal, the second that they are different and the third that a condition is true. It must print `checks passed`.'
+code: |-
+  fn double(n: i32) -> i32 {
+      n * 2
+  }
+
+  fn main() {
+      ___!(double(4), 8);
+      ___!(double(3), 7);
+      ___!(double(-1) < 0, "doubling a negative stays negative");
+      println!("checks passed");
+  }
+answers: ['assert_eq', 'assert_ne', 'assert']
+hints:
+  - es: 'Igual: `assert_eq`. Distinto: `assert_ne`. Condición: `assert`.'
+    en: 'Equal: `assert_eq`. Different: `assert_ne`. Condition: `assert`.'

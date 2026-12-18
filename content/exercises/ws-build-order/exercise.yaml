@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Cargo compila cada miembro después de sus dependencias. Cada miembro es `(nombre, dependencias)`; las dependencias que no son miembros (crates de crates.io) se ignoran. Escribe `build_order(members)`: repite «elige el primer miembro de la lista, aún sin compilar, cuyas dependencias ya estén compiladas». Si quedan miembros y ninguno se puede compilar, da `Err("cycle: <nombres>")` con los que quedan, en el orden de la lista y separados por `", "`. Escribe también `dependents(members, name)`: los miembros que dependen directamente de `name`, en orden.'
+  en: 'Cargo builds each member after its dependencies. Each member is `(name, dependencies)`; dependencies that are not members (crates from crates.io) are ignored. Write `build_order(members)`: repeat "pick the first member in the list, not built yet, whose dependencies are already built". If members remain and none can be built, give `Err("cycle: <names>")` with the remaining ones, in list order and separated by `", "`. Also write `dependents(members, name)`: the members that depend directly on `name`, in order.'
+goals:
+  builds_independent_in_order:
+    es: 'Miembros sin dependencias se compilan en el orden de la lista'
+    en: 'Members with no dependencies are built in list order'
+  dependencies_first:
+    es: '`app` (con `net` y `common`), `net` (con `common`) y `common` dan `["common", "net", "app"]`'
+    en: '`app` (with `net` and `common`), `net` (with `common`) and `common` give `["common", "net", "app"]`'
+  ignores_external_crates:
+    es: 'Una dependencia como `serde`, que no es miembro, no bloquea nada'
+    en: 'A dependency like `serde`, which is not a member, blocks nothing'
+  detects_cycles:
+    es: 'Si `a` y `b` dependen uno del otro, da `Err("cycle: a, b")` aunque `c` sí se pueda compilar'
+    en: 'If `a` and `b` depend on each other, it gives `Err("cycle: a, b")` even though `c` can be built'
+  finds_dependents:
+    es: '`dependents(..., "common")` da `["app", "net"]`, y uno sin dependientes da `[]`'
+    en: '`dependents(..., "common")` gives `["app", "net"]`, and one without dependents gives `[]`'
+hints:
+  - es: 'Lleva un `Vec<String>` con los ya compilados. Un miembro está listo si `deps.iter().all(|d| built.contains(d) || !es_miembro(d))`.'
+    en: 'Keep a `Vec<String>` with the ones already built. A member is ready if `deps.iter().all(|d| built.contains(d) || !is_member(d))`.'
+  - es: 'Usa un `loop`: busca con `.iter().find(...)` el primero listo y sin compilar. Si no hay ninguno y `built.len() < members.len()`, es un ciclo; si ya están todos, termina.'
+    en: 'Use a `loop`: look for the first ready, unbuilt one with `.iter().find(...)`. If there is none and `built.len() < members.len()`, it is a cycle; if they are all done, stop.'
+  - es: 'Para el error: los nombres que no están en `built`, con `.collect::<Vec<_>>().join(", ")`.'
+    en: 'For the error: the names not in `built`, with `.collect::<Vec<_>>().join(", ")`.'

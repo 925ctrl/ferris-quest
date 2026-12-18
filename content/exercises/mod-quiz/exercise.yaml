@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En `mod shop { fn secret() {} pub mod till { pub fn open() { super::secret() } } }`, ¿puede `till::open` llamar a `secret`, que no es `pub`?'
+  en: 'In `mod shop { fn secret() {} pub mod till { pub fn open() { super::secret() } } }`, can `till::open` call `secret`, which is not `pub`?'
+options:
+  - es: 'Sí: un módulo hijo ve lo privado de sus antepasados.'
+    en: 'Yes: a child module sees the private items of its ancestors.'
+  - es: 'No: `secret` necesita `pub` para que cualquiera la llame.'
+    en: 'No: `secret` needs `pub` for anyone to call it.'
+  - es: 'Solo si se escribe `crate::shop::secret()` en lugar de `super::secret()`.'
+    en: 'Only if you write `crate::shop::secret()` instead of `super::secret()`.'
+answer: 0
+explain:
+  es: 'Lo privado se esconde hacia fuera, no hacia dentro. `till` está dentro de `shop`, así que ve todo lo de `shop`.'
+  en: 'Private items are hidden from the outside, not from the inside. `till` is inside `shop`, so it sees everything in `shop`.'
+hints:
+  - es: '¿`till` está dentro o fuera de `shop`?'
+    en: 'Is `till` inside or outside `shop`?'

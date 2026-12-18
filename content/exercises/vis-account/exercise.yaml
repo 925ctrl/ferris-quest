@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'En el banco del taller, el saldo de una `Account` es privado: solo cambia con sus métodos. Escribe `Account::open(owner, coins)`; `balance()`; `deposit(coins)`, que suma y apunta `"+<coins>"` en el historial; `withdraw(coins)`, que resta, apunta `"-<coins>"` y da `Ok(saldo nuevo)`, o `Err("insufficient funds: <saldo>")` sin cambiar nada; `history()`, que da el historial como `&[String]`; y `transfer(from, to, coins)`, que saca `coins` más la comisión `FEE` de `from` y mete `coins` en `to`, o no hace nada y da el error de `withdraw`.'
+  en: 'At the workshop bank, the balance of an `Account` is private: it only changes through its methods. Write `Account::open(owner, coins)`; `balance()`; `deposit(coins)`, which adds and writes `"+<coins>"` in the history; `withdraw(coins)`, which subtracts, writes `"-<coins>"` and gives `Ok(new balance)`, or `Err("insufficient funds: <balance>")` without changing anything; `history()`, which gives the history as `&[String]`; and `transfer(from, to, coins)`, which takes `coins` plus the `FEE` out of `from` and puts `coins` into `to`, or does nothing and gives the error from `withdraw`.'
+goals:
+  opens_account:
+    es: '`Account::open("Ana", 10)` tiene dueño `"Ana"`, saldo 10 e historial vacío'
+    en: '`Account::open("Ana", 10)` has owner `"Ana"`, balance 10 and an empty history'
+  deposits_and_withdraws:
+    es: 'Con 10, ingresar 5 y sacar 12 da `Ok(3)` y el historial `["+5", "-12"]`'
+    en: 'With 10, depositing 5 and withdrawing 12 gives `Ok(3)` and the history `["+5", "-12"]`'
+  refuses_overdraw:
+    es: 'Sacar 4 con 3 da `Err("insufficient funds: 3")` y no cambia nada'
+    en: 'Withdrawing 4 with 3 gives `Err("insufficient funds: 3")` and changes nothing'
+  transfers_with_fee:
+    es: 'Transferir 5 de una cuenta con 10 a una con 0 las deja en 4 y 5'
+    en: 'Transferring 5 from an account with 10 to one with 0 leaves them at 4 and 5'
+  failed_transfer_changes_nothing:
+    es: 'Transferir 10 con 10 falla (falta la comisión) y las dos cuentas siguen igual'
+    en: 'Transferring 10 with 10 fails (the fee is missing) and both accounts stay the same'
+hints:
+  - es: '`open`: `Account { owner: owner.to_string(), balance: coins, history: Vec::new() }`. `history`: `&self.history`.'
+    en: '`open`: `Account { owner: owner.to_string(), balance: coins, history: Vec::new() }`. `history`: `&self.history`.'
+  - es: 'En `withdraw`, comprueba primero `if coins > self.balance` y devuelve el `Err` antes de tocar nada.'
+    en: 'In `withdraw`, first check `if coins > self.balance` and return the `Err` before touching anything.'
+  - es: '`transfer`: `from.withdraw(coins + FEE)?;` y después `to.deposit(coins); Ok(())`.'
+    en: '`transfer`: `from.withdraw(coins + FEE)?;` and then `to.deposit(coins); Ok(())`.'
