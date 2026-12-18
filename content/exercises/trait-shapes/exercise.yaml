@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Implementa el trait `Shape` para tres figuras. `Rect` tiene `width` y `height`; `Circle` tiene `radius` (usa `std::f64::consts::PI`); `Square` guarda el lado. `area()` da el área y `name()` da `"rect"`, `"circle"` o `"square"`.'
+  en: 'Implement the `Shape` trait for three shapes. `Rect` has `width` and `height`; `Circle` has `radius` (use `std::f64::consts::PI`); `Square` stores the side. `area()` gives the area and `name()` gives `"rect"`, `"circle"` or `"square"`.'
+goals:
+  rect_area:
+    es: 'Un `Rect` de 2 × 3 tiene área 6 y se llama `"rect"`'
+    en: 'A 2 × 3 `Rect` has area 6 and is called `"rect"`'
+  circle_area:
+    es: 'Un `Circle` de radio 1 tiene área π y se llama `"circle"`'
+    en: 'A `Circle` with radius 1 has area π and is called `"circle"`'
+  square_area:
+    es: 'Un `Square(4.0)` tiene área 16 y se llama `"square"`'
+    en: 'A `Square(4.0)` has area 16 and is called `"square"`'
+hints:
+  - es: 'Un `impl Shape for Rect { ... }` con los dos métodos; luego lo mismo para `Circle` y `Square`.'
+    en: 'One `impl Shape for Rect { ... }` with both methods; then the same for `Circle` and `Square`.'
+  - es: 'El área del círculo es `PI * self.radius * self.radius`. El lado de `Square` es `self.0`.'
+    en: 'The circle''s area is `PI * self.radius * self.radius`. The side of `Square` is `self.0`.'

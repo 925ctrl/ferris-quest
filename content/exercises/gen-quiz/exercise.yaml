@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué `fn largest<T>(list: &[T]) -> &T` no compila si dentro usa `item > largest`?'
+  en: 'Why does `fn largest<T>(list: &[T]) -> &T` not compile if it uses `item > largest` inside?'
+options:
+  - es: 'Porque `T` podría ser un tipo que no se puede comparar; hay que pedir `T: PartialOrd`.'
+    en: 'Because `T` could be a type that cannot be compared; you have to ask for `T: PartialOrd`.'
+  - es: 'Porque las funciones genéricas no pueden devolver referencias.'
+    en: 'Because generic functions cannot return references.'
+  - es: 'Porque `T` solo puede ser un número.'
+    en: 'Because `T` can only be a number.'
+answer: 0
+explain:
+  es: 'Un genérico sin bounds solo permite lo que vale para todos los tipos. El bound `PartialOrd` promete que `<` y `>` existen.'
+  en: 'A generic without bounds only allows what works for every type. The `PartialOrd` bound promises that `<` and `>` exist.'
+hints:
+  - es: '¿Se puede comparar con `>` cualquier tipo que se te ocurra?'
+    en: 'Can every type you can think of be compared with `>`?'

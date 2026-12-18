@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: da métodos a `Bag<T>` para cualquier `T`. Debe imprimir `2`.'
+  en: 'Fill in the gaps: give `Bag<T>` methods for any `T`. It must print `2`.'
+code: |-
+  struct Bag<T> {
+      items: Vec<T>,
+  }
+
+  impl___ Bag___ {
+      fn count(&self) -> usize {
+          self.items.len()
+      }
+  }
+
+  fn main() {
+      let bag = Bag { items: vec!["moss", "slime"] };
+      println!("{}", bag.count());
+  }
+answers: ['<T>', '<T>']
+hints:
+  - es: 'El primero declara el genérico; el segundo lo usa en el tipo.'
+    en: 'The first one declares the generic; the second one uses it in the type.'

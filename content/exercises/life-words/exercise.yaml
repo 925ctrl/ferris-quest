@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe tres funciones que devuelven textos prestados, con los lifetimes justos. `longest(a, b)` da el más largo (si empatan, `a`). `longest_word(words)` recibe un slice de `&str` y da `Some` con el más largo (el primero si hay empate) o `None`; el resultado tiene que poder usarse aunque el slice ya no exista. `after_prefix(text, prefix)` quita `prefix` del principio de `text` si está, o da `text` entero; el resultado no depende de `prefix`.'
+  en: 'Write three functions that return borrowed texts, with just the lifetimes they need. `longest(a, b)` gives the longer one (`a` on a tie). `longest_word(words)` takes a slice of `&str` and gives `Some` with the longest (the first on a tie) or `None`; the result must be usable even after the slice is gone. `after_prefix(text, prefix)` removes `prefix` from the start of `text` if it is there, or gives the whole `text`; the result does not depend on `prefix`.'
+goals:
+  picks_longest:
+    es: '`longest("swamp", "pond")` da `"swamp"` y `longest("ab", "cd")` da `"ab"`'
+    en: '`longest("swamp", "pond")` gives `"swamp"` and `longest("ab", "cd")` gives `"ab"`'
+  longest_word_outlives_slice:
+    es: 'De `"a swamp of frogs"`, `longest_word` da `Some("swamp")`, usable después de soltar el `Vec` de palabras'
+    en: 'From `"a swamp of frogs"`, `longest_word` gives `Some("swamp")`, usable after the `Vec` of words is dropped'
+  longest_word_empty:
+    es: '`longest_word(&[])` da `None`'
+    en: '`longest_word(&[])` gives `None`'
+  strips_prefix:
+    es: '`after_prefix("rest 4", "rest ")` da `"4"`, usable después de soltar el prefijo'
+    en: '`after_prefix("rest 4", "rest ")` gives `"4"`, usable after the prefix is dropped'
+  keeps_text_without_prefix:
+    es: '`after_prefix("mud", "rest ")` da `"mud"`'
+    en: '`after_prefix("mud", "rest ")` gives `"mud"`'
+hints:
+  - es: '`longest<''a>(a: &''a str, b: &''a str) -> &''a str`, como en la lección.'
+    en: '`longest<''a>(a: &''a str, b: &''a str) -> &''a str`, as in the lesson.'
+  - es: '`longest_word<''a>(words: &[&''a str]) -> Option<&''a str>`: el `''a` va en los textos de dentro, no en el slice. Empieza con `let mut best = *words.first()?;`.'
+    en: '`longest_word<''a>(words: &[&''a str]) -> Option<&''a str>`: the `''a` goes on the texts inside, not on the slice. Start with `let mut best = *words.first()?;`.'
+  - es: '`after_prefix<''a>(text: &''a str, prefix: &str) -> &''a str`. `text.strip_prefix(prefix)` da `Some(resto)` si empieza así; termina con `.unwrap_or(text)`.'
+    en: '`after_prefix<''a>(text: &''a str, prefix: &str) -> &''a str`. `text.strip_prefix(prefix)` gives `Some(rest)` if it starts that way; finish with `.unwrap_or(text)`.'

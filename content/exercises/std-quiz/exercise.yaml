@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Quieres usar tu enum `Rank` como clave de un `HashMap`. ¿Qué tienes que derivar como mínimo?'
+  en: 'You want to use your `Rank` enum as a `HashMap` key. What do you have to derive at the very least?'
+options:
+  - es: '`PartialEq`, `Eq` y `Hash`.'
+    en: '`PartialEq`, `Eq` and `Hash`.'
+  - es: 'Solo `Debug`.'
+    en: 'Only `Debug`.'
+  - es: '`Clone` y `Default`.'
+    en: '`Clone` and `Default`.'
+answer: 0
+explain:
+  es: 'Un `HashMap` necesita calcular un hash de la clave (`Hash`) y comparar claves con `==` de forma total (`Eq`, que a su vez necesita `PartialEq`).'
+  en: 'A `HashMap` needs to compute a hash of the key (`Hash`) and compare keys with `==` completely (`Eq`, which in turn needs `PartialEq`).'
+hints:
+  - es: 'El mapa tiene que saber dónde guardar cada clave y si dos claves son la misma.'
+    en: 'The map has to know where to store each key and whether two keys are the same.'

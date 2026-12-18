@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'Escribe `Bag<T>` para cualquier `T: Item`: `new(max_weight)`, `add(item)` (devuelve `Err(item)` si se pasaría del peso máximo), `total_weight()`, `total_value()`, `most_valuable()` (el primero si hay empate), `find(name)` y `names()` en orden alfabético.'
+  en: 'Write `Bag<T>` for any `T: Item`: `new(max_weight)`, `add(item)` (returns `Err(item)` if it would go over the maximum weight), `total_weight()`, `total_value()`, `most_valuable()` (the first on a tie), `find(name)` and `names()` in alphabetical order.'
+goals:
+  starts_empty:
+    es: 'Una bolsa nueva pesa 0, vale 0 y `most_valuable()` da `None`'
+    en: 'A new bag weighs 0, is worth 0 and `most_valuable()` gives `None`'
+  adds_items:
+    es: 'Dos espadas en una bolsa de 12 pesan 10 y valen la suma de sus valores'
+    en: 'Two swords in a 12 kg bag weigh 10 and are worth the sum of their values'
+  rejects_heavy_item:
+    es: 'Una tercera espada en esa bolsa da `Err` con la misma espada, y la bolsa no cambia'
+    en: 'A third sword in that bag gives `Err` with that same sword, and the bag does not change'
+  works_with_gems:
+    es: 'La misma bolsa funciona con `Gem`, y `most_valuable` da la primera gema de más valor'
+    en: 'The same bag works with `Gem`, and `most_valuable` gives the first gem with the highest value'
+  finds_by_name:
+    es: '`find("Ruby")` da la gema y `find("Opal")` da `None`'
+    en: '`find("Ruby")` gives the gem and `find("Opal")` gives `None`'
+  sorted_names:
+    es: '`names()` da los nombres en orden alfabético'
+    en: '`names()` gives the names in alphabetical order'
+hints:
+  - es: '`pub struct Bag<T> { items: Vec<T>, max_weight: u32 }` y todos los métodos en `impl<T: Item> Bag<T> { ... }`.'
+    en: '`pub struct Bag<T> { items: Vec<T>, max_weight: u32 }` and all the methods in `impl<T: Item> Bag<T> { ... }`.'
+  - es: 'En `add`: `if self.total_weight() + item.weight() > self.max_weight { return Err(item); }`.'
+    en: 'In `add`: `if self.total_weight() + item.weight() > self.max_weight { return Err(item); }`.'
+  - es: '`find`: `self.items.iter().find(|i| i.name() == name)`. `names`: colecciona `i.name()` en un `Vec<&str>` y llama a `sort()`.'
+    en: '`find`: `self.items.iter().find(|i| i.name() == name)`. `names`: collect `i.name()` into a `Vec<&str>` and call `sort()`.'

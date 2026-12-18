@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Las cargas de la torre implementan `Weigh`. Escribe tres funciones genéricas: `total_weight(items)` suma el peso de todos los elementos de un slice; `heaviest(items)` da `Some(&el más pesado)` (el primero si hay empate) o `None`; y `heavier(a, b)` dice si `a` pesa más que `b`, aunque sean de tipos distintos.'
+  en: 'The tower''s loads implement `Weigh`. Write three generic functions: `total_weight(items)` adds up the weight of every element in a slice; `heaviest(items)` gives `Some(&the heaviest)` (the first on a tie) or `None`; and `heavier(a, b)` says whether `a` weighs more than `b`, even if they have different types.'
+goals:
+  totals_chests:
+    es: '`total_weight(&[Chest { kg: 3 }, Chest { kg: 9 }])` da 12'
+    en: '`total_weight(&[Chest { kg: 3 }, Chest { kg: 9 }])` gives 12'
+  totals_barrels:
+    es: '`total_weight(&[Barrel { liters: 10 }])` da 15 (un barril pesa sus litros + 5)'
+    en: '`total_weight(&[Barrel { liters: 10 }])` gives 15 (a barrel weighs its liters + 5)'
+  finds_heaviest:
+    es: '`heaviest(&[Chest { kg: 3 }, Chest { kg: 9 }, Chest { kg: 9 }])` da el primer cofre de 9'
+    en: '`heaviest(&[Chest { kg: 3 }, Chest { kg: 9 }, Chest { kg: 9 }])` gives the first 9 kg chest'
+  heaviest_of_none:
+    es: '`heaviest` de un slice vacío da `None`'
+    en: '`heaviest` of an empty slice gives `None`'
+  compares_mixed:
+    es: '`heavier(&Chest { kg: 10 }, &Barrel { liters: 4 })` es `true` y al revés es `false`'
+    en: '`heavier(&Chest { kg: 10 }, &Barrel { liters: 4 })` is `true` and the other way round is `false`'
+hints:
+  - es: '`pub fn total_weight<T: Weigh>(items: &[T]) -> u32`: `items.iter().map(|i| i.weight()).sum()`.'
+    en: '`pub fn total_weight<T: Weigh>(items: &[T]) -> u32`: `items.iter().map(|i| i.weight()).sum()`.'
+  - es: '`heaviest<T: Weigh>(items: &[T]) -> Option<&T>`: empieza con `items.first()?` y compara pesos con `>`.'
+    en: '`heaviest<T: Weigh>(items: &[T]) -> Option<&T>`: start with `items.first()?` and compare weights with `>`.'
+  - es: 'Para tipos distintos, `heavier(a: &impl Weigh, b: &impl Weigh) -> bool`.'
+    en: 'For different types, `heavier(a: &impl Weigh, b: &impl Weigh) -> bool`.'

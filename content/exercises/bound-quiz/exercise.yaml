@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué diferencia hay entre `fn pair(a: &impl Describe, b: &impl Describe)` y `fn pair<T: Describe>(a: &T, b: &T)`?'
+  en: 'What is the difference between `fn pair(a: &impl Describe, b: &impl Describe)` and `fn pair<T: Describe>(a: &T, b: &T)`?'
+options:
+  - es: 'Con `impl Describe`, `a` y `b` pueden ser de tipos distintos; con `T`, los dos tienen que ser del mismo tipo.'
+    en: 'With `impl Describe`, `a` and `b` can have different types; with `T`, both must have the same type.'
+  - es: 'Ninguna: son exactamente iguales en todos los casos.'
+    en: 'None: they are exactly the same in every case.'
+  - es: 'La segunda no compila: no se puede usar un trait como bound.'
+    en: 'The second does not compile: a trait cannot be used as a bound.'
+answer: 0
+explain:
+  es: 'Cada `impl Trait` es su propio genérico escondido. Un único `T` obliga a que todos sus usos sean el mismo tipo.'
+  en: 'Each `impl Trait` is its own hidden generic. A single `T` forces all of its uses to be the same type.'
+hints:
+  - es: '¿Cuántos genéricos hay en cada versión?'
+    en: 'How many generics are there in each version?'

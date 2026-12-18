@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué `fn first_word(s: &str) -> &str` compila sin escribir ningún lifetime?'
+  en: 'Why does `fn first_word(s: &str) -> &str` compile without writing any lifetime?'
+options:
+  - es: 'Porque solo hay una referencia de entrada, y el compilador le da su lifetime a la salida.'
+    en: 'Because there is only one input reference, and the compiler gives its lifetime to the output.'
+  - es: 'Porque los `&str` siempre son `''static`.'
+    en: 'Because `&str`s are always `''static`.'
+  - es: 'Porque las funciones que devuelven `&str` no necesitan lifetimes nunca.'
+    en: 'Because functions returning `&str` never need lifetimes.'
+answer: 0
+explain:
+  es: 'Es la segunda regla de elisión. Con dos referencias de entrada y sin `self`, como en `longest`, ya no se puede adivinar.'
+  en: 'It is the second elision rule. With two input references and no `self`, as in `longest`, it can no longer be guessed.'
+hints:
+  - es: 'Cuenta las referencias de entrada.'
+    en: 'Count the input references.'

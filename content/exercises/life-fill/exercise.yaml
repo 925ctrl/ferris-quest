@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: declara el lifetime y úsalo en la referencia que se devuelve. Debe imprimir `swamp`.'
+  en: 'Fill in the gaps: declare the lifetime and use it on the returned reference. It must print `swamp`.'
+code: |-
+  fn longest___(x: &'a str, y: &'a str) -> ___ str {
+      if x.len() >= y.len() { x } else { y }
+  }
+
+  fn main() {
+      let a = String::from("swamp");
+      let b = String::from("pond");
+      println!("{}", longest(&a, &b));
+  }
+answers: ["<'a>", "&'a"]
+hints:
+  - es: 'Se declara como un genérico, entre `<>`, justo después del nombre.'
+    en: 'It is declared like a generic, between `<>`, right after the name.'
+  - es: 'El tipo de retorno es una referencia con ese mismo lifetime.'
+    en: 'The return type is a reference with that same lifetime.'

@@ -1,0 +1,33 @@
+kind: code
+prompt:
+  es: 'Escribe `parse_riddle(line)`: la pregunta va hasta el `?` y la respuesta es lo que sigue, los dos prestados de `line` y sin espacios alrededor; si falta el `?` o algo queda vacío, `None`. Completa el método por defecto `accepts` del trait `Guardian` (igual a la respuesta, sin espacios alrededor y sin importar mayúsculas) e implementa el trait para `Sphinx` (usa el de por defecto), `Owl` (solo la respuesta exacta) y `Troll` (la respuesta aparece en cualquier parte, sin importar mayúsculas). Por último, `convinced(council, riddle, reply)` da los nombres de los guardianes que aceptan, en orden.'
+  en: 'Write `parse_riddle(line)`: the question goes up to the `?` and the answer is what follows, both borrowed from `line` and without the spaces around them; if the `?` is missing or anything is empty, `None`. Complete the default `accepts` method of the `Guardian` trait (equal to the answer, without the spaces around it and ignoring case) and implement the trait for `Sphinx` (uses the default), `Owl` (only the exact answer) and `Troll` (the answer appears anywhere, ignoring case). Finally, `convinced(council, riddle, reply)` gives the names of the guards who accept, in order.'
+goals:
+  parses_riddle:
+    es: '`"What has teeth but cannot bite? A comb"` da la pregunta `"What has teeth but cannot bite"` y la respuesta `"A comb"`'
+    en: '`"What has teeth but cannot bite? A comb"` gives the question `"What has teeth but cannot bite"` and the answer `"A comb"`'
+  borrows_from_line:
+    es: 'El `Riddle` presta de la línea original: sigue valiendo mientras viva la línea'
+    en: 'The `Riddle` borrows from the original line: it stays valid while the line lives'
+  rejects_bad_riddles:
+    es: 'Sin `?`, sin pregunta (`"? comb"`) o sin respuesta (`"Teeth?  "`) da `None`'
+    en: 'Without `?`, without a question (`"? comb"`) or without an answer (`"Teeth?  "`) gives `None`'
+  sphinx_default:
+    es: 'La `Sphinx` acepta `"  a COMB "` pero no `"a brush"`'
+    en: 'The `Sphinx` accepts `"  a COMB "` but not `"a brush"`'
+  owl_strict:
+    es: 'El `Owl` acepta `"A comb"` pero no `"a comb"` ni `" A comb"`'
+    en: 'The `Owl` accepts `"A comb"` but not `"a comb"` nor `" A comb"`'
+  troll_generous:
+    es: 'El `Troll` acepta `"I think it is a Comb!"` pero no `"a brush"`'
+    en: 'The `Troll` accepts `"I think it is a Comb!"` but not `"a brush"`'
+  council_votes:
+    es: '`convinced` con `[Owl, Sphinx, Troll]` y `"a comb"` da `["Sphinx", "Troll"]`'
+    en: '`convinced` with `[Owl, Sphinx, Troll]` and `"a comb"` gives `["Sphinx", "Troll"]`'
+hints:
+  - es: '`let (question, answer) = line.split_once(''?'')?;`, recorta los dos con `trim()` y devuelve `None` si alguno `is_empty()`.'
+    en: '`let (question, answer) = line.split_once(''?'')?;`, trim both with `trim()` and return `None` if either `is_empty()`.'
+  - es: 'Por defecto: `reply.trim().eq_ignore_ascii_case(riddle.answer)`. Troll: `reply.to_lowercase().contains(&riddle.answer.to_lowercase())`.'
+    en: 'Default: `reply.trim().eq_ignore_ascii_case(riddle.answer)`. Troll: `reply.to_lowercase().contains(&riddle.answer.to_lowercase())`.'
+  - es: '`convinced`: `council.iter().filter(|g| g.accepts(riddle, reply)).map(|g| g.name()).collect()`.'
+    en: '`convinced`: `council.iter().filter(|g| g.accepts(riddle, reply)).map(|g| g.name()).collect()`.'

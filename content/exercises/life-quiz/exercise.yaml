@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué dice la firma `fn longest<''a>(x: &''a str, y: &''a str) -> &''a str`?'
+  en: 'What does the signature `fn longest<''a>(x: &''a str, y: &''a str) -> &''a str` say?'
+options:
+  - es: 'Que el texto devuelto es válido mientras lo sean `x` e `y`.'
+    en: 'That the returned text is valid as long as `x` and `y` are.'
+  - es: 'Que `x` e `y` vivirán para siempre.'
+    en: 'That `x` and `y` will live forever.'
+  - es: 'Que la función alarga la vida de `x` e `y` hasta que se use el resultado.'
+    en: 'That the function extends the life of `x` and `y` until the result is used.'
+answer: 0
+explain:
+  es: 'Los lifetimes no cambian cuánto vive nada: describen la relación. El resultado puede venir de cualquiera de los dos, así que vale mientras vivan ambos.'
+  en: 'Lifetimes do not change how long anything lives: they describe the relationship. The result can come from either one, so it is valid while both live.'
+hints:
+  - es: 'Las anotaciones describen, no mandan.'
+    en: 'Annotations describe, they do not command.'

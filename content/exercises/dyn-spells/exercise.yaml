@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Implementa `Spell` para `Fireball` (nombre `"fireball"`, daño 30) y `Frost` (nombre `"frost"`, daño `power * 2`). Escribe `learn(word)`, que da `Some(Box<dyn Spell>)`: `"fire"` da un `Fireball` y `"ice"` un `Frost` de poder 10; cualquier otra palabra, `None`. Y escribe `total_damage(book)` y `strongest(book)`, que da el nombre del hechizo con más daño (el primero si hay empate) o `None` si el grimorio está vacío.'
+  en: 'Implement `Spell` for `Fireball` (name `"fireball"`, damage 30) and `Frost` (name `"frost"`, damage `power * 2`). Write `learn(word)`, which gives `Some(Box<dyn Spell>)`: `"fire"` gives a `Fireball` and `"ice"` a `Frost` with power 10; any other word, `None`. And write `total_damage(book)` and `strongest(book)`, which gives the name of the spell with the most damage (the first on a tie) or `None` if the spellbook is empty.'
+goals:
+  spells_work:
+    es: '`Fireball` hace 30 de daño y `Frost { power: 7 }` hace 14'
+    en: '`Fireball` deals 30 damage and `Frost { power: 7 }` deals 14'
+  learns_spells:
+    es: '`learn("fire")` da un hechizo llamado `"fireball"`, `learn("ice")` uno de 20 de daño y `learn("mud")` da `None`'
+    en: '`learn("fire")` gives a spell called `"fireball"`, `learn("ice")` one with 20 damage and `learn("mud")` gives `None`'
+  totals_mixed_book:
+    es: 'Un grimorio con `Fireball`, `Frost { power: 5 }` y `Frost { power: 20 }` hace 80 de daño en total'
+    en: 'A spellbook with `Fireball`, `Frost { power: 5 }` and `Frost { power: 20 }` deals 80 damage in total'
+  finds_strongest:
+    es: 'En ese grimorio, `strongest` da `Some("frost")`; con un `Fireball` y un `Frost { power: 15 }` da `Some("fireball")`'
+    en: 'In that spellbook, `strongest` gives `Some("frost")`; with a `Fireball` and a `Frost { power: 15 }` it gives `Some("fireball")`'
+  empty_book:
+    es: 'Un grimorio vacío hace 0 de daño y `strongest` da `None`'
+    en: 'An empty spellbook deals 0 damage and `strongest` gives `None`'
+hints:
+  - es: '`learn` con un `match word { "fire" => Some(Box::new(Fireball)), ... }`.'
+    en: '`learn` with a `match word { "fire" => Some(Box::new(Fireball)), ... }`.'
+  - es: '`total_damage(book: &[Box<dyn Spell>]) -> u32`: `book.iter().map(|s| s.damage()).sum()`.'
+    en: '`total_damage(book: &[Box<dyn Spell>]) -> u32`: `book.iter().map(|s| s.damage()).sum()`.'
+  - es: 'En `strongest`, guarda el mejor con `let mut best = book.first()?;`, compara con `>` y termina con `Some(best.name())`.'
+    en: 'In `strongest`, keep the best one with `let mut best = book.first()?;`, compare with `>` and finish with `Some(best.name())`.'

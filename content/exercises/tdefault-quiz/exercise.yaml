@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un trait tiene `fn name(&self) -> String;` y `fn sound(&self) -> String { String::from("...") }`. ¿Qué tiene que escribir un tipo que lo implemente?'
+  en: 'A trait has `fn name(&self) -> String;` and `fn sound(&self) -> String { String::from("...") }`. What must a type that implements it write?'
+options:
+  - es: 'Solo `name`. `sound` es opcional: si no lo escribe, usa el de por defecto.'
+    en: 'Only `name`. `sound` is optional: if it does not write it, it uses the default one.'
+  - es: 'Los dos métodos, siempre.'
+    en: 'Both methods, always.'
+  - es: 'Solo `sound`, porque ya tiene cuerpo.'
+    en: 'Only `sound`, because it already has a body.'
+answer: 0
+explain:
+  es: 'Los métodos sin cuerpo son obligatorios. Los que tienen cuerpo se heredan, y se pueden sobrescribir.'
+  en: 'Methods without a body are required. Those with a body are inherited, and can be overridden.'
+hints:
+  - es: '¿Cuál de los dos no tiene código?'
+    en: 'Which of the two has no code?'

@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe los métodos de `Stack<T>`, una pila donde lo último que entra es lo primero que sale: `new()` crea una vacía; `push(item)` añade arriba; `pop()` quita y da lo de arriba (`None` si está vacía); `peek()` da una referencia a lo de arriba sin quitarlo; `len()` y `is_empty()`.'
+  en: 'Write the methods of `Stack<T>`, a stack where the last thing in is the first thing out: `new()` creates an empty one; `push(item)` adds on top; `pop()` removes and gives the top item (`None` if it is empty); `peek()` gives a reference to the top item without removing it; `len()` and `is_empty()`.'
+goals:
+  starts_empty:
+    es: '`Stack::<u32>::new()` tiene `len()` 0 e `is_empty()` es `true`'
+    en: '`Stack::<u32>::new()` has `len()` 0 and `is_empty()` is `true`'
+  last_in_first_out:
+    es: 'Tras `push(1)`, `push(2)`, `push(3)`, `pop()` da 3, luego 2, luego 1, luego `None`'
+    en: 'After `push(1)`, `push(2)`, `push(3)`, `pop()` gives 3, then 2, then 1, then `None`'
+  peeks_without_removing:
+    es: '`peek()` da `Some(&"top")` y `len()` sigue igual'
+    en: '`peek()` gives `Some(&"top")` and `len()` stays the same'
+  works_with_strings:
+    es: 'Funciona con `String`: `pop()` devuelve el `String` guardado'
+    en: 'It works with `String`: `pop()` gives back the stored `String`'
+hints:
+  - es: 'Guarda los elementos en el campo `items: Vec<T>`: `Vec` ya tiene `push`, `pop` y `last`.'
+    en: 'Keep the elements in the `items: Vec<T>` field: `Vec` already has `push`, `pop` and `last`.'
+  - es: 'Todos los métodos van en un `impl<T> Stack<T> { ... }`.'
+    en: 'All methods go in one `impl<T> Stack<T> { ... }`.'

@@ -1,0 +1,20 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: primero el trait `Greet`, después el struct `Frog`, después el `impl` del trait para `Frog` y al final `main`. Debe imprimir `Croac!`.'
+  en: 'Put the lines in order: first the `Greet` trait, then the `Frog` struct, then the `impl` of the trait for `Frog` and finally `main`. It must print `Croac!`.'
+lines:
+  - 'trait Greet {'
+  - '    fn greet(&self) -> String;'
+  - '}'
+  - 'struct Frog;'
+  - 'impl Greet for Frog {'
+  - '    fn greet(&self) -> String {'
+  - '        String::from("Croac!")'
+  - '    }'
+  - '}'
+  - 'fn main() {'
+  - '    println!("{}", Frog.greet());'
+  - '}'
+hints:
+  - es: 'En el trait, el método termina en `;`. En el `impl`, el mismo método lleva cuerpo entre llaves.'
+    en: 'In the trait, the method ends in `;`. In the `impl`, the same method has a body between braces.'

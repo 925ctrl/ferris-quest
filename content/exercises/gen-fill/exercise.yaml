@@ -1,0 +1,22 @@
+kind: fill
+prompt:
+  es: 'Completa el hueco: declara el genérico `T` con la condición de que se pueda comparar con `>`. Debe imprimir `50 t`.'
+  en: 'Fill in the gap: declare the generic `T` with the condition that it can be compared with `>`. It must print `50 t`.'
+code: |-
+  fn largest<___>(list: &[T]) -> &T {
+      let mut largest = &list[0];
+      for item in list {
+          if item > largest {
+              largest = item;
+          }
+      }
+      largest
+  }
+
+  fn main() {
+      println!("{} {}", largest(&[34, 50, 25]), largest(&['t', 'o', 'r']));
+  }
+answers: ['T: PartialOrd']
+hints:
+  - es: 'El nombre del genérico, dos puntos y el trait de comparar con `<` y `>`.'
+    en: 'The generic''s name, a colon and the trait for comparing with `<` and `>`.'
