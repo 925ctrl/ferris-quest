@@ -1,0 +1,33 @@
+kind: fill
+prompt:
+  es: 'Completa `split_halves`: la comprobación que hace segura la función, el puntero mutable al primer elemento y la función que crea un `&mut [T]` desde un puntero. Debe imprimir `[9, 2, 3, 4]`.'
+  en: 'Complete `split_halves`: the check that makes the function safe, the mutable pointer to the first element and the function that creates a `&mut [T]` from a pointer. It must print `[9, 2, 3, 4]`.'
+code: |-
+  use std::slice;
+
+  fn split_halves(values: &mut [u32], mid: usize) -> (&mut [u32], &mut [u32]) {
+      let len = values.len();
+      ___!(mid <= len);
+      let ptr = values.___();
+      // SAFETY: `mid <= len`, so both ranges are inside `values` and do not overlap.
+      unsafe {
+          (
+              slice::___(ptr, mid),
+              slice::from_raw_parts_mut(ptr.add(mid), len - mid),
+          )
+      }
+  }
+
+  fn main() {
+      let mut row = [1, 2, 3, 4];
+      let (left, right) = split_halves(&mut row, 1);
+      left[0] = 9;
+      assert_eq!(right.len(), 3);
+      println!("{row:?}");
+  }
+answers: ['assert', 'as_mut_ptr', 'from_raw_parts_mut']
+hints:
+  - es: 'La comprobación es un `assert!`; el puntero se obtiene con `as_mut_ptr()`.'
+    en: 'The check is an `assert!`; the pointer comes from `as_mut_ptr()`.'
+  - es: 'La función que crea el slice es la misma que se usa en la línea siguiente.'
+    en: 'The function that creates the slice is the same one used on the next line.'

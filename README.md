@@ -33,6 +33,7 @@ Independent project, not affiliated with the Rust Project or the Rust Foundation
 
 Blocks without `fn main` are compiled as a library. Warnings are errors.
 Code that uses `tokio::` (lesson blocks, fill-in and ordering exercises) is built with Cargo in a cached project that depends on tokio, so the first run needs network access; code exercises must use only `std`.
+Code that defines a procedural macro (`#[proc_macro]`, `#[proc_macro_derive]`, `#[proc_macro_attribute]`) is built as a `proc-macro` crate, and must show its use in doc examples, which are run against it.
 Exercises are checked exactly as the browser runs them in the Rust Playground: `starter|solution + tests` as a library with `--test`.
 
 CI runs verify, unit tests, type-check and build; it deploys to Cloudflare Pages only when all pass.

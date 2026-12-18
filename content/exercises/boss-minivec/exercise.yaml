@@ -1,0 +1,32 @@
+kind: code
+prompt:
+  es: 'Termina `MiniVec<T>`, un `Vec` hecho a mano con memoria cruda. `new` y `grow` (que pide más memoria con `std::alloc`) ya están escritos. Escribe `push` (crece si `len == cap` y escribe el valor tras el último), `pop` (saca el último y te da su propiedad), `get(i)` (`None` fuera de rango), `as_slice` y el `Drop`, que tiene que soltar los elementos que quedan **y** devolver la memoria. Invariante: los primeros `len` huecos están inicializados, y `len <= cap`.'
+  en: 'Finish `MiniVec<T>`, a hand-made `Vec` over raw memory. `new` and `grow` (which asks for more memory with `std::alloc`) are already written. Write `push` (grows if `len == cap` and writes the value after the last one), `pop` (takes out the last one and gives you ownership), `get(i)` (`None` out of range), `as_slice` and the `Drop`, which must drop the remaining elements **and** give the memory back. Invariant: the first `len` slots are initialized, and `len <= cap`.'
+goals:
+  pushes_and_gets:
+    es: 'Tras `push` de 10, 20 y 30, `len` es 3, `get(1)` da `Some(&20)` y `get(3)` da `None`'
+    en: 'After pushing 10, 20 and 30, `len` is 3, `get(1)` gives `Some(&20)` and `get(3)` gives `None`'
+  grows_capacity:
+    es: '1000 `push` hacen crecer la capacidad y conservan todos los valores en orden'
+    en: '1000 pushes make the capacity grow and keep every value in order'
+  pops_owned_values:
+    es: '`pop` devuelve los `String` del último al primero y luego `None`'
+    en: '`pop` returns the `String`s from last to first and then `None`'
+  views_as_slice:
+    es: '`as_slice` da `[1, 2, 3]`, y `[]` en un `MiniVec` vacío'
+    en: '`as_slice` gives `[1, 2, 3]`, and `[]` on an empty `MiniVec`'
+  drop_releases_elements:
+    es: 'Al soltar el `MiniVec`, sus elementos se sueltan (lo comprueba un `Rc`)'
+    en: 'When the `MiniVec` is dropped, its elements are dropped (an `Rc` checks it)'
+  pop_then_drop_once:
+    es: 'Un elemento sacado con `pop` no se suelta otra vez al soltar el `MiniVec`'
+    en: 'An element taken out with `pop` is not dropped again when the `MiniVec` is dropped'
+hints:
+  - es: '`push`: `if self.len == self.cap { self.grow(); }`, luego `unsafe { self.ptr.as_ptr().add(self.len).write(value) }` y `self.len += 1`. `write` no suelta lo que había antes, que es justo lo que quieres en memoria sin inicializar.'
+    en: '`push`: `if self.len == self.cap { self.grow(); }`, then `unsafe { self.ptr.as_ptr().add(self.len).write(value) }` and `self.len += 1`. `write` does not drop what was there before, which is exactly what you want in uninitialized memory.'
+  - es: '`pop`: si `len > 0`, resta uno y devuelve `Some(unsafe { self.ptr.as_ptr().add(self.len).read() })`. `read` mueve el valor fuera; como `len` ya no lo cuenta, nadie lo soltará dos veces.'
+    en: '`pop`: if `len > 0`, subtract one and return `Some(unsafe { self.ptr.as_ptr().add(self.len).read() })`. `read` moves the value out; since `len` no longer counts it, nobody will drop it twice.'
+  - es: '`as_slice`: `unsafe { slice::from_raw_parts(self.ptr.as_ptr(), self.len) }` (con `len` 0 y el puntero `dangling` también es válido). `get` puede usar `self.as_slice().get(index)`.'
+    en: '`as_slice`: `unsafe { slice::from_raw_parts(self.ptr.as_ptr(), self.len) }` (with `len` 0 and the `dangling` pointer it is valid too). `get` can use `self.as_slice().get(index)`.'
+  - es: '`Drop`: `while self.pop().is_some() {}` suelta los elementos; después, si `cap > 0`, `alloc::dealloc(self.ptr.as_ptr().cast(), Layout::array::<T>(self.cap).unwrap())`.'
+    en: '`Drop`: `while self.pop().is_some() {}` drops the elements; then, if `cap > 0`, `alloc::dealloc(self.ptr.as_ptr().cast(), Layout::array::<T>(self.cap).unwrap())`.'

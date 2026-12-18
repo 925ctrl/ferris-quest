@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe wrappers seguros sobre tres funciones de libc, ya declaradas. `c_len(text)` da la longitud de un `&CStr` con `strlen`. `parse_int(text)` convierte un `&str` en número con `atoi`; da `None` si el texto tiene un byte 0 en medio (no se puede pasar a C). `c_compare(a, b)` compara dos `&str` con `strcmp` y da un `Ordering` (`strcmp` devuelve un número negativo, cero o positivo); da `None` si alguno tiene un 0 en medio.'
+  en: 'Write safe wrappers over three libc functions, already declared. `c_len(text)` gives the length of a `&CStr` with `strlen`. `parse_int(text)` turns a `&str` into a number with `atoi`; it gives `None` if the text has a 0 byte in the middle (it cannot be passed to C). `c_compare(a, b)` compares two `&str` with `strcmp` and gives an `Ordering` (`strcmp` returns a negative, zero or positive number); it gives `None` if either has a 0 in the middle.'
+goals:
+  measures_c_strings:
+    es: '`c_len(c"dragón")` da 7 (bytes, no letras) y `c_len(c"")` da 0'
+    en: '`c_len(c"dragón")` gives 7 (bytes, not letters) and `c_len(c"")` gives 0'
+  parses_numbers:
+    es: '`parse_int("42")` da `Some(42)` y `parse_int("-7 monedas")` da `Some(-7)`'
+    en: '`parse_int("42")` gives `Some(42)` and `parse_int("-7 coins")` gives `Some(-7)`'
+  rejects_interior_nul:
+    es: '`parse_int("4\0 2")` da `None`'
+    en: '`parse_int("4\0 2")` gives `None`'
+  compares_texts:
+    es: '`c_compare` da `Less`, `Equal` y `Greater` como corresponde, y `None` con un 0 en medio'
+    en: '`c_compare` gives `Less`, `Equal` and `Greater` as it should, and `None` with a 0 in the middle'
+hints:
+  - es: '`c_len`: `unsafe { strlen(text.as_ptr()) }`; un `&CStr` siempre es válido.'
+    en: '`c_len`: `unsafe { strlen(text.as_ptr()) }`; a `&CStr` is always valid.'
+  - es: '`parse_int`: `let text = CString::new(text).ok()?;` y luego `Some(unsafe { atoi(text.as_ptr()) })`.'
+    en: '`parse_int`: `let text = CString::new(text).ok()?;` and then `Some(unsafe { atoi(text.as_ptr()) })`.'
+  - es: '`c_compare`: crea los dos `CString`, llama a `strcmp` y convierte el resultado con `result.cmp(&0)`.'
+    en: '`c_compare`: create both `CString`s, call `strcmp` and convert the result with `result.cmp(&0)`.'

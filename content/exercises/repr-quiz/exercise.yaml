@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué un struct que se pasa a una función de C necesita `#[repr(C)]`?'
+  en: 'Why does a struct passed to a C function need `#[repr(C)]`?'
+options:
+  - es: 'Porque sin él Rust puede reordenar los campos, y C los espera en el orden en que se declaran.'
+    en: 'Because without it Rust may reorder the fields, and C expects them in the order they are declared.'
+  - es: 'Porque sin él el struct no puede tener campos públicos.'
+    en: 'Because without it the struct cannot have public fields.'
+  - es: 'Porque `#[repr(C)]` hace que el struct se copie en vez de moverse.'
+    en: 'Because `#[repr(C)]` makes the struct be copied instead of moved.'
+answer: 0
+explain:
+  es: 'La representación por defecto de Rust no está definida: el compilador elige el orden de los campos. `#[repr(C)]` fija la de C.'
+  en: 'Rust''s default representation is not defined: the compiler picks the field order. `#[repr(C)]` pins C''s.'
+hints:
+  - es: 'Piensa en cómo coloca Rust los campos en memoria.'
+    en: 'Think about how Rust lays out fields in memory.'

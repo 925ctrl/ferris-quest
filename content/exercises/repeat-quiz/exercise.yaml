@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una macro tiene la regla `( $( $x:expr ),+ ) => { ... }`. ¿Qué invocación **no** compila?'
+  en: 'A macro has the rule `( $( $x:expr ),+ ) => { ... }`. Which invocation does **not** compile?'
+options:
+  - es: '`m!()`, porque `+` exige al menos una expresión.'
+    en: '`m!()`, because `+` requires at least one expression.'
+  - es: '`m!(1)`, porque hacen falta al menos dos.'
+    en: '`m!(1)`, because at least two are needed.'
+  - es: '`m!(1, 2, 3)`, porque solo se acepta una.'
+    en: '`m!(1, 2, 3)`, because only one is accepted.'
+answer: 0
+explain:
+  es: '`+` significa "una o más". Para aceptar también cero habría que usar `*`, y para una opcional, `?`.'
+  en: '`+` means "one or more". To also accept zero you would use `*`, and for an optional one, `?`.'
+hints:
+  - es: 'Repasa la tabla de repetidores: `*`, `+` y `?`.'
+    en: 'Look again at the table of repeaters: `*`, `+` and `?`.'

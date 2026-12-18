@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Una macro expande a `{ let x = 1; $e + x }`. En `main` haces `let x = 100;` y luego `m!(x)`. ¿Qué da?'
+  en: 'A macro expands to `{ let x = 1; $e + x }`. In `main` you write `let x = 100;` and then `m!(x)`. What does it give?'
+options:
+  - es: '101: el `x` que pasas es el de `main` y el `x` de la macro es otro distinto.'
+    en: '101: the `x` you pass is the one from `main` and the macro''s `x` is a different one.'
+  - es: '2: la macro tapa tu `x` con el suyo.'
+    en: '2: the macro shadows your `x` with its own.'
+  - es: '200: la macro usa tu `x` en los dos sitios.'
+    en: '200: the macro uses your `x` in both places.'
+answer: 0
+explain:
+  es: 'Las macros son higiénicas: sus variables locales no se mezclan con las de quien la llama, aunque se llamen igual.'
+  en: 'Macros are hygienic: their local variables do not mix with the caller''s, even if they share a name.'
+hints:
+  - es: 'Recuerda el ejemplo de `add_bonus!`.'
+    en: 'Remember the `add_bonus!` example.'

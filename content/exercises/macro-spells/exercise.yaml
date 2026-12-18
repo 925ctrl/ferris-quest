@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe dos macros del libro de hechizos. `square!(x)` da `x * x` evaluando `x` **una sola vez**. `max!` acepta uno o dos argumentos: con uno lo devuelve tal cual, con dos devuelve el mayor (cada uno evaluado una vez).'
+  en: 'Write two macros from the spellbook. `square!(x)` gives `x * x` evaluating `x` **only once**. `max!` accepts one or two arguments: with one it returns it as is, with two it returns the larger one (each evaluated once).'
+goals:
+  squares_numbers:
+    es: '`square!(4)` da 16 y `square!(-3)` da 9'
+    en: '`square!(4)` gives 16 and `square!(-3)` gives 9'
+  squares_whole_expression:
+    es: '`square!(1 + 2)` da 9, no 5'
+    en: '`square!(1 + 2)` gives 9, not 5'
+  evaluates_once:
+    es: '`square!` evalúa su argumento una sola vez'
+    en: '`square!` evaluates its argument only once'
+  max_one_or_two:
+    es: '`max!(7)` da 7, `max!(2, 9)` da 9 y `max!(9, 2)` da 9'
+    en: '`max!(7)` gives 7, `max!(2, 9)` gives 9 and `max!(9, 2)` gives 9'
+  max_evaluates_once:
+    es: '`max!` evalúa cada argumento una sola vez'
+    en: '`max!` evaluates each argument only once'
+hints:
+  - es: 'Usa dobles llaves para crear un bloque: `($x:expr) => {{ let value = $x; value * value }};`.'
+    en: 'Use double braces to create a block: `($x:expr) => {{ let value = $x; value * value }};`.'
+  - es: '`max!` necesita dos reglas: `($a:expr) => { $a };` y `($a:expr, $b:expr) => {{ ... }};`.'
+    en: '`max!` needs two rules: `($a:expr) => { $a };` and `($a:expr, $b:expr) => {{ ... }};`.'
+  - es: 'En la regla de dos: `let a = $a; let b = $b; if a > b { a } else { b }`.'
+    en: 'In the two-argument rule: `let a = $a; let b = $b; if a > b { a } else { b }`.'

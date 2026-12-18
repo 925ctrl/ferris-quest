@@ -8,7 +8,9 @@
 //     ordering exercise, once solved, compiles and runs;
 //   - every lesson exists in both languages with the same structure;
 //   - every lesson sits in a zone folder from content/zones.yaml, with at most one boss per zone.
-//   - code that uses `tokio::` is built with Cargo against the tokio crate instead of bare rustc.
+//   - code that uses `tokio::` is built with Cargo against the tokio crate instead of bare rustc;
+//   - code that defines a procedural macro is built as a proc-macro crate, and its doc examples
+//     (which use the macro) must exist and pass.
 // Usage: node scripts/verify-content.ts
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile, access } from 'node:fs/promises';
@@ -226,9 +228,51 @@ function codeJobs(id: string, files: { starter: string; solution: string; tests:
 
 type Mode = NonNullable<ReturnType<typeof rustMode>>;
 
-/** Lesson blocks and fill/order exercises: plain rustc, or Cargo + tokio when the code uses tokio. */
+/** Lesson blocks and fill/order exercises: plain rustc, Cargo + tokio when the code uses tokio,
+ *  or a proc-macro crate when the code defines a procedural macro. */
 function snippetJob(label: string, code: string, mode: Mode): Job {
+  if (PROC_MACRO.test(code)) return procMacroJob(label, code, mode);
   return /\btokio::/.test(code) ? tokioJob(label, code, mode) : rustJob(label, code, mode);
+}
+
+// ---------- proc macros ----------
+// A procedural macro lives in its own crate of type proc-macro and cannot be used in that same
+// crate, so a snippet that defines one shows its use in doc examples (as real macro crates do).
+// It is compiled as a proc-macro crate and rustdoc runs those examples against it.
+
+const PROC_MACRO = /#\[proc_macro(?:_derive|_attribute)?\b/;
+
+function procMacroJob(label: string, code: string, mode: Mode): Job {
+  return {
+    label,
+    task: () =>
+      inTemp(async (dir) => {
+        if (mode.mode !== 'run') return 'proc-macro snippets support only plain ```rust fences';
+        if (!DOC_EXAMPLE.test(code)) return 'a proc-macro snippet must show its use in a doc example';
+        const crate = /^\s*\/\/[/!]\s*(?:#\s+)?use (\w+)::/m.exec(code)?.[1] ?? 'lesson';
+        const file = join(dir, `${crate}.rs`);
+        const out = join(dir, 'out');
+        await writeFile(file, code);
+        const common = ['--edition', EDITION, '--crate-type', 'proc-macro', '--crate-name', crate, '--extern', 'proc_macro'];
+        try {
+          await run('rustc', [...common, '-D', 'warnings', '--out-dir', out, file], { cwd: dir });
+        } catch (e) {
+          return `does not compile:\n${String((e as { stderr?: string }).stderr ?? e)}`;
+        }
+        const lib = (await readdir(out)).find((f) => f.startsWith(`lib${crate}.`) || f.startsWith(`${crate}.`));
+        if (!lib) return 'proc-macro build produced no library';
+        try {
+          await run('rustdoc', [...common, '--test', '-L', out, '--extern', `${crate}=${join(out, lib)}`, file], {
+            cwd: dir,
+            timeout: RUN_TIMEOUT_MS * 3,
+          });
+          return null;
+        } catch (e) {
+          const err = e as { stdout?: string; stderr?: string };
+          return `doc examples fail:\n${err.stdout ?? ''}${err.stderr ?? String(e)}`;
+        }
+      }),
+  };
 }
 
 const TOKIO_PROJECT = join(tmpdir(), 'ferris-quest-tokio');

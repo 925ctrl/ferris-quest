@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'Completa la macro `commands!`, que recibe `enum Nombre { Variante = "palabra", ... }` (al menos una variante, coma final opcional) y genera el enum (ya está hecho) y un `impl` con: `ALL`, una constante con todas las variantes en orden; `word(self)`, que da la palabra de cada variante; y `parse(text)`, que da la variante cuya palabra coincide con `text`, sin distinguir mayúsculas de minúsculas e ignorando los espacios de los lados, o `None`.'
+  en: 'Complete the `commands!` macro, which receives `enum Name { Variant = "word", ... }` (at least one variant, optional trailing comma) and generates the enum (already done) and an `impl` with: `ALL`, a constant with every variant in order; `word(self)`, which gives the word of each variant; and `parse(text)`, which gives the variant whose word matches `text`, ignoring case and the spaces on both sides, or `None`.'
+goals:
+  lists_all_in_order:
+    es: '`Spell::ALL` es `[Light, Open, Shield]`'
+    en: '`Spell::ALL` is `[Light, Open, Shield]`'
+  gives_words:
+    es: '`Spell::Open.word()` da `"aperio"`'
+    en: '`Spell::Open.word()` gives `"aperio"`'
+  parses_words:
+    es: '`Spell::parse("protego")` da `Some(Shield)` y `Spell::parse("abracadabra")` da `None`'
+    en: '`Spell::parse("protego")` gives `Some(Shield)` and `Spell::parse("abracadabra")` gives `None`'
+  parse_ignores_case_and_spaces:
+    es: '`Spell::parse("  LuMeN ")` da `Some(Light)`'
+    en: '`Spell::parse("  LuMeN ")` gives `Some(Light)`'
+  round_trips_every_command:
+    es: 'Para cada comando de `ALL`, `parse(word())` lo devuelve'
+    en: 'For every command in `ALL`, `parse(word())` gives it back'
+  works_for_any_enum:
+    es: 'Funciona con otro enum, con coma final: `Move::parse("s")` da `Some(South)`'
+    en: 'It works with another enum, with a trailing comma: `Move::parse("s")` gives `Some(South)`'
+hints:
+  - es: '`ALL`: `pub const ALL: &''static [$name] = &[$($name::$variant),+];`.'
+    en: '`ALL`: `pub const ALL: &''static [$name] = &[$($name::$variant),+];`.'
+  - es: '`word`: un `match self { $($name::$variant => $word),+ }`.'
+    en: '`word`: a `match self { $($name::$variant => $word),+ }`.'
+  - es: '`parse`: `let text = text.trim();` y luego, repetido por cada variante, `if text.eq_ignore_ascii_case($word) { return Some($name::$variant); }`. Al final, `None`.'
+    en: '`parse`: `let text = text.trim();` and then, repeated for each variant, `if text.eq_ignore_ascii_case($word) { return Some($name::$variant); }`. At the end, `None`.'

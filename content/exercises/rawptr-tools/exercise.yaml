@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Tres herramientas con punteros crudos. `swap_raw(a, b)` intercambia los valores a los que apuntan `a` y `b`. `sum_raw(ptr, len)` suma los `len` números seguidos que empiezan en `ptr`. `first_or_zero(ptr)` da el número al que apunta `ptr`, o 0 si es nulo. Las tres son `unsafe fn`: quien las llama promete que los punteros son válidos (en la tercera, válido o nulo).'
+  en: 'Three tools with raw pointers. `swap_raw(a, b)` swaps the values `a` and `b` point to. `sum_raw(ptr, len)` adds up the `len` consecutive numbers starting at `ptr`. `first_or_zero(ptr)` gives the number `ptr` points to, or 0 if it is null. All three are `unsafe fn`: the caller promises the pointers are valid (in the third, valid or null).'
+goals:
+  swaps_values:
+    es: '`swap_raw` intercambia 1 y 2'
+    en: '`swap_raw` swaps 1 and 2'
+  swap_same_pointer:
+    es: '`swap_raw` con el mismo puntero dos veces deja el valor igual'
+    en: '`swap_raw` with the same pointer twice leaves the value unchanged'
+  sums_slice:
+    es: '`sum_raw` de `[3, 1, 4, 1, 5]` da 14, y con `len` 2 da 4'
+    en: '`sum_raw` of `[3, 1, 4, 1, 5]` gives 14, and with `len` 2 gives 4'
+  sums_nothing:
+    es: '`sum_raw` con `len` 0 da 0'
+    en: '`sum_raw` with `len` 0 gives 0'
+  reads_or_zero:
+    es: '`first_or_zero` da 7 con un puntero a 7 y 0 con `ptr::null()`'
+    en: '`first_or_zero` gives 7 with a pointer to 7 and 0 with `ptr::null()`'
+hints:
+  - es: '`swap_raw`: guarda `let tmp = *a;`, luego `*a = *b;` y `*b = tmp;`, todo dentro de `unsafe { ... }`.'
+    en: '`swap_raw`: store `let tmp = *a;`, then `*a = *b;` and `*b = tmp;`, all inside `unsafe { ... }`.'
+  - es: '`sum_raw`: recorre `0..len` y suma `*ptr.add(i)`.'
+    en: '`sum_raw`: loop over `0..len` and add `*ptr.add(i)`.'
+  - es: '`first_or_zero`: `if ptr.is_null() { 0 } else { unsafe { *ptr } }`.'
+    en: '`first_or_zero`: `if ptr.is_null() { 0 } else { unsafe { *ptr } }`.'

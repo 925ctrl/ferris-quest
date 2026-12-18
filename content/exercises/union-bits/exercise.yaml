@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'La union `Bits` guarda un `f32` o un `u32` en los mismos 4 bytes. Con ella escribe `float_to_bits(f)`, que da los bits de un decimal como `u32`, y `bits_to_float(u)`, que hace lo contrario (las dos son seguras: cualquier patrón de 32 bits es un `f32` y un `u32` válido). Escribe también `next_ticket()`, que da números de turno 1, 2, 3... sin repetir nunca, aunque la llamen varios threads a la vez, y sin `static mut`.'
+  en: 'The `Bits` union stores an `f32` or a `u32` in the same 4 bytes. With it, write `float_to_bits(f)`, which gives the bits of a float as a `u32`, and `bits_to_float(u)`, which does the opposite (both are safe: any 32-bit pattern is a valid `f32` and a valid `u32`). Also write `next_ticket()`, which gives ticket numbers 1, 2, 3... never repeating, even when several threads call it at once, and with no `static mut`.'
+goals:
+  one_as_bits:
+    es: '`float_to_bits(1.0)` da `0x3F80_0000`'
+    en: '`float_to_bits(1.0)` gives `0x3F80_0000`'
+  matches_std:
+    es: '`float_to_bits` coincide con `f32::to_bits` para varios valores'
+    en: '`float_to_bits` matches `f32::to_bits` for several values'
+  round_trip:
+    es: '`bits_to_float(float_to_bits(x))` vuelve a dar `x`'
+    en: '`bits_to_float(float_to_bits(x))` gives `x` back'
+  tickets_never_repeat:
+    es: '400 turnos pedidos desde 4 threads son todos distintos y mayores que 0'
+    en: '400 tickets taken from 4 threads are all different and greater than 0'
+hints:
+  - es: '`float_to_bits`: `let bits = Bits { float: f };` y luego `unsafe { bits.int }`.'
+    en: '`float_to_bits`: `let bits = Bits { float: f };` and then `unsafe { bits.int }`.'
+  - es: '`bits_to_float` es igual, escribiendo `int` y leyendo `float`.'
+    en: '`bits_to_float` is the same, writing `int` and reading `float`.'
+  - es: '`next_ticket`: `static NEXT: AtomicU32 = AtomicU32::new(1);` y `NEXT.fetch_add(1, Ordering::Relaxed)`, que devuelve el valor de antes de sumar.'
+    en: '`next_ticket`: `static NEXT: AtomicU32 = AtomicU32::new(1);` and `NEXT.fetch_add(1, Ordering::Relaxed)`, which returns the value before adding.'

@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa la macro `triple`: la palabra que define macros declarativas y el fragmento que captura una expresión. Debe imprimir `21`.'
+  en: 'Complete the `triple` macro: the word that defines declarative macros and the fragment that captures an expression. It must print `21`.'
+code: |-
+  ___ triple {
+      ($x:___) => {{
+          let value = $x;
+          value * 3
+      }};
+  }
+
+  fn main() {
+      println!("{}", triple!(5 + 2));
+  }
+answers: ['macro_rules!', 'expr']
+hints:
+  - es: 'Las macros declarativas se definen con `macro_rules!`, y `expr` captura una expresión.'
+    en: 'Declarative macros are defined with `macro_rules!`, and `expr` captures an expression.'

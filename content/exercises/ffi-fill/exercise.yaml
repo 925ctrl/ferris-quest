@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa la declaración de `strlen` de C: el tipo de bloque, la ABI y el tipo de carácter de C. Debe imprimir `5`.'
+  en: 'Complete the declaration of C''s `strlen`: the kind of block, the ABI and the C character type. It must print `5`.'
+code: |-
+  use std::ffi::{CString, c_char};
+
+  ___ extern "___" {
+      fn strlen(s: *const ___) -> usize;
+  }
+
+  fn main() {
+      let word = CString::new("llave").unwrap();
+      // SAFETY: `word` is a valid nul-terminated string and outlives the call.
+      let len = unsafe { strlen(word.as_ptr()) };
+      println!("{len}");
+  }
+answers: ['unsafe', 'C', 'c_char']
+hints:
+  - es: 'En la edición 2024 los bloques de funciones externas se escriben `unsafe extern "C" { ... }`.'
+    en: 'In edition 2024, blocks of foreign functions are written `unsafe extern "C" { ... }`.'
+  - es: 'El tipo de carácter de C está en `std::ffi` y ya está importado.'
+    en: 'The C character type is in `std::ffi` and is already imported.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué de esto **sigue prohibido** dentro de un bloque `unsafe`?'
+  en: 'Which of these is **still forbidden** inside an `unsafe` block?'
+options:
+  - es: 'Desreferenciar un puntero crudo.'
+    en: 'Dereferencing a raw pointer.'
+  - es: 'Tener dos `&mut` al mismo valor a la vez.'
+    en: 'Having two `&mut` to the same value at the same time.'
+  - es: 'Llamar a una `unsafe fn`.'
+    en: 'Calling an `unsafe fn`.'
+answer: 1
+explain:
+  es: '`unsafe` solo desbloquea cinco superpoderes (punteros crudos, funciones `unsafe`, `static mut`, traits `unsafe` y campos de `union`). El borrow checker sigue comprobando las referencias.'
+  en: '`unsafe` only unlocks five superpowers (raw pointers, `unsafe` functions, `static mut`, `unsafe` traits and `union` fields). The borrow checker still checks references.'
+hints:
+  - es: 'Repasa la lista de los cinco superpoderes.'
+    en: 'Look again at the list of five superpowers.'
