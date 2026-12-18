@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe cinco funciones del cuaderno de bitácora, cada una con un adaptador nuevo: `pair_up(names, weights)` da `"<nombre>: <peso>"` por pareja (para en la lista más corta); `rises(depths)` cuenta cuántas veces un valor es mayor que el anterior; `until_deep(depths, limit)` da los valores del principio mientras sean menores que `limit`; `letters(words)` junta las letras de todas las palabras en un `String`, sin espacios ni signos; y `batch_totals(catches, size)` suma las capturas en grupos de `size` (el último puede ser más corto).'
+  en: 'Write five logbook functions, each with a new adapter: `pair_up(names, weights)` gives `"<name>: <weight>"` for each pair (stopping at the shorter list); `rises(depths)` counts how many times a value is greater than the previous one; `until_deep(depths, limit)` gives the values from the start while they are less than `limit`; `letters(words)` joins the letters of every word into a `String`, without spaces or signs; and `batch_totals(catches, size)` adds up the catches in groups of `size` (the last one may be shorter).'
+goals:
+  pairs_up:
+    es: '`pair_up(&["Ana", "Eva", "Leo"], &[3, 5])` da `["Ana: 3", "Eva: 5"]`'
+    en: '`pair_up(&["Ana", "Eva", "Leo"], &[3, 5])` gives `["Ana: 3", "Eva: 5"]`'
+  counts_rises:
+    es: '`rises(&[3, 5, 4, 8, 9])` da 3, y una lista de un elemento da 0'
+    en: '`rises(&[3, 5, 4, 8, 9])` gives 3, and a one-element list gives 0'
+  stops_when_deep:
+    es: '`until_deep(&[1, 2, 5, 3], 4)` da `[1, 2]`'
+    en: '`until_deep(&[1, 2, 5, 3], 4)` gives `[1, 2]`'
+  joins_letters:
+    es: '`letters(&["big fish!", "eel"])` da `"bigfisheel"`'
+    en: '`letters(&["big fish!", "eel"])` gives `"bigfisheel"`'
+  batches:
+    es: '`batch_totals(&[1, 2, 3, 4, 5], 2)` da `[3, 7, 5]`'
+    en: '`batch_totals(&[1, 2, 3, 4, 5], 2)` gives `[3, 7, 5]`'
+hints:
+  - es: '`names.iter().zip(weights.iter()).map(|(n, w)| format!("{n}: {w}")).collect()`.'
+    en: '`names.iter().zip(weights.iter()).map(|(n, w)| format!("{n}: {w}")).collect()`.'
+  - es: '`rises`: `depths.windows(2).filter(|w| w[1] > w[0]).count()`. `until_deep`: `take_while` y después `copied()`.'
+    en: '`rises`: `depths.windows(2).filter(|w| w[1] > w[0]).count()`. `until_deep`: `take_while` and then `copied()`.'
+  - es: '`letters`: `flat_map(|w| w.chars())`, `filter(|c| c.is_alphabetic())` y `collect()` en un `String`. `batch_totals`: `chunks(size).map(|c| c.iter().sum()).collect()`.'
+    en: '`letters`: `flat_map(|w| w.chars())`, `filter(|c| c.is_alphabetic())` and `collect()` into a `String`. `batch_totals`: `chunks(size).map(|c| c.iter().sum()).collect()`.'

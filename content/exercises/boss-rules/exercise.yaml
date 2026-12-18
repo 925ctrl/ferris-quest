@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe `Rules`, una lista de reglas con nombre guardadas como `Box<dyn Fn(u32) -> bool>`: `new()`, `add(name, rule)`, `broken(weight)` (nombres de las reglas que no se cumplen, en orden) y `passes(weight)`. Escribe también `at_most(limit)` y `at_least(limit)`, que devuelven closures, y `load(rules, cargo)`, que da `(aceptadas, rechazadas)` en orden.'
+  en: 'Write `Rules`, a list of named rules stored as `Box<dyn Fn(u32) -> bool>`: `new()`, `add(name, rule)`, `broken(weight)` (names of the rules that do not hold, in order) and `passes(weight)`. Also write `at_most(limit)` and `at_least(limit)`, which return closures, and `load(rules, cargo)`, which gives `(accepted, rejected)` in order.'
+goals:
+  no_rules_pass:
+    es: 'Sin reglas, cualquier peso pasa y no se rompe ninguna'
+    en: 'With no rules, any weight passes and none is broken'
+  makes_limits:
+    es: '`at_most(10)` acepta 10 y rechaza 11; `at_least(3)` acepta 3 y rechaza 2'
+    en: '`at_most(10)` accepts 10 and rejects 11; `at_least(3)` accepts 3 and rejects 2'
+  lists_broken_rules:
+    es: 'Con `"light"`, `"heavy"` y `"unlucky"` (no 13), el peso 13 rompe solo `"unlucky"`, y 1 rompe `"heavy"`'
+    en: 'With `"light"`, `"heavy"` and `"unlucky"` (not 13), weight 13 only breaks `"unlucky"`, and 1 breaks `"heavy"`'
+  captures_values:
+    es: 'Una regla que captura una variable con `move` funciona después de que la variable original cambie'
+    en: 'A rule that captures a variable with `move` still works after the original variable changes'
+  loads_cargo:
+    es: '`load` con `[5, 13, 1, 40, 8]` da `([5, 8], [13, 1, 40])`'
+    en: '`load` with `[5, 13, 1, 40, 8]` gives `([5, 8], [13, 1, 40])`'
+hints:
+  - es: '`pub struct Rules { rules: Vec<(String, Box<dyn Fn(u32) -> bool>)> }`. En `add`: `self.rules.push((name.to_string(), Box::new(rule)));`.'
+    en: '`pub struct Rules { rules: Vec<(String, Box<dyn Fn(u32) -> bool>)> }`. In `add`: `self.rules.push((name.to_string(), Box::new(rule)));`.'
+  - es: '`broken`: `self.rules.iter().filter(|(_, rule)| !rule(weight)).map(|(name, _)| name.clone()).collect()`. `passes`: `self.rules.iter().all(|(_, rule)| rule(weight))`.'
+    en: '`broken`: `self.rules.iter().filter(|(_, rule)| !rule(weight)).map(|(name, _)| name.clone()).collect()`. `passes`: `self.rules.iter().all(|(_, rule)| rule(weight))`.'
+  - es: '`at_most(limit: u32) -> impl Fn(u32) -> bool { move |w| w <= limit }`. `load`: `cargo.iter().partition(|&&w| rules.passes(w))`.'
+    en: '`at_most(limit: u32) -> impl Fn(u32) -> bool { move |w| w <= limit }`. `load`: `cargo.iter().partition(|&&w| rules.passes(w))`.'

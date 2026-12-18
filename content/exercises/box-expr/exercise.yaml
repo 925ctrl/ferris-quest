@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Completa la calculadora con forma de árbol. `Expr` puede ser un número, una suma, una multiplicación o un cambio de signo (`Neg`). Escribe `eval(e)`, que calcula el resultado; `show(e)`, que lo escribe con paréntesis en cada operación (`(1 + (2 * 3))`, y `Neg` como `-` delante: `-5`, `-(1 + 2)`); y `depth(e)`, la altura del árbol (un número tiene altura 1, y cada operación, 1 más que su lado más alto). Las funciones `num`, `add`, `mul` y `neg` ya construyen expresiones por ti.'
+  en: 'Complete the tree-shaped calculator. An `Expr` can be a number, a sum, a product or a sign change (`Neg`). Write `eval(e)`, which works out the result; `show(e)`, which writes it with parentheses around each operation (`(1 + (2 * 3))`, and `Neg` as a leading `-`: `-5`, `-(1 + 2)`); and `depth(e)`, the height of the tree (a number has height 1, and each operation, 1 more than its tallest side). The `num`, `add`, `mul` and `neg` functions already build expressions for you.'
+goals:
+  evaluates:
+    es: '`1 + 2 * 3` da 7 y `-(2 + 3) * 4` da -20'
+    en: '`1 + 2 * 3` gives 7 and `-(2 + 3) * 4` gives -20'
+  shows_with_parentheses:
+    es: '`show` de `1 + 2 * 3` da `"(1 + (2 * 3))"`'
+    en: '`show` of `1 + 2 * 3` gives `"(1 + (2 * 3))"`'
+  shows_negation:
+    es: '`show(neg(num(5)))` da `"-5"` y `show(neg(add(num(1), num(2))))` da `"-(1 + 2)"`'
+    en: '`show(neg(num(5)))` gives `"-5"` and `show(neg(add(num(1), num(2))))` gives `"-(1 + 2)"`'
+  measures_depth:
+    es: 'Un número tiene altura 1 y `1 + 2 * 3` tiene altura 3'
+    en: 'A number has height 1 and `1 + 2 * 3` has height 3'
+hints:
+  - es: 'Un `match e` en cada función, con un caso por variante. Llama a la misma función para cada lado: `Expr::Add(a, b) => eval(a) + eval(b)`.'
+    en: 'A `match e` in each function, with one arm per variant. Call the same function for each side: `Expr::Add(a, b) => eval(a) + eval(b)`.'
+  - es: 'En `show`: `Expr::Add(a, b) => format!("({} + {})", show(a), show(b))` y `Expr::Neg(x) => format!("-{}", show(x))`.'
+    en: 'In `show`: `Expr::Add(a, b) => format!("({} + {})", show(a), show(b))` and `Expr::Neg(x) => format!("-{}", show(x))`.'
+  - es: 'En `depth`: `Expr::Add(a, b) | Expr::Mul(a, b) => 1 + depth(a).max(depth(b))`.'
+    en: 'In `depth`: `Expr::Add(a, b) | Expr::Mul(a, b) => 1 + depth(a).max(depth(b))`.'

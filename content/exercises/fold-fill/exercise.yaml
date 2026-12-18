@@ -1,0 +1,17 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: suma las capturas con un acumulador, y sepáralas en las que se quedan y las que se devuelven al río. Debe imprimir `38 [12, 7, 15] [3, 1]`.'
+  en: 'Fill in the gaps: add up the catches with an accumulator, and split them into those you keep and those you release back into the river. It must print `38 [12, 7, 15] [3, 1]`.'
+code: |-
+  fn main() {
+      let catches = [3, 12, 7, 1, 15];
+      let total = catches.iter().___(0, |acc, x| acc + x);
+      let (keep, release): (Vec<u32>, Vec<u32>) = catches.iter().___(|&&c| c >= 5);
+      println!("{total} {keep:?} {release:?}");
+  }
+answers: ['fold', 'partition']
+hints:
+  - es: 'El primero recibe un valor inicial y una closure con el acumulador.'
+    en: 'The first one takes an initial value and a closure with the accumulator.'
+  - es: 'El segundo reparte en dos colecciones.'
+    en: 'The second one splits into two collections.'

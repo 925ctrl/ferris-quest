@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'La closure `|| message` devuelve un `String` capturado (lo mueve fuera). ¿Qué trait implementa?'
+  en: 'The closure `|| message` returns a captured `String` (moves it out). Which trait does it implement?'
+options:
+  - es: 'Solo `FnOnce`: después de llamarla ya no tiene el `String`.'
+    en: 'Only `FnOnce`: after calling it, it no longer has the `String`.'
+  - es: '`Fn`, porque no modifica nada.'
+    en: '`Fn`, because it modifies nothing.'
+  - es: '`FnMut`, porque es un `String`.'
+    en: '`FnMut`, because it is a `String`.'
+answer: 0
+explain:
+  es: 'Mover algo fuera lo consume. Una segunda llamada no tendría nada que devolver, así que solo se puede llamar una vez.'
+  en: 'Moving something out consumes it. A second call would have nothing to return, so it can only be called once.'
+hints:
+  - es: '¿Podrías llamarla dos veces?'
+    en: 'Could you call it twice?'

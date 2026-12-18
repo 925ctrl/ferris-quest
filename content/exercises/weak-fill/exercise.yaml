@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: crea una mirada que no sea dueña del lago, y comprueba si el lago sigue vivo antes y después de soltarlo. Debe imprimir `true false`.'
+  en: 'Fill in the gaps: create a glance that does not own the lake, and check whether the lake is still alive before and after letting it go. It must print `true false`.'
+code: |-
+  use std::rc::Rc;
+
+  fn main() {
+      let lake = Rc::new(String::from("Blue Lake"));
+      let glance = Rc::___(&lake);
+      let before = glance.___().is_some();
+      drop(lake);
+      let after = glance.upgrade().is_some();
+      println!("{before} {after}");
+  }
+answers: ['downgrade', 'upgrade']
+hints:
+  - es: 'De `Rc` a `Weak` se "baja"; de `Weak` a `Rc` se "sube".'
+    en: 'From `Rc` to `Weak` you go "down"; from `Weak` to `Rc` you go "up".'

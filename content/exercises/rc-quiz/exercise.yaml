@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué hace `Rc::clone(&map)`?'
+  en: 'What does `Rc::clone(&map)` do?'
+options:
+  - es: 'Suma 1 al contador de dueños y da otro puntero al mismo valor, sin copiarlo.'
+    en: 'It adds 1 to the owner count and gives another pointer to the same value, without copying it.'
+  - es: 'Hace una copia completa del mapa en el heap.'
+    en: 'It makes a full copy of the map on the heap.'
+  - es: 'Mueve el mapa a otra variable y deja `map` vacío.'
+    en: 'It moves the map into another variable and leaves `map` empty.'
+answer: 0
+explain:
+  es: 'Por eso es tan barato: solo cambia un número. El valor sigue siendo uno solo, compartido.'
+  en: 'That is why it is so cheap: it only changes a number. The value is still a single, shared one.'
+hints:
+  - es: 'Rc significa *reference counted*.'
+    en: 'Rc stands for *reference counted*.'

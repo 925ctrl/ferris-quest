@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Las canciones se comparten entre listas con `Rc<Song>`. Escribe los métodos de `Playlist`: `new(name)` crea una vacía; `add(song)` recibe un `&Rc<Song>` y guarda **otro dueño** de la misma canción (sin copiarla); `total_seconds()` suma la duración; y `titles()` da los títulos en orden. Escribe también `owners(song)`, que dice cuántos dueños tiene una canción.'
+  en: 'Songs are shared between playlists with `Rc<Song>`. Write the methods of `Playlist`: `new(name)` creates an empty one; `add(song)` takes a `&Rc<Song>` and stores **another owner** of the same song (without copying it); `total_seconds()` adds up the length; and `titles()` gives the titles in order. Also write `owners(song)`, which says how many owners a song has.'
+goals:
+  starts_empty:
+    es: 'Una lista nueva dura 0 segundos y no tiene títulos'
+    en: 'A new playlist lasts 0 seconds and has no titles'
+  adds_songs:
+    es: 'Con dos canciones de 180 y 200 segundos, dura 380 y los títulos van en orden'
+    en: 'With two songs of 180 and 200 seconds, it lasts 380 and the titles are in order'
+  shares_songs:
+    es: 'Una canción en dos listas tiene 3 dueños (la variable original y las dos listas)'
+    en: 'A song in two playlists has 3 owners (the original variable and both playlists)'
+  drop_releases_owner:
+    es: 'Al soltar una de las listas, la canción vuelve a tener 2 dueños'
+    en: 'When one of the playlists is dropped, the song is back to 2 owners'
+hints:
+  - es: 'Guarda las canciones en `songs: Vec<Rc<Song>>` y en `add` haz `self.songs.push(Rc::clone(song));`.'
+    en: 'Keep the songs in `songs: Vec<Rc<Song>>` and in `add` do `self.songs.push(Rc::clone(song));`.'
+  - es: '`owners` es `Rc::strong_count(song)`.'
+    en: '`owners` is `Rc::strong_count(song)`.'

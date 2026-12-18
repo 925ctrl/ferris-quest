@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué pasa si pides dos `borrow_mut()` a la vez sobre el mismo `RefCell`?'
+  en: 'What happens if you ask for two `borrow_mut()` at once on the same `RefCell`?'
+options:
+  - es: 'El programa compila, pero al ejecutarse provoca un panic.'
+    en: 'The program compiles, but it panics when it runs.'
+  - es: 'No compila, igual que con dos `&mut`.'
+    en: 'It does not compile, just like with two `&mut`.'
+  - es: 'Funciona sin problemas: `RefCell` se salta las reglas del préstamo.'
+    en: 'It works fine: `RefCell` skips the borrowing rules.'
+answer: 0
+explain:
+  es: '`RefCell` comprueba las mismas reglas, pero al ejecutar. Romperlas es un panic en vez de un error de compilación.'
+  en: '`RefCell` checks the same rules, but at run time. Breaking them is a panic instead of a compile error.'
+hints:
+  - es: '¿Cuándo comprueba `RefCell` los préstamos?'
+    en: 'When does `RefCell` check the borrows?'

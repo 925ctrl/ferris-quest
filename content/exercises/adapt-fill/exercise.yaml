@@ -1,0 +1,23 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: empareja nombres con capturas, y cuenta cuántas veces sube la profundidad comparando cada valor con el siguiente. Debe imprimir `["Ana:3", "Eva:5"] 2`.'
+  en: 'Fill in the gaps: pair names with catches, and count how many times the depth rises by comparing each value with the next. It must print `["Ana:3", "Eva:5"] 2`.'
+code: |-
+  fn main() {
+      let names = ["Ana", "Eva"];
+      let fish = [3, 5];
+      let pairs: Vec<String> = names
+          .iter()
+          .___(fish.iter())
+          .map(|(n, f)| format!("{n}:{f}"))
+          .collect();
+      let depths = [1, 4, 2, 6];
+      let rises = depths.___(2).filter(|w| w[1] > w[0]).count();
+      println!("{pairs:?} {rises}");
+  }
+answers: ['zip', 'windows']
+hints:
+  - es: 'El primero cierra dos iteradores como una cremallera.'
+    en: 'The first one closes two iterators like a zipper.'
+  - es: 'El segundo da grupos solapados de 2 elementos seguidos.'
+    en: 'The second one gives overlapping groups of 2 consecutive elements.'

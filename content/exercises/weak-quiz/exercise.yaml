@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En un árbol donde los padres tienen a sus hijos con `Rc`, ¿por qué el enlace del hijo a su padre debe ser un `Weak`?'
+  en: 'In a tree where parents hold their children with `Rc`, why should the child''s link to its parent be a `Weak`?'
+options:
+  - es: 'Porque con `Rc` en los dos sentidos habría un ciclo: los contadores nunca llegarían a 0 y la memoria no se liberaría.'
+    en: 'Because with `Rc` both ways there would be a cycle: the counts would never reach 0 and the memory would never be freed.'
+  - es: 'Porque `Rc` no se puede guardar dentro de un `RefCell`.'
+    en: 'Because `Rc` cannot be stored inside a `RefCell`.'
+  - es: 'Porque `Weak` es más rápido que `Rc`.'
+    en: 'Because `Weak` is faster than `Rc`.'
+answer: 0
+explain:
+  es: '`Weak` no cuenta como dueño. El padre puede liberarse aunque sus hijos lo miren; ellos lo sabrán porque `upgrade()` dará `None`.'
+  en: '`Weak` does not count as an owner. The parent can be freed even if its children look at it; they will know because `upgrade()` will give `None`.'
+hints:
+  - es: '¿Qué le pasa al contador si dos valores son dueños el uno del otro?'
+    en: 'What happens to the count if two values own each other?'

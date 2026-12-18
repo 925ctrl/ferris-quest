@@ -1,0 +1,18 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: una closure que suma lo pescado a un contador capturado. Debe imprimir `5 fish`.'
+  en: 'Fill in the gaps: a closure that adds each catch to a captured counter. It must print `5 fish`.'
+code: |-
+  fn main() {
+      let mut fish = 0;
+      let ___ catch = ___n: u32| fish += n;
+      catch(2);
+      catch(3);
+      println!("{fish} fish");
+  }
+answers: ['mut', '|']
+hints:
+  - es: 'Llamar a la closure cambia algo, así que la variable de la closure tiene que poder cambiar.'
+    en: 'Calling the closure changes something, so the closure''s variable must be able to change.'
+  - es: 'Los parámetros de una closure van entre barras verticales.'
+    en: 'A closure''s parameters go between vertical bars.'

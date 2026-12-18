@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'El mapa de afluentes es un árbol de `Station`s: cada una es dueña de sus hijos (`Rc`) y mira a su padre (`Weak`). Escribe `connect(parent, child)`, que añade el hijo al padre y apunta el padre en el hijo. Y los métodos: `parent_name()` da `Some(nombre del padre)` o `None` si no tiene o ya no existe; `children_names()` da los nombres de los hijos en orden; y `path_to_source()` da los nombres desde esta estación hasta la raíz, subiendo por los padres.'
+  en: 'The tributary map is a tree of `Station`s: each one owns its children (`Rc`) and looks at its parent (`Weak`). Write `connect(parent, child)`, which adds the child to the parent and points the child at its parent. And the methods: `parent_name()` gives `Some(parent''s name)` or `None` if it has none or it no longer exists; `children_names()` gives the children''s names in order; and `path_to_source()` gives the names from this station up to the root, climbing through the parents.'
+goals:
+  connects:
+    es: 'Tras `connect(&spring, &creek)`, el padre del arroyo es `"Spring"` y los hijos del manantial son `["Creek"]`'
+    en: 'After `connect(&spring, &creek)`, the creek''s parent is `"Spring"` and the spring''s children are `["Creek"]`'
+  root_has_no_parent:
+    es: 'Una estación sin padre da `None`'
+    en: 'A station without a parent gives `None`'
+  walks_to_source:
+    es: 'Desde `"Pond"` (hijo de `"Creek"`, hijo de `"Spring"`), el camino es `["Pond", "Creek", "Spring"]`'
+    en: 'From `"Pond"` (child of `"Creek"`, child of `"Spring"`), the path is `["Pond", "Creek", "Spring"]`'
+  no_cycle:
+    es: 'El hijo no es dueño del padre: el padre tiene 1 dueño y 1 mirada, y el hijo 2 dueños'
+    en: 'The child does not own the parent: the parent has 1 owner and 1 glance, and the child 2 owners'
+  parent_can_go:
+    es: 'Al soltar el padre, el hijo da `None` en `parent_name()`'
+    en: 'When the parent is dropped, the child gives `None` from `parent_name()`'
+hints:
+  - es: '`parent.children.borrow_mut().push(Rc::clone(child));` y `*child.parent.borrow_mut() = Rc::downgrade(parent);`.'
+    en: '`parent.children.borrow_mut().push(Rc::clone(child));` and `*child.parent.borrow_mut() = Rc::downgrade(parent);`.'
+  - es: '`parent_name`: `self.parent.borrow().upgrade().map(|p| p.name.clone())`.'
+    en: '`parent_name`: `self.parent.borrow().upgrade().map(|p| p.name.clone())`.'
+  - es: '`path_to_source`: empieza con `vec![self.name.clone()]` y `let mut current = self.parent.borrow().upgrade();`; con `while let Some(station) = current`, añade su nombre y pasa a `station.parent.borrow().upgrade()`.'
+    en: '`path_to_source`: start with `vec![self.name.clone()]` and `let mut current = self.parent.borrow().upgrade();`; with `while let Some(station) = current`, add its name and move on to `station.parent.borrow().upgrade()`.'

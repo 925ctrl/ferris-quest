@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Implementa `Iterator` para `Ferry`: cada `next()` da la parada actual, la apunta en el registro compartido y avanza, dando la vuelta en los extremos (`A, B, C, B, A, B...`). Con una parada se queda en ella; sin paradas da `None` y no apunta nada. Escribe `Ferry::new(stops, log)`, que empieza en la primera parada y guarda otro dueño del registro, y `visits(log, stop)`, que cuenta las veces que aparece una parada en el registro.'
+  en: 'Implement `Iterator` for `Ferry`: each `next()` gives the current stop, writes it down in the shared log and moves on, turning around at the ends (`A, B, C, B, A, B...`). With one stop it stays there; with no stops it gives `None` and writes nothing. Write `Ferry::new(stops, log)`, which starts at the first stop and keeps another owner of the log, and `visits(log, stop)`, which counts how many times a stop appears in the log.'
+goals:
+  bounces_between_ends:
+    es: 'Con `["Mill", "Bridge", "Lake"]`, los 6 primeros son `Mill, Bridge, Lake, Bridge, Mill, Bridge`'
+    en: 'With `["Mill", "Bridge", "Lake"]`, the first 6 are `Mill, Bridge, Lake, Bridge, Mill, Bridge`'
+  single_and_no_stops:
+    es: 'Con una parada da siempre esa; sin paradas, `None`'
+    en: 'With one stop it always gives that one; with no stops, `None`'
+  logs_arrivals:
+    es: 'Tras 4 viajes, el registro es `["Mill", "Bridge", "Lake", "Bridge"]`'
+    en: 'After 4 trips, the log is `["Mill", "Bridge", "Lake", "Bridge"]`'
+  shares_log:
+    es: 'Dos ferris escriben en el mismo registro, y el registro tiene 3 dueños'
+    en: 'Two ferries write to the same log, and the log has 3 owners'
+  counts_visits:
+    es: '`visits(&log, "Bridge")` cuenta las llegadas a `"Bridge"`, y una parada desconocida da 0'
+    en: '`visits(&log, "Bridge")` counts the arrivals at `"Bridge"`, and an unknown stop gives 0'
+hints:
+  - es: 'Guarda `pos: usize` y `forward: bool`. En `next`: si `self.stops.is_empty()`, `None`. Si no, clona el nombre de `self.stops[self.pos]` y apúntalo con `self.log.borrow_mut().push(...)`.'
+    en: 'Keep `pos: usize` and `forward: bool`. In `next`: if `self.stops.is_empty()`, `None`. Otherwise, clone the name at `self.stops[self.pos]` and write it down with `self.log.borrow_mut().push(...)`.'
+  - es: 'Para avanzar (solo si hay más de una parada): si va hacia delante y está en la última, `forward = false`; si va hacia atrás y está en la 0, `forward = true`. Después suma o resta 1 a `pos`.'
+    en: 'To move on (only if there is more than one stop): if it is going forward and is at the last one, `forward = false`; if it is going back and is at 0, `forward = true`. Then add or subtract 1 from `pos`.'
+  - es: '`visits`: `log.borrow().iter().filter(|s| s.as_str() == stop).count()`.'
+    en: '`visits`: `log.borrow().iter().filter(|s| s.as_str() == stop).count()`.'

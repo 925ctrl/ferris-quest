@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `make_adder` devuelve una closure que se queda con su propia copia de `n`. Debe imprimir `15`.'
+  en: 'Fill in the gaps: `make_adder` returns a closure that keeps its own copy of `n`. It must print `15`.'
+code: |-
+  fn make_adder(n: u32) -> impl ___(u32) -> u32 {
+      ___ |x| x + n
+  }
+
+  fn main() {
+      let add_five = make_adder(5);
+      println!("{}", add_five(10));
+  }
+answers: ['Fn', 'move']
+hints:
+  - es: 'La closure solo lee `n`: el trait más sencillo de los tres.'
+    en: 'The closure only reads `n`: the simplest of the three traits.'
+  - es: 'La palabra que obliga a capturar por valor.'
+    en: 'The word that forces capturing by value.'

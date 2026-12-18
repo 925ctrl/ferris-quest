@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'La tripulación comparte un cofre `Rc<RefCell<Chest>>`. Escribe `shared_chest(coins)`, que crea un cofre con esas monedas y el registro vacío. Y los métodos de `Crew` (todos con `&self`): `new(name, chest)` guarda otro dueño del cofre; `deposit(coins)` suma monedas y apunta `"<name> +<coins>"`; `withdraw(coins)` resta y apunta `"<name> -<coins>"`, devolviendo `Ok(lo que queda)`, o `Err("not enough coins: <hay>")` sin tocar nada si no hay suficientes; `balance()` da las monedas; y `history()` da una copia del registro.'
+  en: 'The crew shares a chest `Rc<RefCell<Chest>>`. Write `shared_chest(coins)`, which creates a chest with those coins and an empty log. And the methods of `Crew` (all with `&self`): `new(name, chest)` stores another owner of the chest; `deposit(coins)` adds coins and logs `"<name> +<coins>"`; `withdraw(coins)` subtracts and logs `"<name> -<coins>"`, returning `Ok(what is left)`, or `Err("not enough coins: <have>")` without touching anything if there are not enough; `balance()` gives the coins; and `history()` gives a copy of the log.'
+goals:
+  creates_chest:
+    es: '`shared_chest(10)` tiene 10 monedas y el registro vacío'
+    en: '`shared_chest(10)` has 10 coins and an empty log'
+  shares_between_crew:
+    es: 'Si Ana deposita 5, Leo ve 15 monedas'
+    en: 'If Ana deposits 5, Leo sees 15 coins'
+  withdraws:
+    es: 'Leo saca 12 de 15: da `Ok(3)`'
+    en: 'Leo takes 12 out of 15: gives `Ok(3)`'
+  refuses_overdraw:
+    es: 'Sacar 4 de 3 da `Err("not enough coins: 3")` y no cambia nada'
+    en: 'Taking 4 out of 3 gives `Err("not enough coins: 3")` and changes nothing'
+  keeps_history:
+    es: 'El registro queda `["Ana +5", "Leo -12"]`'
+    en: 'The log ends up as `["Ana +5", "Leo -12"]`'
+hints:
+  - es: '`Rc::new(RefCell::new(Chest { coins, log: Vec::new() }))`. En `new`, `chest: Rc::clone(chest)`.'
+    en: '`Rc::new(RefCell::new(Chest { coins, log: Vec::new() }))`. In `new`, `chest: Rc::clone(chest)`.'
+  - es: 'En `deposit`, `let mut chest = self.chest.borrow_mut();` y luego cambia `chest.coins` y `chest.log`. El préstamo acaba al final de la función.'
+    en: 'In `deposit`, `let mut chest = self.chest.borrow_mut();` and then change `chest.coins` and `chest.log`. The borrow ends at the end of the function.'
+  - es: '`balance`: `self.chest.borrow().coins`. `history`: `self.chest.borrow().log.clone()`.'
+    en: '`balance`: `self.chest.borrow().coins`. `history`: `self.chest.borrow().log.clone()`.'

@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Implementa `Iterator` para dos structs. `Steps::new(start, end, step)` da `start, start + step, ...` mientras sea menor que `end` (si `step` es 0, no da nada). `Fib::new()` da la sucesión de Fibonacci sin fin: `0, 1, 1, 2, 3, 5, 8, ...` (cada número es la suma de los dos anteriores). Los dos usan `u64`.'
+  en: 'Implement `Iterator` for two structs. `Steps::new(start, end, step)` gives `start, start + step, ...` while it is less than `end` (if `step` is 0, it gives nothing). `Fib::new()` gives the endless Fibonacci sequence: `0, 1, 1, 2, 3, 5, 8, ...` (each number is the sum of the two before). Both use `u64`.'
+goals:
+  steps_up:
+    es: '`Steps::new(2, 11, 3)` da `[2, 5, 8]`'
+    en: '`Steps::new(2, 11, 3)` gives `[2, 5, 8]`'
+  steps_edge_cases:
+    es: '`Steps::new(5, 5, 1)` y `Steps::new(0, 10, 0)` no dan nada'
+    en: '`Steps::new(5, 5, 1)` and `Steps::new(0, 10, 0)` give nothing'
+  fib_start:
+    es: 'Los 7 primeros de `Fib::new()` son `[0, 1, 1, 2, 3, 5, 8]`'
+    en: 'The first 7 of `Fib::new()` are `[0, 1, 1, 2, 3, 5, 8]`'
+  fib_with_adapters:
+    es: 'Los 4 primeros pares de `Fib` son `[0, 2, 8, 34]`'
+    en: 'The first 4 even numbers of `Fib` are `[0, 2, 8, 34]`'
+hints:
+  - es: 'En `Steps::next`: si `self.step == 0 || self.current >= self.end`, `None`; si no, guarda `current`, súmale `step` y devuelve lo guardado.'
+    en: 'In `Steps::next`: if `self.step == 0 || self.current >= self.end`, `None`; otherwise, keep `current`, add `step` to it and return what you kept.'
+  - es: '`Fib` guarda los dos siguientes números, `a` y `b`, empezando en 0 y 1. En cada `next`: devuelve `a` y avanza a `(b, a + b)`.'
+    en: '`Fib` keeps the next two numbers, `a` and `b`, starting at 0 and 1. On each `next`: return `a` and move on to `(b, a + b)`.'

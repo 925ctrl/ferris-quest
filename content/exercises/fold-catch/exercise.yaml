@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe el informe de la pesca, sin bucles `for`: `total_weight(catch)` suma los pesos; `heaviest(catch)` da `Some(&pez)` más pesado o `None`; `split_keepers(catch, min)` reparte en `(los que pesan min o más, el resto)`, clonados y en orden; y `summary(catch)` da los tipos separados por `", "`, como `"trout, carp, eel"`.'
+  en: 'Write the catch report, without `for` loops: `total_weight(catch)` adds up the weights; `heaviest(catch)` gives `Some(&fish)` with the most weight or `None`; `split_keepers(catch, min)` splits into `(those weighing min or more, the rest)`, cloned and in order; and `summary(catch)` gives the kinds separated by `", "`, like `"trout, carp, eel"`.'
+goals:
+  totals_weight:
+    es: 'La pesca de ejemplo pesa 5.5 en total, y una vacía pesa 0'
+    en: 'The sample catch weighs 5.5 in total, and an empty one weighs 0'
+  finds_heaviest:
+    es: '`heaviest` da la carpa, y `None` para una pesca vacía'
+    en: '`heaviest` gives the carp, and `None` for an empty catch'
+  splits_keepers:
+    es: 'Con `min` 1.5, se quedan la trucha y la carpa, y se devuelve la anguila'
+    en: 'With `min` 1.5, the trout and the carp are kept, and the eel is released'
+  summarizes:
+    es: '`summary` da `"trout, carp, eel"`, y `""` para una pesca vacía'
+    en: '`summary` gives `"trout, carp, eel"`, and `""` for an empty catch'
+hints:
+  - es: '`catch.iter().map(|f| f.weight).sum()` o con `fold(0.0, ...)`. Para el más pesado, `max_by(|a, b| a.weight.total_cmp(&b.weight))`.'
+    en: '`catch.iter().map(|f| f.weight).sum()` or with `fold(0.0, ...)`. For the heaviest, `max_by(|a, b| a.weight.total_cmp(&b.weight))`.'
+  - es: '`catch.iter().cloned().partition(|f| f.weight >= min)`.'
+    en: '`catch.iter().cloned().partition(|f| f.weight >= min)`.'
+  - es: 'Para `summary`, un `fold(String::new(), |mut acc, f| { ... acc })` que añade `", "` antes de cada tipo salvo el primero (cuando `acc` está vacío).'
+    en: 'For `summary`, a `fold(String::new(), |mut acc, f| { ... acc })` that adds `", "` before each kind except the first (when `acc` is empty).'
