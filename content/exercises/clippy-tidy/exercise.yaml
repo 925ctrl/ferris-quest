@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Este código antiguo funciona a medias: clippy se queja y los tests no compilan, porque llaman a las funciones con arrays (`&[10, 20]`) y literales (`"ana"`). Aplica los consejos de clippy: cambia `&Vec<u32>` por `&[u32]` y `&String` por `&str`, usa iteradores y quita los `return` que sobran. De paso arregla el fallo de `passed`: aprueba quien saca **al menos** `min`. `average` da `None` con la lista vacía y `shout(name)` da el nombre en mayúsculas con `!`.'
+  en: 'This old code half works: clippy complains and the tests do not compile, because they call the functions with arrays (`&[10, 20]`) and literals (`"ana"`). Apply clippy''s advice: change `&Vec<u32>` to `&[u32]` and `&String` to `&str`, use iterators and remove the unnecessary `return`s. Along the way, fix the bug in `passed`: whoever scores **at least** `min` passes. `average` gives `None` for the empty list and `shout(name)` gives the name in uppercase with `!`.'
+goals:
+  averages_slices:
+    es: '`average(&[10, 20])` da `Some(15.0)` y `average(&[])` da `None`'
+    en: '`average(&[10, 20])` gives `Some(15.0)` and `average(&[])` gives `None`'
+  counts_passed:
+    es: '`passed(&[4, 5, 6], 5)` da 2: el 5 también aprueba'
+    en: '`passed(&[4, 5, 6], 5)` gives 2: 5 passes too'
+  best_score:
+    es: '`best(&[7, 9, 8])` da `Some(9)` y `best(&[])` da `None`'
+    en: '`best(&[7, 9, 8])` gives `Some(9)` and `best(&[])` gives `None`'
+  shouts_str:
+    es: '`shout("ana")` da `"ANA!"`, y también acepta un `&String`'
+    en: '`shout("ana")` gives `"ANA!"`, and it also accepts a `&String`'
+hints:
+  - es: 'Empieza por las firmas: `average(scores: &[u32])`, `passed(scores: &[u32], min: u32)`, `best(scores: &[u32])` y `shout(name: &str)`.'
+    en: 'Start with the signatures: `average(scores: &[u32])`, `passed(scores: &[u32], min: u32)`, `best(scores: &[u32])` and `shout(name: &str)`.'
+  - es: '`passed`: `scores.iter().filter(|s| **s >= min).count()`. `best`: `scores.iter().max().copied()`.'
+    en: '`passed`: `scores.iter().filter(|s| **s >= min).count()`. `best`: `scores.iter().max().copied()`.'
+  - es: '`shout`: `format!("{}!", name.to_uppercase())`.'
+    en: '`shout`: `format!("{}!", name.to_uppercase())`.'

@@ -1,0 +1,17 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: primero el módulo `tools` con su función, después el `use` que la trae y por último `main`. Debe imprimir `6`.'
+  en: 'Put the lines in order: first the `tools` module with its function, then the `use` that brings it in and finally `main`. It must print `6`.'
+lines:
+  - 'mod tools {'
+  - '    pub fn hammer() -> u32 {'
+  - '        3'
+  - '    }'
+  - '}'
+  - 'use tools::hammer;'
+  - 'fn main() {'
+  - '    println!("{}", hammer() * 2);'
+  - '}'
+hints:
+  - es: 'El módulo se abre con `mod tools {` y la función va dentro, con su `pub`.'
+    en: 'The module opens with `mod tools {` and the function goes inside, with its `pub`.'

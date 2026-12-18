@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Cada función ya tiene su documentación: escribe el código para que cumpla lo que promete. `slugify(title)` convierte un título en un trozo de URL. `reading_minutes(text, words_per_minute)` calcula los minutos de lectura. `excerpt(text, max_words)` da las primeras palabras de un texto. Los detalles y los ejemplos están en los comentarios `///`.'
+  en: 'Each function already has its documentation: write the code so it keeps what it promises. `slugify(title)` turns a title into a piece of URL. `reading_minutes(text, words_per_minute)` works out the reading minutes. `excerpt(text, max_words)` gives the first words of a text. The details and the examples are in the `///` comments.'
+goals:
+  slugifies_titles:
+    es: '`slugify("Hello, World!")` da `"hello-world"` y `slugify("  Rust 2024  ")` da `"rust-2024"`'
+    en: '`slugify("Hello, World!")` gives `"hello-world"` and `slugify("  Rust 2024  ")` gives `"rust-2024"`'
+  slug_without_letters_is_empty:
+    es: '`slugify("!!!")` da `""`'
+    en: '`slugify("!!!")` gives `""`'
+  rounds_minutes_up:
+    es: '450 palabras a 200 por minuto son 3 minutos; un texto vacío, 0'
+    en: '450 words at 200 per minute are 3 minutes; an empty text, 0'
+  zero_speed_panics:
+    es: 'Con 0 palabras por minuto hace panic con `"words_per_minute must be positive"`'
+    en: 'With 0 words per minute it panics with `"words_per_minute must be positive"`'
+  cuts_excerpts:
+    es: '`excerpt("the quick brown fox", 2)` da `"the quick..."`, y si el texto cabe no añade `...`'
+    en: '`excerpt("the quick brown fox", 2)` gives `"the quick..."`, and if the text fits it adds no `...`'
+hints:
+  - es: '`slugify`: recorre los `chars()`; si `c.is_alphanumeric()`, añade `c.to_ascii_lowercase()`; si no, y el slug no está vacío ni acaba en `-`, añade `-`. Al final quita el `-` final con `trim_end_matches(''-'')`.'
+    en: '`slugify`: go through the `chars()`; if `c.is_alphanumeric()`, push `c.to_ascii_lowercase()`; otherwise, if the slug is not empty and does not end in `-`, push `-`. At the end remove the trailing `-` with `trim_end_matches(''-'')`.'
+  - es: '`reading_minutes`: cuenta con `text.split_whitespace().count()` y redondea hacia arriba con `words.div_ceil(wpm)`.'
+    en: '`reading_minutes`: count with `text.split_whitespace().count()` and round up with `words.div_ceil(wpm)`.'
+  - es: '`excerpt`: `let words: Vec<&str> = text.split_whitespace().collect();` y, si hay más de `max_words`, `format!("{}...", words[..max_words].join(" "))`.'
+    en: '`excerpt`: `let words: Vec<&str> = text.split_whitespace().collect();` and, if there are more than `max_words`, `format!("{}...", words[..max_words].join(" "))`.'

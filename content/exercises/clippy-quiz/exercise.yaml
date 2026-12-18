@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Clippy avisa con `ptr_arg` en `fn greet(name: &String)`. ¿Por qué es mejor `fn greet(name: &str)`?'
+  en: 'Clippy warns with `ptr_arg` on `fn greet(name: &String)`. Why is `fn greet(name: &str)` better?'
+options:
+  - es: 'Porque `&str` acepta tanto un `&String` como un literal `"Ana"`; `&String` obliga a tener un `String`.'
+    en: 'Because `&str` accepts both a `&String` and a literal `"Ana"`; `&String` forces you to have a `String`.'
+  - es: 'Porque `&String` no compila como parámetro.'
+    en: 'Because `&String` does not compile as a parameter.'
+  - es: 'Porque `&str` copia el texto y así es más seguro.'
+    en: 'Because `&str` copies the text and that makes it safer.'
+answer: 0
+explain:
+  es: 'Un `&String` se convierte solo en `&str`, pero no al revés. Pedir `&str` sirve a más gente sin costar nada. Lo mismo pasa con `&[T]` frente a `&Vec<T>`.'
+  en: 'A `&String` turns into a `&str` on its own, but not the other way around. Asking for `&str` serves more callers at no cost. The same goes for `&[T]` versus `&Vec<T>`.'
+hints:
+  - es: '¿Con qué valores se puede llamar a cada versión?'
+    en: 'Which values can each version be called with?'

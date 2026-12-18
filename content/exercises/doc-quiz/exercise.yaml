@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Escribes un ejemplo con `assert_eq!` dentro de un comentario `///` de una función `pub`. ¿Qué hace `cargo test` con él?'
+  en: 'You write an example with `assert_eq!` inside a `///` comment of a `pub` function. What does `cargo test` do with it?'
+options:
+  - es: 'Lo compila y lo ejecuta como un test: si el `assert_eq!` falla, el test falla.'
+    en: 'It compiles it and runs it as a test: if the `assert_eq!` fails, the test fails.'
+  - es: 'Nada: los comentarios nunca se ejecutan.'
+    en: 'Nothing: comments are never run.'
+  - es: 'Solo lo muestra en `cargo doc`; para ejecutarlo hay que copiarlo a `tests/`.'
+    en: 'It only shows it in `cargo doc`; to run it you have to copy it into `tests/`.'
+answer: 0
+explain:
+  es: 'Son los doc tests: cada bloque de código de la documentación se ejecuta como un programa aparte que usa tu crate. Así los ejemplos nunca se quedan viejos.'
+  en: 'They are doc tests: every code block in the documentation runs as a separate program that uses your crate. That way the examples never go stale.'
+hints:
+  - es: 'Piensa en por qué la documentación de Rust casi nunca tiene ejemplos rotos.'
+    en: 'Think about why Rust documentation almost never has broken examples.'

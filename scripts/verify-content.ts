@@ -1,7 +1,8 @@
 // Verifies every piece of Rust in the course, plus ES/EN parity.
 // Nobody reviews the content by hand, so this script is the source of truth:
-//   - every ```rust block in a lesson compiles (and runs without panicking),
-//     unless it is marked as an intentional failure;
+//   - every ```rust block in a lesson compiles (and runs without panicking, or passes
+//     its #[test] functions and doc examples if it is a library), unless it is marked as an
+//     intentional failure;
 //   - every exercise.yaml is valid; every code solution passes its tests, every starter
 //     does NOT, and every #[test] has a goal for the learner; every fill-in and
 //     ordering exercise, once solved, compiles and runs;
@@ -95,6 +96,28 @@ async function exec(dir: string) {
   }
 }
 
+// A ``` fence inside a doc comment: an example that `cargo test` runs as a doc test.
+const DOC_EXAMPLE = /^\s*\/\/[/!] ```/m;
+
+/** Runs the doc examples of a library with rustdoc, as `cargo test` would. Examples import the
+ *  library by name (`use smithy::forge;`), so the crate is named after the first such `use`. */
+async function rustdocTest(dir: string, src: string): Promise<string | null> {
+  const used = [...src.matchAll(/^\s*\/\/[/!]\s*(?:#\s+)?use (\w+)::/gm)].map((m) => m[1]);
+  const crate = used.find((c) => !['std', 'core', 'alloc'].includes(c)) ?? 'lesson';
+  const file = join(dir, `${crate}.rs`);
+  await writeFile(file, src);
+  const rlib = join(dir, `lib${crate}.rlib`);
+  try {
+    await run('rustc', ['--edition', EDITION, '--crate-type', 'lib', '--crate-name', crate, '-o', rlib, file], { cwd: dir });
+    const args = ['--edition', EDITION, '--test', '--crate-name', crate, '-L', dir, '--extern', `${crate}=${rlib}`, file];
+    await run('rustdoc', args, { cwd: dir, timeout: RUN_TIMEOUT_MS * 3 });
+    return null;
+  } catch (e) {
+    const err = e as { stdout?: string; stderr?: string };
+    return `${err.stdout ?? ''}${err.stderr ?? String(e)}`;
+  }
+}
+
 async function inTemp<T>(fn: (dir: string) => Promise<T>): Promise<T> {
   const dir = await mkdtemp(join(tmpdir(), 'fq-'));
   try {
@@ -115,20 +138,25 @@ function blockJob(lesson: Lesson, block: Block): Job | null {
   return mode && rustJob(label, block.code, mode);
 }
 
-/** Compiles `code` (as a binary if it has `fn main`, else as a library) and checks it behaves as `mode` says. */
+/** Compiles `code` (as a binary if it has `fn main`, else as a library) and checks it behaves as `mode` says.
+ *  A library with #[test] functions is built as a test harness and its tests must pass. */
 function rustJob(label: string, code: string, mode: NonNullable<ReturnType<typeof rustMode>>): Job {
-  const crateType = /\bfn main\s*\(/.test(code) ? 'bin' : 'lib';
+  const crateType = /\bfn main\s*\(/.test(code) ? 'bin' : /#\[test\]/.test(code) && mode.mode === 'run' ? 'test' : 'lib';
   return {
     label,
     task: () =>
       inTemp(async (dir) => {
-        const res = await rustc(dir, code, ['--crate-type', crateType]);
+        const res = await rustc(dir, code, crateType === 'test' ? ['--test'] : ['--crate-type', crateType]);
         if (mode.mode === 'compile_fail') {
           if (res.ok) return `expected compile error ${mode.code}, but it compiled`;
           if (!res.stderr.includes(`error[${mode.code}]`)) return `expected error[${mode.code}], got:\n${res.stderr}`;
           return null;
         }
         if (!res.ok) return `does not compile:\n${res.stderr}`;
+        if (crateType !== 'bin' && mode.mode === 'run' && DOC_EXAMPLE.test(code)) {
+          const doc = await rustdocTest(dir, code);
+          if (doc) return `doc examples fail:\n${doc}`;
+        }
         if (crateType === 'lib' || mode.mode === 'no_run') return null;
         const out = await exec(dir);
         if (mode.mode === 'should_panic') return out.ok ? 'expected a panic, but it ran fine' : null;

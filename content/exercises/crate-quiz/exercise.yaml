@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un paquete tiene `src/lib.rs` y `src/main.rs`. ¿Qué es?'
+  en: 'A package has `src/lib.rs` and `src/main.rs`. What is it?'
+options:
+  - es: 'Un paquete con dos crates: una biblioteca y un binario que puede usarla.'
+    en: 'A package with two crates: a library and a binary that can use it.'
+  - es: 'Un error: un paquete solo puede tener un crate.'
+    en: 'A mistake: a package can only have one crate.'
+  - es: 'Un solo crate binario; `lib.rs` es un módulo más de `main.rs`.'
+    en: 'A single binary crate; `lib.rs` is just another module of `main.rs`.'
+answer: 0
+explain:
+  es: 'Un paquete puede tener como mucho una biblioteca (`lib.rs`) y todos los binarios que quiera. El binario usa la biblioteca por su nombre, como `use mi_paquete::...`.'
+  en: 'A package can have at most one library (`lib.rs`) and as many binaries as it wants. The binary uses the library by its name, like `use my_package::...`.'
+hints:
+  - es: 'Cada raíz (`lib.rs`, `main.rs`) es un crate distinto.'
+    en: 'Each root (`lib.rs`, `main.rs`) is a different crate.'

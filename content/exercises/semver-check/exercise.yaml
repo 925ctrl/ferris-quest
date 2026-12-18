@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe el comprobador de versiones del taller. `parse(text)` lee `"MAYOR.MENOR.PARCHE"` (tres números sin nada más) y da `None` si el texto no es así. `matches(req, v)` dice si `v` cumple el requisito caret `req`: `v` no es más vieja que `req` y no cambia el primer número de `req` que no sea cero (si `req` es `0.0.x`, solo vale la misma). `newest(req, available)` da la versión más nueva de la lista que cumple el requisito.'
+  en: 'Write the workshop''s version checker. `parse(text)` reads `"MAJOR.MINOR.PATCH"` (three numbers and nothing else) and gives `None` if the text is not like that. `matches(req, v)` says whether `v` meets the caret requirement `req`: `v` is not older than `req` and does not change the first number of `req` that is not zero (if `req` is `0.0.x`, only the same one works). `newest(req, available)` gives the newest version in the list that meets the requirement.'
+goals:
+  parses_versions:
+    es: '`parse("1.4.2")` da `Some(Version { major: 1, minor: 4, patch: 2 })`'
+    en: '`parse("1.4.2")` gives `Some(Version { major: 1, minor: 4, patch: 2 })`'
+  rejects_bad_text:
+    es: '`"1.4"`, `"1.4.2.0"`, `"1.x.2"` y `""` dan `None`'
+    en: '`"1.4"`, `"1.4.2.0"`, `"1.x.2"` and `""` give `None`'
+  caret_from_one:
+    es: '`1.4.2` acepta `1.4.2`, `1.4.9` y `1.7.0`, pero no `1.4.1` ni `2.0.0`'
+    en: '`1.4.2` accepts `1.4.2`, `1.4.9` and `1.7.0`, but not `1.4.1` or `2.0.0`'
+  caret_below_one:
+    es: '`0.9.1` acepta `0.9.5` pero no `0.10.0`; `0.0.3` solo acepta `0.0.3`'
+    en: '`0.9.1` accepts `0.9.5` but not `0.10.0`; `0.0.3` only accepts `0.0.3`'
+  picks_newest:
+    es: '`newest` elige la más nueva que cumple, o `None` si ninguna cumple'
+    en: '`newest` picks the newest one that matches, or `None` if none does'
+hints:
+  - es: '`parse`: `let parts: Vec<&str> = text.split(''.'').collect();`. Si no son 3, `None`. Cada parte con `.parse().ok()?`.'
+    en: '`parse`: `let parts: Vec<&str> = text.split(''.'').collect();`. If there are not 3, `None`. Each part with `.parse().ok()?`.'
+  - es: '`Version` deriva `PartialOrd`: compara `major`, luego `minor`, luego `patch`. Así, `v >= req` dice si no es más vieja.'
+    en: '`Version` derives `PartialOrd`: it compares `major`, then `minor`, then `patch`. So `v >= req` says whether it is not older.'
+  - es: '`matches`: si `req.major > 0`, mismo `major`; si no, si `req.minor > 0`, `major` y `minor` iguales; si no, `v == req`. `newest`: `available.iter().copied().filter(...).max()`.'
+    en: '`matches`: if `req.major > 0`, same `major`; otherwise, if `req.minor > 0`, equal `major` and `minor`; otherwise, `v == req`. `newest`: `available.iter().copied().filter(...).max()`.'

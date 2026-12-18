@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un test lleva `#[should_panic(expected = "empty list")]`. La función que prueba hace panic con el mensaje `"index out of bounds"`. ¿Qué pasa?'
+  en: 'A test has `#[should_panic(expected = "empty list")]`. The function it tests panics with the message `"index out of bounds"`. What happens?'
+options:
+  - es: 'El test falla: hubo panic, pero su mensaje no contiene `"empty list"`.'
+    en: 'The test fails: there was a panic, but its message does not contain `"empty list"`.'
+  - es: 'El test pasa: lo único que importa es que haya panic.'
+    en: 'The test passes: all that matters is that there is a panic.'
+  - es: 'No compila: `expected` solo acepta tipos de error.'
+    en: 'It does not compile: `expected` only accepts error types.'
+answer: 0
+explain:
+  es: '`expected` exige que el mensaje del panic contenga ese texto. Así un panic por otro motivo no cuela como éxito.'
+  en: '`expected` requires the panic message to contain that text. That way a panic for some other reason does not sneak through as a success.'
+hints:
+  - es: '¿Para qué sirve añadir `expected`?'
+    en: 'What is adding `expected` for?'

@@ -1,0 +1,20 @@
+kind: order
+prompt:
+  es: 'Ordena la función documentada: primero la frase que resume, después la sección `# Panics` (cada bloque separado por una línea `///` vacía, también tras el título), luego la función y por último `main`. Debe imprimir `3`.'
+  en: 'Put the documented function in order: first the summary sentence, then the `# Panics` section (each block separated by an empty `///` line, also after the heading), then the function and finally `main`. It must print `3`.'
+lines:
+  - '/// Splits the coins evenly among the crew.'
+  - '///'
+  - '/// # Panics'
+  - '///'
+  - '/// Panics if `crew` is 0.'
+  - 'fn share(coins: u32, crew: u32) -> u32 {'
+  - '    assert!(crew > 0, "no crew");'
+  - '    coins / crew'
+  - '}'
+  - 'fn main() {'
+  - '    println!("{}", share(9, 3));'
+  - '}'
+hints:
+  - es: 'La documentación va justo encima de la función que describe, y la frase de resumen va primero.'
+    en: 'The documentation goes right above the function it describes, and the summary sentence goes first.'

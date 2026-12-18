@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'Escribe el gestor de versiones. `classify(commit)` lee `"fix: ..."`, `"feat: ..."` o `"breaking: ..."` y da el tipo de cambio y el mensaje sin prefijo, o `Err("unknown commit: <commit>")`. `bump(version, change)` sube la versión según semver (antes de la 1.0.0, todo baja un escalón). `release(version, commits)` aplica el cambio más grande y escribe `## <versión nueva>` seguido de una línea `- [<fix|feat|breaking>] <mensaje>` por commit, separadas por `\n`. Sin commits, `Err("nothing to release")`. `Version` se muestra como `1.4.2` con `Display`.'
+  en: 'Write the version manager. `classify(commit)` reads `"fix: ..."`, `"feat: ..."` or `"breaking: ..."` and gives the kind of change and the message without the prefix, or `Err("unknown commit: <commit>")`. `bump(version, change)` raises the version according to semver (before 1.0.0, everything goes down one step). `release(version, commits)` applies the biggest change and writes `## <new version>` followed by one line `- [<fix|feat|breaking>] <message>` per commit, separated by `\n`. With no commits, `Err("nothing to release")`. `Version` is shown as `1.4.2` with `Display`.'
+goals:
+  displays_versions:
+    es: '`Version { major: 1, minor: 4, patch: 2 }` se muestra como `"1.4.2"`'
+    en: '`Version { major: 1, minor: 4, patch: 2 }` is shown as `"1.4.2"`'
+  classifies_commits:
+    es: '`classify("feat: new saw")` da `Ok((Change::Feature, "new saw"))`, y `"oops"` da `Err("unknown commit: oops")`'
+    en: '`classify("feat: new saw")` gives `Ok((Change::Feature, "new saw"))`, and `"oops"` gives `Err("unknown commit: oops")`'
+  bumps_stable:
+    es: 'Desde `1.4.2`: `Fix` da `1.4.3`, `Feature` da `1.5.0` y `Breaking` da `2.0.0`'
+    en: 'From `1.4.2`: `Fix` gives `1.4.3`, `Feature` gives `1.5.0` and `Breaking` gives `2.0.0`'
+  bumps_below_one:
+    es: 'Desde `0.3.1`: `Fix` y `Feature` dan `0.3.2`, y `Breaking` da `0.4.0`'
+    en: 'From `0.3.1`: `Fix` and `Feature` give `0.3.2`, and `Breaking` gives `0.4.0`'
+  writes_release:
+    es: 'Desde `1.4.2` con un fix y un feat, la versión es `1.5.0` y el registro tiene la cabecera y las dos líneas en orden'
+    en: 'From `1.4.2` with a fix and a feat, the version is `1.5.0` and the changelog has the header and both lines in order'
+  refuses_bad_releases:
+    es: 'Sin commits da `Err("nothing to release")`, y con uno desconocido da su error'
+    en: 'With no commits it gives `Err("nothing to release")`, and with an unknown one it gives its error'
+hints:
+  - es: '`Display`: `write!(f, "{}.{}.{}", self.major, self.minor, self.patch)`. `classify`: prueba `commit.strip_prefix("fix: ")` y las otras dos.'
+    en: '`Display`: `write!(f, "{}.{}.{}", self.major, self.minor, self.patch)`. `classify`: try `commit.strip_prefix("fix: ")` and the other two.'
+  - es: '`bump`: haz `match (change, v.major)`. Por ejemplo, `(Change::Breaking, 0)` da `Version { minor: v.minor + 1, patch: 0, ..v }`.'
+    en: '`bump`: do `match (change, v.major)`. For example, `(Change::Breaking, 0)` gives `Version { minor: v.minor + 1, patch: 0, ..v }`.'
+  - es: '`release`: clasifica todos con `.map(|c| classify(c)).collect::<Result<Vec<_>, _>>()?`; el mayor es `.map(|(c, _)| *c).max()`. Para la etiqueta de cada línea, un `match` de `Change` a `"fix"`, `"feat"` o `"breaking"`.'
+    en: '`release`: classify them all with `.map(|c| classify(c)).collect::<Result<Vec<_>, _>>()?`; the biggest is `.map(|(c, _)| *c).max()`. For the tag on each line, a `match` from `Change` to `"fix"`, `"feat"` or `"breaking"`.'

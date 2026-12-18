@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Lee la salida de `cargo test`. Las líneas que importan tienen la forma `test <nombre> ... <resultado>`, donde el resultado es `ok`, `FAILED` o `ignored`; el resto de líneas se ignora (pueden llevar espacios delante). `summarize(output)` cuenta los tres resultados y guarda los nombres de los que fallaron, en orden. `verdict(summary)` da `"test result: ok. <p> passed; <f> failed; <i> ignored"`, con `FAILED` en vez de `ok` si alguno falló.'
+  en: 'Read the output of `cargo test`. The lines that matter have the shape `test <name> ... <result>`, where the result is `ok`, `FAILED` or `ignored`; every other line is skipped (they may have leading spaces). `summarize(output)` counts the three results and keeps the names of the failed ones, in order. `verdict(summary)` gives `"test result: ok. <p> passed; <f> failed; <i> ignored"`, with `FAILED` instead of `ok` if any failed.'
+goals:
+  counts_results:
+    es: 'Con 2 `ok`, 1 `FAILED` y 1 `ignored`, cuenta 2, 1 y 1'
+    en: 'With 2 `ok`, 1 `FAILED` and 1 `ignored`, it counts 2, 1 and 1'
+  lists_failures:
+    es: 'Guarda los nombres de los que fallaron, como `["tests::reads_levels"]`'
+    en: 'It keeps the names of the failed ones, like `["tests::reads_levels"]`'
+  skips_other_lines:
+    es: 'Las líneas como `running 4 tests` o `test result: ...` no cuentan'
+    en: 'Lines like `running 4 tests` or `test result: ...` do not count'
+  empty_output:
+    es: 'Un texto vacío da un resumen a cero'
+    en: 'An empty text gives an all-zero summary'
+  writes_verdict:
+    es: '`verdict` escribe `"test result: FAILED. 2 passed; 1 failed; 1 ignored"`, o `ok` si nada falló'
+    en: '`verdict` writes `"test result: FAILED. 2 passed; 1 failed; 1 ignored"`, or `ok` if nothing failed'
+hints:
+  - es: 'Recorre `output.lines()`, recorta con `trim()` y usa `strip_prefix("test ")` y luego `split_once(" ... ")` para separar nombre y resultado.'
+    en: 'Go through `output.lines()`, trim with `trim()` and use `strip_prefix("test ")` and then `split_once(" ... ")` to separate name and result.'
+  - es: 'Con `let Some(rest) = line.strip_prefix("test ") else { continue };` saltas las demás líneas. Después, un `match` sobre el resultado.'
+    en: 'With `let Some(rest) = line.strip_prefix("test ") else { continue };` you skip the other lines. Then, a `match` on the result.'
+  - es: '`Summary` deriva `Default`, así que puedes empezar con `Summary::default()`.'
+    en: '`Summary` derives `Default`, so you can start with `Summary::default()`.'

@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa con las formas que recomienda clippy: comprobar si la lista está vacía, sumar con el iterador y sumar con el operador corto. Debe imprimir `total 12, bonus 15`.'
+  en: 'Fill in with the forms clippy recommends: checking whether the list is empty, adding up with the iterator and adding with the short operator. It must print `total 12, bonus 15`.'
+code: |-
+  fn main() {
+      let coins = vec![3, 4, 5];
+      if coins.___() {
+          println!("no coins");
+          return;
+      }
+      let total: u32 = coins.iter().___();
+      let mut bonus = total;
+      bonus ___ 3;
+      println!("total {total}, bonus {bonus}");
+  }
+answers: ['is_empty', 'sum', '+=']
+hints:
+  - es: '`len() == 0` se dice `is_empty()`; `x = x + 3` se dice `x += 3`.'
+    en: '`len() == 0` is said `is_empty()`; `x = x + 3` is said `x += 3`.'

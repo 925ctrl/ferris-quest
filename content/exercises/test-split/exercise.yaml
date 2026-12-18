@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Reparte el botín del taller. `split_loot(coins, crew)` da `(parte de cada uno, lo que sobra)`, y hace panic con `"no crew to share with"` si `crew` es 0. `try_split(coins, crew)` hace lo mismo pero, en vez de panic, da `Err("no crew to share with")`. `parse_loot(text)` lee `"<monedas>/<tripulación>"` (con espacios alrededor permitidos) y reparte con `try_split`; si el texto no tiene esa forma da `Err("bad loot: <text>")`.'
+  en: 'Split the workshop loot. `split_loot(coins, crew)` gives `(each one''s share, what is left over)`, and panics with `"no crew to share with"` if `crew` is 0. `try_split(coins, crew)` does the same but, instead of panicking, gives `Err("no crew to share with")`. `parse_loot(text)` reads `"<coins>/<crew>"` (spaces around allowed) and splits with `try_split`; if the text does not have that shape it gives `Err("bad loot: <text>")`.'
+goals:
+  splits_evenly:
+    es: '`split_loot(12, 4)` da `(3, 0)` y `split_loot(10, 3)` da `(3, 1)`'
+    en: '`split_loot(12, 4)` gives `(3, 0)` and `split_loot(10, 3)` gives `(3, 1)`'
+  empty_crew_panics:
+    es: '`split_loot(10, 0)` hace panic con un mensaje que contiene `"no crew"`'
+    en: '`split_loot(10, 0)` panics with a message containing `"no crew"`'
+  try_split_returns_err:
+    es: '`try_split(10, 0)` da `Err("no crew to share with")` y `try_split(7, 2)` da `Ok((3, 1))`'
+    en: '`try_split(10, 0)` gives `Err("no crew to share with")` and `try_split(7, 2)` gives `Ok((3, 1))`'
+  parses_loot:
+    es: '`parse_loot(" 20 / 6 ")` da `Ok((3, 2))` (el test usa `?`)'
+    en: '`parse_loot(" 20 / 6 ")` gives `Ok((3, 2))` (the test uses `?`)'
+  rejects_bad_loot:
+    es: '`parse_loot("lots")` da `Err("bad loot: lots")` y `parse_loot("9/0")` da el error de la tripulación'
+    en: '`parse_loot("lots")` gives `Err("bad loot: lots")` and `parse_loot("9/0")` gives the crew error'
+hints:
+  - es: '`(coins / crew, coins % crew)`. En `split_loot`, comprueba antes `crew == 0` y haz `panic!`.'
+    en: '`(coins / crew, coins % crew)`. In `split_loot`, check `crew == 0` first and `panic!`.'
+  - es: '`try_split` puede comprobar el cero y luego llamar a `split_loot`, que ya no hará panic.'
+    en: '`try_split` can check for zero and then call `split_loot`, which will no longer panic.'
+  - es: '`parse_loot`: `text.split_once(''/'')`; recorta cada parte con `trim()` y usa `parse()`. Con `.ok_or(...)` y `.map_err(...)` conviertes los fallos en el error.'
+    en: '`parse_loot`: `text.split_once(''/'')`; trim each part with `trim()` and use `parse()`. With `.ok_or(...)` and `.map_err(...)` you turn the failures into the error.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un módulo tiene `pub struct Seed { pub name: String, price: u32 }` y `pub enum Size { Small, Big }`. Desde fuera del módulo, ¿qué se puede usar?'
+  en: 'A module has `pub struct Seed { pub name: String, price: u32 }` and `pub enum Size { Small, Big }`. From outside the module, what can be used?'
+options:
+  - es: '`seed.name`, `Size::Small` y `Size::Big`, pero no `seed.price`.'
+    en: '`seed.name`, `Size::Small` and `Size::Big`, but not `seed.price`.'
+  - es: 'Todo: si el struct es `pub`, sus campos también lo son.'
+    en: 'Everything: if the struct is `pub`, its fields are too.'
+  - es: '`seed.name`, pero ninguna variante de `Size`, porque no llevan `pub`.'
+    en: '`seed.name`, but no variant of `Size`, because they do not have `pub`.'
+answer: 0
+explain:
+  es: 'En un struct, cada campo necesita su propio `pub`. En un enum `pub`, todas las variantes son públicas.'
+  en: 'In a struct, each field needs its own `pub`. In a `pub` enum, all the variants are public.'
+hints:
+  - es: 'Structs y enums siguen reglas distintas.'
+    en: 'Structs and enums follow different rules.'

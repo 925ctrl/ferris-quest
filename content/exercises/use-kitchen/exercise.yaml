@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'La cocina guarda sus módulos `pantry` y `stove` en privado y ofrece sus funciones con `pub use`, así que los tests usan `kitchen::take`, `kitchen::cook` y `kitchen::recipe`. Escribe `take(item, stock)`, que quita del `stock` la primera aparición de `item` y la devuelve (`None` si no está); `cook(item)`, que da `"cooked <item>"`; y `recipe(items, stock)`, que toma y cocina cada ingrediente en orden. Si falta alguno, da `Err("missing <item>")` y deja el `stock` como estaba.'
+  en: 'The kitchen keeps its `pantry` and `stove` modules private and offers their functions with `pub use`, so the tests use `kitchen::take`, `kitchen::cook` and `kitchen::recipe`. Write `take(item, stock)`, which removes the first occurrence of `item` from `stock` and returns it (`None` if it is not there); `cook(item)`, which gives `"cooked <item>"`; and `recipe(items, stock)`, which takes and cooks each ingredient in order. If one is missing, it gives `Err("missing <item>")` and leaves `stock` as it was.'
+goals:
+  takes_from_stock:
+    es: '`take("egg", ...)` con `["milk", "egg", "egg"]` da `Some("egg")` y deja `["milk", "egg"]`'
+    en: '`take("egg", ...)` with `["milk", "egg", "egg"]` gives `Some("egg")` and leaves `["milk", "egg"]`'
+  missing_item_is_none:
+    es: '`take("salt", ...)` da `None` y no toca el stock'
+    en: '`take("salt", ...)` gives `None` and does not touch the stock'
+  cooks:
+    es: '`cook("rice")` da `"cooked rice"`'
+    en: '`cook("rice")` gives `"cooked rice"`'
+  follows_recipe:
+    es: 'La receta `["egg", "milk"]` da `["cooked egg", "cooked milk"]` y gasta esos ingredientes'
+    en: 'The recipe `["egg", "milk"]` gives `["cooked egg", "cooked milk"]` and uses up those ingredients'
+  failed_recipe_keeps_stock:
+    es: 'La receta `["egg", "egg"]` con un solo huevo da `Err("missing egg")` y el stock no cambia'
+    en: 'The recipe `["egg", "egg"]` with a single egg gives `Err("missing egg")` and the stock does not change'
+hints:
+  - es: '`take`: busca la posición con `stock.iter().position(|s| s == item)` y, si la hay, `Some(stock.remove(pos))`.'
+    en: '`take`: find the position with `stock.iter().position(|s| s == item)` and, if there is one, `Some(stock.remove(pos))`.'
+  - es: 'En `recipe`, trabaja sobre una copia: `let mut left = stock.clone();`. Solo al final, si todo fue bien, `*stock = left;`.'
+    en: 'In `recipe`, work on a copy: `let mut left = stock.clone();`. Only at the end, if everything went well, `*stock = left;`.'
+  - es: 'Para cada ingrediente: `let food = take(item, &mut left).ok_or(format!("missing {item}"))?;` y luego `cook(&food)`.'
+    en: 'For each ingredient: `let food = take(item, &mut left).ok_or(format!("missing {item}"))?;` and then `cook(&food)`.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tu biblioteca tiene `pub fn forge()` y una función privada `fn quality()`. ¿Qué puede llamar un test de `tests/forging.rs`?'
+  en: 'Your library has `pub fn forge()` and a private function `fn quality()`. What can a test in `tests/forging.rs` call?'
+options:
+  - es: 'Solo `forge`: cada archivo de `tests/` es un crate aparte y ve solo lo público.'
+    en: 'Only `forge`: each file in `tests/` is a separate crate and sees only what is public.'
+  - es: 'Las dos, porque los tests ven todo lo privado.'
+    en: 'Both, because tests see everything private.'
+  - es: 'Ninguna: los tests de integración no pueden usar la biblioteca.'
+    en: 'Neither: integration tests cannot use the library.'
+answer: 0
+explain:
+  es: 'Los tests unitarios, en un módulo hijo, ven lo privado. Los de integración usan la biblioteca desde fuera, como cualquiera.'
+  en: 'Unit tests, in a child module, see private items. Integration tests use the library from outside, like anyone else.'
+hints:
+  - es: '¿Los archivos de `tests/` están dentro de tu árbol de módulos?'
+    en: 'Are the files in `tests/` inside your module tree?'

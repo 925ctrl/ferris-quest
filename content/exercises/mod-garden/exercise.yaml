@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'El jardín del taller está ordenado en módulos. Completa las funciones usando rutas: `garden::beds::plant(seed)` da `"[<seed>] planted"` usando la función privada `label` del padre; `plant_all(seeds)` planta cada semilla con `plant`; `garden::tools::water(plant)` da `"[<plant>] watered"`; `tend(seed)` da la plantación y el riego de esa semilla, en ese orden; y `morning(seeds)`, en la raíz, junta lo de `tend` de cada semilla, en orden.'
+  en: 'The workshop garden is organized into modules. Complete the functions using paths: `garden::beds::plant(seed)` gives `"[<seed>] planted"` using the parent''s private function `label`; `plant_all(seeds)` plants each seed with `plant`; `garden::tools::water(plant)` gives `"[<plant>] watered"`; `tend(seed)` gives the planting and the watering of that seed, in that order; and `morning(seeds)`, at the root, puts together what `tend` gives for each seed, in order.'
+goals:
+  plants_with_label:
+    es: '`garden::beds::plant("tomato")` da `"[tomato] planted"`'
+    en: '`garden::beds::plant("tomato")` gives `"[tomato] planted"`'
+  plants_all:
+    es: '`plant_all(&["bean", "pea"])` da `["[bean] planted", "[pea] planted"]`'
+    en: '`plant_all(&["bean", "pea"])` gives `["[bean] planted", "[pea] planted"]`'
+  waters:
+    es: '`garden::tools::water("mint")` da `"[mint] watered"`'
+    en: '`garden::tools::water("mint")` gives `"[mint] watered"`'
+  tends:
+    es: '`garden::tools::tend("corn")` da `["[corn] planted", "[corn] watered"]`'
+    en: '`garden::tools::tend("corn")` gives `["[corn] planted", "[corn] watered"]`'
+  morning_routine:
+    es: '`morning(&["a", "b"])` da las 4 tareas en orden, y sin semillas da una lista vacía'
+    en: '`morning(&["a", "b"])` gives the 4 tasks in order, and with no seeds an empty list'
+hints:
+  - es: 'Desde `beds` o `tools`, la función `label` está en el padre: `super::label(seed)`.'
+    en: 'From `beds` or `tools`, the `label` function is in the parent: `super::label(seed)`.'
+  - es: '`tend` usa a su hermano `beds`: `vec![super::beds::plant(seed), water(seed)]`.'
+    en: '`tend` uses its sibling `beds`: `vec![super::beds::plant(seed), water(seed)]`.'
+  - es: '`morning`: `seeds.iter().flat_map(|s| garden::tools::tend(s)).collect()`.'
+    en: '`morning`: `seeds.iter().flat_map(|s| garden::tools::tend(s)).collect()`.'
