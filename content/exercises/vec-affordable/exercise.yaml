@@ -1,0 +1,19 @@
+kind: code
+prompt:
+  es: 'Escribe `affordable(prices, budget)`: devuelve un `Vec` nuevo con los precios menores o iguales que `budget`, en el mismo orden en que aparecen.'
+  en: 'Write `affordable(prices, budget)`: it returns a new `Vec` with the prices less than or equal to `budget`, in the same order they appear.'
+goals:
+  keeps_cheap_ones:
+    es: 'Con precios `[3, 8, 5, 12, 1]` y 5 monedas da `[3, 5, 1]`'
+    en: 'With prices `[3, 8, 5, 12, 1]` and 5 coins it gives `[3, 5, 1]`'
+  nothing_affordable:
+    es: 'Con precios `[9, 7]` y 2 monedas da un vector vacío'
+    en: 'With prices `[9, 7]` and 2 coins it gives an empty vector'
+  empty_market:
+    es: 'Sin precios da un vector vacío'
+    en: 'With no prices it gives an empty vector'
+hints:
+  - es: 'Empieza con `let mut result = Vec::new();` y termina devolviendo `result`.'
+    en: 'Start with `let mut result = Vec::new();` and end by returning `result`.'
+  - es: 'Recorre con `for &price in prices` y haz `result.push(price)` si `price <= budget`.'
+    en: 'Loop with `for &price in prices` and do `result.push(price)` if `price <= budget`.'

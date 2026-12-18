@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué devuelve `map.entry(clave).or_insert(0)`?'
+  en: 'What does `map.entry(key).or_insert(0)` return?'
+options:
+  - es: 'Una referencia mutable (`&mut`) al valor de esa clave, que ya estaba o que acaba de ponerse a 0.'
+    en: 'A mutable reference (`&mut`) to that key''s value, which was already there or was just set to 0.'
+  - es: 'Siempre `0`.'
+    en: 'Always `0`.'
+  - es: 'Un `Option` con el valor viejo.'
+    en: 'An `Option` with the old value.'
+answer: 0
+explain:
+  es: 'Por eso se puede escribir `*map.entry(clave).or_insert(0) += 1;`: el `*` llega al valor que vive dentro del mapa.'
+  en: 'That is why you can write `*map.entry(key).or_insert(0) += 1;`: the `*` reaches the value that lives inside the map.'
+hints:
+  - es: '¿Cómo podrías sumar 1 al valor del mapa si no te diera una referencia?'
+    en: 'How could you add 1 to the map''s value if it did not give you a reference?'

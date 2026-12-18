@@ -1,0 +1,19 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: de una lista de precios, quédate con los mayores que 3, duplícalos y guárdalos en un `Vec`. Debe imprimir `[10, 18]`.'
+  en: 'Put the lines in order: from a list of prices, keep those greater than 3, double them and store them in a `Vec`. It must print `[10, 18]`.'
+lines:
+  - fn main() {
+  - '    let prices = vec![5, 2, 9, 1];'
+  - '    let result: Vec<u32> = prices'
+  - '        .iter()'
+  - '        .filter(|&&p| p > 3)'
+  - '        .map(|p| p * 2)'
+  - '        .collect();'
+  - '    println!("{result:?}");'
+  - '}'
+hints:
+  - es: 'La cadena empieza sacando un iterador y termina coleccionando.'
+    en: 'The chain starts by getting an iterator and ends by collecting.'
+  - es: 'Primero se filtra y después se transforma: así solo se duplican los que pasan.'
+    en: 'First filter, then transform: that way only the ones that pass are doubled.'

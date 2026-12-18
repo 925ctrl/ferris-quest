@@ -1,0 +1,24 @@
+kind: code
+prompt:
+  es: 'Escribe `receipt_total(note)`: cada línea de la nota es `cantidad precio`, por ejemplo `"3 2"` (3 unidades a 2 monedas). Devuelve la suma de cantidad × precio de todas las líneas. Ignora las líneas vacías o que no tengan dos números.'
+  en: 'Write `receipt_total(note)`: each line of the note is `amount price`, for example `"3 2"` (3 units at 2 coins). Return the sum of amount × price over all lines. Ignore lines that are empty or do not have two numbers.'
+goals:
+  adds_lines:
+    es: '`"3 2\n1 10\n4 1"` da 20'
+    en: '`"3 2\n1 10\n4 1"` gives 20'
+  messy_spaces:
+    es: '`"  2   5 \n\n 1 1"` da 11'
+    en: '`"  2   5 \n\n 1 1"` gives 11'
+  skips_bad_lines:
+    es: '`"2 3\nmucho 4\n5\n1 x"` da 6'
+    en: '`"2 3\nmucho 4\n5\n1 x"` gives 6'
+  empty_note:
+    es: 'Una nota vacía da 0'
+    en: 'An empty note gives 0'
+hints:
+  - es: 'Recorre con `for line in note.lines()` y, en cada una, `let mut words = line.split_whitespace();`.'
+    en: 'Loop with `for line in note.lines()` and, for each one, `let mut words = line.split_whitespace();`.'
+  - es: 'Saca los dos trozos con `words.next()` y conviértelos con `parse::<u32>()`. Un `match` sobre la pareja `(a, b)` con un brazo `(Some(Ok(a)), Some(Ok(b)))` te da los dos números a la vez.'
+    en: 'Take the two pieces with `words.next()` and convert them with `parse::<u32>()`. A `match` on the pair `(a, b)` with a `(Some(Ok(a)), Some(Ok(b)))` arm gives you both numbers at once.'
+  - es: 'Para convertir un `Option<&str>` en `Option<Result<u32, _>>` puedes usar `words.next().map(|w| w.parse::<u32>())`.'
+    en: 'To turn an `Option<&str>` into an `Option<Result<u32, _>>` you can use `words.next().map(|w| w.parse::<u32>())`.'

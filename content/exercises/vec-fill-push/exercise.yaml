@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: crea una cesta vacía que se pueda cambiar, añade dos frutas e imprime cuántas hay. Debe imprimir `2 frutas`.'
+  en: 'Fill in the gaps: create an empty basket that can change, add two fruits and print how many there are. It must print `2 frutas`.'
+code: |-
+  fn main() {
+      let ___ basket = ___::new();
+      basket.___("kiwi");
+      basket.___("fresa");
+      println!("{} frutas", basket.___());
+  }
+answers: ['mut', 'Vec', 'push', 'push', 'len']
+hints:
+  - es: 'Para cambiar el vector, la variable necesita una palabra clave antes del nombre.'
+    en: 'To change the vector, the variable needs a keyword before its name.'
+  - es: 'El tipo de la lista que crece es `Vec`; su método para añadir al final es `push`.'
+    en: 'The growable list type is `Vec`; its method to add at the end is `push`.'
+  - es: 'El método que da el número de elementos es el mismo que en `String`.'
+    en: 'The method that gives the number of elements is the same as on `String`.'

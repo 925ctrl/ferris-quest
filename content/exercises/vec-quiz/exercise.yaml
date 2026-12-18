@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tienes `let v = vec![10, 20, 30];`. ¿Qué pasa con `v.get(3)`?'
+  en: 'You have `let v = vec![10, 20, 30];`. What happens with `v.get(3)`?'
+options:
+  - es: 'Devuelve `None`.'
+    en: 'It returns `None`.'
+  - es: 'Devuelve `Some(&30)`.'
+    en: 'It returns `Some(&30)`.'
+  - es: El programa se detiene con un panic.
+    en: The program stops with a panic.
+answer: 0
+explain:
+  es: 'Las posiciones van de 0 a 2, así que la 3 no existe. `get` lo indica con `None`; el que haría panic es `v[3]`.'
+  en: 'Positions go from 0 to 2, so 3 does not exist. `get` says so with `None`; the one that would panic is `v[3]`.'
+hints:
+  - es: Cuenta desde 0. ¿Cuál es la última posición válida?
+    en: Count from 0. What is the last valid position?

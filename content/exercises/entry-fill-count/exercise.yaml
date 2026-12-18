@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: cuenta cuántas veces aparece cada letra de `"banana"`. Debe imprimir `a: 3`.'
+  en: 'Fill in the gaps: count how many times each letter of `"banana"` appears. It must print `a: 3`.'
+code: |-
+  use std::collections::HashMap;
+
+  fn main() {
+      let mut counts = HashMap::new();
+      for c in "banana".chars() {
+          ___counts.___(c).___(0) += 1;
+      }
+      println!("a: {}", counts[&'a']);
+  }
+answers: ['*', 'entry', 'or_insert']
+hints:
+  - es: 'Primero miras el hueco de la clave y, si está vacío, pones 0.'
+    en: 'First you look at the key''s slot and, if it is empty, put 0 there.'
+  - es: 'Te devuelve una referencia mutable: para sumarle 1 necesitas desreferenciarla.'
+    en: 'It gives you a mutable reference: to add 1 to it you need to dereference it.'

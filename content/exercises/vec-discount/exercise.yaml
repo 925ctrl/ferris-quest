@@ -1,0 +1,21 @@
+kind: code
+prompt:
+  es: 'Escribe `discount(prices, off)`: resta `off` a cada precio del vector, cambiándolo en su sitio, pero ningún precio puede bajar de 1. Después ordénalo de menor a mayor.'
+  en: 'Write `discount(prices, off)`: subtract `off` from each price in the vector, changing it in place, but no price can drop below 1. Then sort it from lowest to highest.'
+goals:
+  lowers_and_sorts:
+    es: '`[10, 4, 7]` con 2 de rebaja queda `[2, 5, 8]`'
+    en: '`[10, 4, 7]` with 2 off becomes `[2, 5, 8]`'
+  never_below_one:
+    es: '`[3, 1, 6]` con 5 de rebaja queda `[1, 1, 1]`'
+    en: '`[3, 1, 6]` with 5 off becomes `[1, 1, 1]`'
+  empty_stall:
+    es: 'Un vector vacío sigue vacío'
+    en: 'An empty vector stays empty'
+hints:
+  - es: 'Recorre con `for price in prices.iter_mut()` o, como `prices` ya es `&mut Vec<u32>`, con `for price in prices`.'
+    en: 'Loop with `for price in prices.iter_mut()` or, since `prices` is already a `&mut Vec<u32>`, with `for price in prices`.'
+  - es: 'Si `*price > off`, resta; si no, pon `*price = 1`. Restar más de lo que hay en un `u32` haría overflow.'
+    en: 'If `*price > off`, subtract; otherwise set `*price = 1`. Subtracting more than there is from a `u32` would overflow.'
+  - es: 'Al final, `prices.sort();`.'
+    en: 'At the end, `prices.sort();`.'

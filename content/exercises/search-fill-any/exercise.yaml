@@ -1,0 +1,19 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: comprueba si algún producto está agotado, si todos cuestan menos de 10 y dónde está el primero agotado. Debe imprimir `true true Some(1)`.'
+  en: 'Fill in the gaps: check whether any item is sold out, whether all of them cost less than 10, and where the first sold-out one is. It must print `true true Some(1)`.'
+code: |-
+  fn main() {
+      let stock = vec![4, 0, 7, 0];
+      let prices = vec![3, 8, 5, 1];
+      let sold_out = stock.iter().___(|&n| n == 0);
+      let cheap = prices.iter().___(|&p| p < 10);
+      let first = stock.iter().___(|&n| n == 0);
+      println!("{sold_out} {cheap} {first:?}");
+  }
+answers: ['any', 'all', 'position']
+hints:
+  - es: '"¿Hay alguno...?" y "¿son todos...?" en inglés.'
+    en: '"Is there any...?" and "are they all...?".'
+  - es: 'El método que da la posición del primero que cumple la condición.'
+    en: 'The method that gives the position of the first one that meets the condition.'

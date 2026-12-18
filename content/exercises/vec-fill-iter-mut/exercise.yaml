@@ -1,0 +1,18 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: duplica todos los precios del vector, cambiándolo en su sitio. Debe imprimir `[4, 10, 6]`.'
+  en: 'Fill in the gaps: double every price in the vector, changing it in place. It must print `[4, 10, 6]`.'
+code: |-
+  fn main() {
+      let mut prices = vec![2, 5, 3];
+      for price in ___ prices {
+          ___price *= 2;
+      }
+      println!("{prices:?}");
+  }
+answers: ['&mut', '*']
+hints:
+  - es: 'Para cambiar cada elemento, el bucle recorre una referencia mutable.'
+    en: 'To change each element, the loop goes over a mutable reference.'
+  - es: '`price` es una referencia; para llegar al valor de verdad se usa el operador de desreferencia.'
+    en: '`price` is a reference; to reach the real value you use the dereference operator.'

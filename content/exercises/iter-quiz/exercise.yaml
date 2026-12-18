@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Tienes `let v: Vec<u32> = Vec::new();`. ¿Qué da `v.iter().max()`?'
+  en: 'You have `let v: Vec<u32> = Vec::new();`. What does `v.iter().max()` give?'
+options:
+  - es: '`None`'
+    en: '`None`'
+  - es: '`0`'
+    en: '`0`'
+  - es: El programa se detiene con un panic.
+    en: The program stops with a panic.
+answer: 0
+explain:
+  es: 'Un iterador vacío no tiene máximo, así que `max()` devuelve un `Option` y aquí es `None`.'
+  en: 'An empty iterator has no maximum, so `max()` returns an `Option` and here it is `None`.'
+hints:
+  - es: '¿Cuál es el mayor elemento de una lista sin elementos?'
+    en: 'What is the largest element of a list with no elements?'

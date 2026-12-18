@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Haces `m.insert("pan", 2);` y después `m.insert("pan", 5);`. ¿Qué da `m.get("pan")`?'
+  en: 'You do `m.insert("pan", 2);` and then `m.insert("pan", 5);`. What does `m.get("pan")` give?'
+options:
+  - es: '`Some(&5)`'
+    en: '`Some(&5)`'
+  - es: '`Some(&2)`'
+    en: '`Some(&2)`'
+  - es: 'Los dos valores, porque hay dos `"pan"`.'
+    en: 'Both values, because there are two `"pan"`.'
+answer: 0
+explain:
+  es: 'Cada clave aparece una sola vez. El segundo `insert` reemplaza el valor viejo (y lo devuelve como `Some(2)`).'
+  en: 'Each key appears only once. The second `insert` replaces the old value (and returns it as `Some(2)`).'
+hints:
+  - es: '¿Puede una clave estar dos veces en un `HashMap`?'
+    en: 'Can a key be in a `HashMap` twice?'

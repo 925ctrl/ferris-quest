@@ -1,0 +1,22 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: trae `HashMap`, guarda un precio y léelo con un valor por defecto. Debe imprimir `piña: 4, mora: 0`.'
+  en: 'Fill in the gaps: bring in `HashMap`, store a price and read it with a default value. It must print `piña: 4, mora: 0`.'
+code: |-
+  use std::collections::___;
+
+  fn main() {
+      let mut prices = HashMap::new();
+      prices.___("piña", 4);
+      let pina = prices.___("piña").copied().unwrap_or(0);
+      let mora = prices.get("mora").copied().___(0);
+      println!("piña: {pina}, mora: {mora}");
+  }
+answers: ['HashMap', 'insert', 'get', 'unwrap_or']
+hints:
+  - es: 'Los mapas viven en `std::collections`.'
+    en: 'Maps live in `std::collections`.'
+  - es: 'Para guardar se usa `insert`; para leer, `get`.'
+    en: 'To store you use `insert`; to read, `get`.'
+  - es: 'El método de `Option` que da el valor o uno por defecto.'
+    en: 'The `Option` method that gives the value or a default one.'
