@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: un struct que guarda un trozo de texto prestado. Debe imprimir `Once upon a time`.'
+  en: 'Fill in the gaps: a struct that holds a borrowed piece of text. It must print `Once upon a time`.'
+code: |-
+  struct Excerpt___ {
+      part: ___ str,
+  }
+
+  fn main() {
+      let scroll = String::from("Once upon a time. The end.");
+      let quote = Excerpt { part: scroll.split('.').next().unwrap_or("") };
+      println!("{}", quote.part);
+  }
+answers: ["<'a>", "&'a"]
+hints:
+  - es: 'El lifetime se declara después del nombre del struct, como un genérico.'
+    en: 'The lifetime is declared after the struct''s name, like a generic.'
+  - es: 'El campo es una referencia con ese lifetime.'
+    en: 'The field is a reference with that lifetime.'

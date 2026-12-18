@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Qué es un trait?'
+  en: 'What is a trait?'
+options:
+  - es: 'Una lista de métodos con nombre que distintos tipos pueden implementar, cada uno a su manera.'
+    en: 'A named list of methods that different types can implement, each in its own way.'
+  - es: 'Un struct especial que guarda funciones.'
+    en: 'A special struct that stores functions.'
+  - es: 'Otra forma de escribir un enum.'
+    en: 'Another way of writing an enum.'
+answer: 0
+explain:
+  es: 'El trait define el contrato (las firmas) y cada `impl Trait for Tipo` lo cumple con su propio código.'
+  en: 'The trait defines the contract (the signatures) and each `impl Trait for Type` fulfills it with its own code.'
+hints:
+  - es: 'Piensa en `Display`: muchos tipos saben imprimirse, pero cada uno a su modo.'
+    en: 'Think of `Display`: many types know how to print themselves, but each in its own way.'

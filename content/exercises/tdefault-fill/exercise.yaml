@@ -1,0 +1,33 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: el método por defecto `introduce` usa los otros dos métodos del trait. Debe imprimir `I am the frog and I say croak`.'
+  en: 'Fill in the gaps: the default `introduce` method uses the trait''s other two methods. It must print `I am the frog and I say croak`.'
+code: |-
+  trait Creature {
+      fn name(&self) -> String;
+      fn sound(&self) -> String;
+
+      fn introduce(&self) -> String {
+          format!("I am {} and I say {}", ___.name(), ___.sound())
+      }
+  }
+
+  struct Frog;
+
+  impl Creature for Frog {
+      fn name(&self) -> String {
+          String::from("the frog")
+      }
+
+      fn sound(&self) -> String {
+          String::from("croak")
+      }
+  }
+
+  fn main() {
+      println!("{}", Frog.introduce());
+  }
+answers: ['self', 'self']
+hints:
+  - es: 'Dentro de un método, ¿cómo se llama el valor sobre el que se llamó?'
+    en: 'Inside a method, what is the value it was called on called?'

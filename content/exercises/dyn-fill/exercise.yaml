@@ -1,0 +1,34 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: un grimorio con hechizos de tipos distintos. Debe imprimir `Fire! Ice!`.'
+  en: 'Fill in the gaps: a spellbook with spells of different types. It must print `Fire! Ice!`.'
+code: |-
+  trait Spell {
+      fn cast(&self) -> String;
+  }
+
+  struct Fireball;
+  struct Frost;
+
+  impl Spell for Fireball {
+      fn cast(&self) -> String {
+          String::from("Fire!")
+      }
+  }
+
+  impl Spell for Frost {
+      fn cast(&self) -> String {
+          String::from("Ice!")
+      }
+  }
+
+  fn main() {
+      let book: Vec<Box<___ Spell>> = vec![___(Fireball), Box::new(Frost)];
+      println!("{} {}", book[0].cast(), book[1].cast());
+  }
+answers: ['dyn', 'Box::new']
+hints:
+  - es: 'La palabra que dice "algún tipo que implemente este trait".'
+    en: 'The word that says "some type that implements this trait".'
+  - es: 'Cada hechizo se mete en su caja igual que `Frost`.'
+    en: 'Each spell goes into its box just like `Frost`.'

@@ -1,0 +1,30 @@
+kind: code
+prompt:
+  es: 'Haz que `Gold` se comporte como un número. Deriva `Debug`, `Clone`, `Copy`, `PartialEq`, `PartialOrd` y `Default`. Implementa `Add` (sumar dos `Gold` da otro `Gold`) y `Display` (`Gold(12)` se imprime `12 gold`). Después escribe `total(purses)`, que suma el oro de todas las bolsas usando tu `+`.'
+  en: 'Make `Gold` behave like a number. Derive `Debug`, `Clone`, `Copy`, `PartialEq`, `PartialOrd` and `Default`. Implement `Add` (adding two `Gold`s gives another `Gold`) and `Display` (`Gold(12)` prints as `12 gold`). Then write `total(purses)`, which adds up the gold of every purse using your `+`.'
+goals:
+  adds_gold:
+    es: '`Gold(3) + Gold(4)` da `Gold(7)`'
+    en: '`Gold(3) + Gold(4)` gives `Gold(7)`'
+  compares_gold:
+    es: '`Gold(2) < Gold(5)` es `true`'
+    en: '`Gold(2) < Gold(5)` is `true`'
+  copies_gold:
+    es: 'Después de `let b = a;`, `a` sigue usándose (es `Copy`)'
+    en: 'After `let b = a;`, `a` can still be used (it is `Copy`)'
+  shows_gold:
+    es: '`Gold(12).to_string()` da `"12 gold"`'
+    en: '`Gold(12).to_string()` gives `"12 gold"`'
+  defaults_to_zero:
+    es: '`Gold::default()` da `Gold(0)`'
+    en: '`Gold::default()` gives `Gold(0)`'
+  totals_purses:
+    es: '`total(&[Gold(1), Gold(2), Gold(3)])` da `Gold(6)` y `total(&[])` da `Gold(0)`'
+    en: '`total(&[Gold(1), Gold(2), Gold(3)])` gives `Gold(6)` and `total(&[])` gives `Gold(0)`'
+hints:
+  - es: '`#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]` justo encima de `pub struct Gold`.'
+    en: '`#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]` right above `pub struct Gold`.'
+  - es: '`impl Add for Gold { type Output = Gold; fn add(self, other: Gold) -> Gold { Gold(self.0 + other.0) } }`.'
+    en: '`impl Add for Gold { type Output = Gold; fn add(self, other: Gold) -> Gold { Gold(self.0 + other.0) } }`.'
+  - es: 'En `total`, empieza con `let mut sum = Gold::default();` y suma cada bolsa con `sum = sum + *purse;`.'
+    en: 'In `total`, start with `let mut sum = Gold::default();` and add each purse with `sum = sum + *purse;`.'

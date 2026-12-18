@@ -1,0 +1,21 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: `Rank` tiene que poder compararse con `==` y ordenarse. Debe imprimir `[Apprentice, Mage, Archmage] true`.'
+  en: 'Fill in the gaps: `Rank` must be comparable with `==` and sortable. It must print `[Apprentice, Mage, Archmage] true`.'
+code: |-
+  #[derive(Debug, Clone, Copy, ___, Eq, ___, Ord)]
+  enum Rank {
+      Apprentice,
+      Mage,
+      Archmage,
+  }
+
+  fn main() {
+      let mut ranks = vec![Rank::Archmage, Rank::Apprentice, Rank::Mage];
+      ranks.sort();
+      println!("{:?} {}", ranks, ranks[0] == Rank::Apprentice);
+  }
+answers: ['PartialEq', 'PartialOrd']
+hints:
+  - es: '`Eq` necesita a su versión "parcial", y `Ord` también.'
+    en: '`Eq` needs its "partial" version, and so does `Ord`.'

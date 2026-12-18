@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Quieres un `Vec` con un `Fireball` y un `Frost`, que implementan el trait `Spell`. ¿Qué tipo usas?'
+  en: 'You want a `Vec` with a `Fireball` and a `Frost`, which implement the `Spell` trait. Which type do you use?'
+options:
+  - es: '`Vec<Box<dyn Spell>>`'
+    en: '`Vec<Box<dyn Spell>>`'
+  - es: '`Vec<Spell>`'
+    en: '`Vec<Spell>`'
+  - es: '`Vec<impl Spell>`'
+    en: '`Vec<impl Spell>`'
+answer: 0
+explain:
+  es: 'Cada tipo ocupa un tamaño distinto, así que van en cajas. `Box<dyn Spell>` es "una caja con cualquier cosa que implemente `Spell`".'
+  en: 'Each type takes up a different size, so they go in boxes. `Box<dyn Spell>` is "a box with anything that implements `Spell`".'
+hints:
+  - es: 'Un trait no es un tipo por sí solo: hace falta `dyn` y algo que lo guarde.'
+    en: 'A trait is not a type on its own: it needs `dyn` and something to hold it.'

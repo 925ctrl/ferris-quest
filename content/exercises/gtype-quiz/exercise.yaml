@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Con `struct Pair<T> { left: T, right: T }`, ¿cuál de estos valores NO compila?'
+  en: 'With `struct Pair<T> { left: T, right: T }`, which of these values does NOT compile?'
+options:
+  - es: '`Pair { left: 3, right: "ocho" }`'
+    en: '`Pair { left: 3, right: "eight" }`'
+  - es: '`Pair { left: 3, right: 8 }`'
+    en: '`Pair { left: 3, right: 8 }`'
+  - es: '`Pair { left: "rana", right: "sapo" }`'
+    en: '`Pair { left: "frog", right: "toad" }`'
+answer: 0
+explain:
+  es: 'Los dos campos usan el mismo `T`, así que tienen que ser del mismo tipo. Para tipos distintos harían falta dos genéricos, como `Pair<T, U>`.'
+  en: 'Both fields use the same `T`, so they must have the same type. For different types you would need two generics, like `Pair<T, U>`.'
+hints:
+  - es: '`T` solo puede ser un tipo a la vez.'
+    en: '`T` can only be one type at a time.'

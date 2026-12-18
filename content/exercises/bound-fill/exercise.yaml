@@ -1,0 +1,30 @@
+kind: fill
+prompt:
+  es: 'Completa el hueco: `announce` acepta una referencia a cualquier tipo que implemente `Describe`. Debe imprimir `Here comes the wizard Merlin`.'
+  en: 'Fill in the gap: `announce` accepts a reference to any type that implements `Describe`. It must print `Here comes the wizard Merlin`.'
+code: |-
+  trait Describe {
+      fn describe(&self) -> String;
+  }
+
+  struct Wizard {
+      name: String,
+  }
+
+  impl Describe for Wizard {
+      fn describe(&self) -> String {
+          format!("the wizard {}", self.name)
+      }
+  }
+
+  fn announce(item: &___) {
+      println!("Here comes {}", item.describe());
+  }
+
+  fn main() {
+      announce(&Wizard { name: String::from("Merlin") });
+  }
+answers: ['impl Describe']
+hints:
+  - es: 'Es el atajo de "cualquier tipo que implemente este trait".'
+    en: 'It is the shortcut for "any type that implements this trait".'

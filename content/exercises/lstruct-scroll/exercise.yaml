@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: '`Scroll<''a>` guarda una referencia a un texto. Escribe sus métodos, devolviendo trozos del texto original (no del pergamino): `title()` da la primera línea sin espacios alrededor, o `""` si no hay; `lines_with(word)` da las líneas que contienen `word`, en orden; y `longest_line()` da la línea más larga (la primera si hay empate) o `None`. Los resultados tienen que poder usarse aunque el `Scroll` ya no exista.'
+  en: '`Scroll<''a>` holds a reference to a text. Write its methods, returning pieces of the original text (not of the scroll): `title()` gives the first line without the spaces around it, or `""` if there is none; `lines_with(word)` gives the lines that contain `word`, in order; and `longest_line()` gives the longest line (the first on a tie) or `None`. The results must be usable even after the `Scroll` is gone.'
+goals:
+  reads_title:
+    es: 'El título de `"  The Frog King \nonce\n"` es `"The Frog King"`'
+    en: 'The title of `"  The Frog King \nonce\n"` is `"The Frog King"`'
+  empty_title:
+    es: 'El título de `""` es `""`'
+    en: 'The title of `""` is `""`'
+  title_outlives_scroll:
+    es: 'El título se puede usar después de soltar el `Scroll`'
+    en: 'The title can be used after the `Scroll` is dropped'
+  finds_lines:
+    es: '`lines_with("frog")` da las líneas que contienen `"frog"`, aunque el `Scroll` ya no exista'
+    en: '`lines_with("frog")` gives the lines that contain `"frog"`, even after the `Scroll` is gone'
+  finds_longest_line:
+    es: '`longest_line()` da la primera línea más larga, y `None` para un texto vacío'
+    en: '`longest_line()` gives the first longest line, and `None` for an empty text'
+hints:
+  - es: 'Por la tercera regla de elisión, `fn title(&self) -> &str` ataría el resultado a `self`. Escribe `-> &''a str`.'
+    en: 'By the third elision rule, `fn title(&self) -> &str` would tie the result to `self`. Write `-> &''a str`.'
+  - es: '`self.text.lines().next().unwrap_or("").trim()` para el título; `self.text.lines().filter(|l| l.contains(word)).collect()` para buscar.'
+    en: '`self.text.lines().next().unwrap_or("").trim()` for the title; `self.text.lines().filter(|l| l.contains(word)).collect()` to search.'
+  - es: 'En `longest_line`, `let mut best = self.text.lines().next()?;` y recorre todas comparando con `>`.'
+    en: 'In `longest_line`, `let mut best = self.text.lines().next()?;` and go over all of them comparing with `>`.'

@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Escribe tres funciones genéricas, con los bounds justos: `count_equal(items, target)` cuenta cuántos elementos son iguales a `target`; `largest(items)` da `Some(&mayor)` o `None` si la lista está vacía (si hay empate, el primero); y `swap(pair)` da la tupla con los dos valores cambiados de sitio.'
+  en: 'Write three generic functions, with just the bounds they need: `count_equal(items, target)` counts how many elements are equal to `target`; `largest(items)` gives `Some(&largest)` or `None` if the list is empty (on a tie, the first one); and `swap(pair)` gives the tuple with both values switched around.'
+goals:
+  counts_numbers:
+    es: '`count_equal(&[1, 2, 1, 1], &1)` da 3'
+    en: '`count_equal(&[1, 2, 1, 1], &1)` gives 3'
+  counts_words:
+    es: '`count_equal(&["frog", "toad"], &"newt")` da 0'
+    en: '`count_equal(&["frog", "toad"], &"newt")` gives 0'
+  finds_largest:
+    es: '`largest(&[3, 9, 2])` da `Some(&9)` y `largest(&[''a'', ''z''])` da `Some(&''z'')`'
+    en: '`largest(&[3, 9, 2])` gives `Some(&9)` and `largest(&[''a'', ''z''])` gives `Some(&''z'')`'
+  largest_of_empty:
+    es: '`largest` de una lista vacía da `None`'
+    en: '`largest` of an empty list gives `None`'
+  swaps_pair:
+    es: '`swap((1, "one"))` da `("one", 1)`'
+    en: '`swap((1, "one"))` gives `("one", 1)`'
+hints:
+  - es: '`count_equal<T: PartialEq>(items: &[T], target: &T)`: cuenta con `items.iter().filter(|&item| item == target).count()`.'
+    en: '`count_equal<T: PartialEq>(items: &[T], target: &T)`: count with `items.iter().filter(|&item| item == target).count()`.'
+  - es: 'En `largest`, `let mut best = items.first()?;` y después recorre comparando con `>` (estricto, para que gane el primero). ¡Funciona porque la función devuelve `Option`!'
+    en: 'In `largest`, `let mut best = items.first()?;` and then go over the items comparing with `>` (strict, so the first one wins). It works because the function returns an `Option`!'
+  - es: '`swap` no necesita bounds: `fn swap<A, B>(pair: (A, B)) -> (B, A)`.'
+    en: '`swap` needs no bounds: `fn swap<A, B>(pair: (A, B)) -> (B, A)`.'

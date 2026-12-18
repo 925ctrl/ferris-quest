@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Completa el trait `Guard` y dos guardianes. Los métodos por defecto: `title()` da `"<name> (<power>)"` y `can_stop(attack)` da `true` si `power() >= attack`. `Knight` se llama como su campo `name` y su poder es `level * 10`. `Golem` se llama `"Golem"`, su poder es 50 y **sobrescribe** `can_stop`: para cualquier ataque menor que 100.'
+  en: 'Complete the `Guard` trait and two guards. The default methods: `title()` gives `"<name> (<power>)"` and `can_stop(attack)` gives `true` if `power() >= attack`. `Knight` is named after its `name` field and its power is `level * 10`. `Golem` is called `"Golem"`, its power is 50 and it **overrides** `can_stop`: it stops any attack below 100.'
+goals:
+  knight_basics:
+    es: 'Un `Knight` llamado `"Ana"` de nivel 3 tiene poder 30 y título `"Ana (30)"`'
+    en: 'A `Knight` named `"Ana"` at level 3 has power 30 and title `"Ana (30)"`'
+  knight_uses_default:
+    es: 'Ese caballero para un ataque de 30 pero no uno de 31'
+    en: 'That knight stops an attack of 30 but not one of 31'
+  golem_basics:
+    es: 'El `Golem` tiene poder 50 y título `"Golem (50)"`'
+    en: 'The `Golem` has power 50 and title `"Golem (50)"`'
+  golem_overrides:
+    es: 'El `Golem` para un ataque de 99 pero no uno de 100'
+    en: 'The `Golem` stops an attack of 99 but not one of 100'
+hints:
+  - es: 'Los métodos por defecto llaman a los obligatorios: `format!("{} ({})", self.name(), self.power())`.'
+    en: 'The default methods call the required ones: `format!("{} ({})", self.name(), self.power())`.'
+  - es: 'En `impl Guard for Golem`, escribe `name`, `power` y también `can_stop`, con tu propia regla.'
+    en: 'In `impl Guard for Golem`, write `name`, `power` and also `can_stop`, with your own rule.'
