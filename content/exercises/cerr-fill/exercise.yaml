@@ -1,0 +1,24 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: enseña a `Leak` a imprimirse con `{}`. Debe imprimir `the boat is losing 3 liters`.'
+  en: 'Fill in the gaps: teach `Leak` how to print itself with `{}`. It must print `the boat is losing 3 liters`.'
+code: |-
+  use std::fmt;
+
+  struct Leak(u32);
+
+  impl fmt::___ for Leak {
+      fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+          ___(f, "the boat is losing {} liters", self.0)
+      }
+  }
+
+  fn main() {
+      println!("{}", Leak(3));
+  }
+answers: ['Display', 'write!']
+hints:
+  - es: 'El trait que usa `{}` se llama como "mostrar" en inglés.'
+    en: 'The trait used by `{}` is the English word for "show".'
+  - es: 'Es como `format!`, pero escribe en `f`.'
+    en: 'It is like `format!`, but writes into `f`.'

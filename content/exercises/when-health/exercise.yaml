@@ -1,0 +1,27 @@
+kind: code
+prompt:
+  es: 'Haz que `Health` sea siempre válida. `Health::new(points, max)` da `Err("max must be positive")` si `max` es 0, `Err("<points> is over the max of <max>")` si `points > max`, y si no, la vida. Después: `points()` da los puntos; `damage(amount)` resta sin bajar de 0 (sin panic); `heal(amount)` suma sin pasar de `max`; e `is_dead()` dice si los puntos son 0.'
+  en: 'Make `Health` always valid. `Health::new(points, max)` gives `Err("max must be positive")` if `max` is 0, `Err("<points> is over the max of <max>")` if `points > max`, and otherwise the health. Then: `points()` gives the points; `damage(amount)` subtracts without going below 0 (no panic); `heal(amount)` adds without going over `max`; and `is_dead()` says whether the points are 0.'
+goals:
+  creates_valid:
+    es: '`Health::new(7, 10)` funciona y `points()` da 7'
+    en: '`Health::new(7, 10)` works and `points()` gives 7'
+  rejects_zero_max:
+    es: '`Health::new(0, 0)` da `Err("max must be positive")`'
+    en: '`Health::new(0, 0)` gives `Err("max must be positive")`'
+  rejects_over_max:
+    es: '`Health::new(12, 10)` da `Err("12 is over the max of 10")`'
+    en: '`Health::new(12, 10)` gives `Err("12 is over the max of 10")`'
+  damage_stops_at_zero:
+    es: 'Con 7 puntos, `damage(3)` deja 4 y después `damage(50)` deja 0 y `is_dead()` es `true`'
+    en: 'With 7 points, `damage(3)` leaves 4 and then `damage(50)` leaves 0 and `is_dead()` is `true`'
+  heal_stops_at_max:
+    es: 'Con 7 de 10, `heal(2)` deja 9 y después `heal(50)` deja 10'
+    en: 'With 7 out of 10, `heal(2)` leaves 9 and then `heal(50)` leaves 10'
+hints:
+  - es: 'En `new`, dos `if` con `return Err(...)` y al final `Ok(Health { points, max })`.'
+    en: 'In `new`, two `if`s with `return Err(...)` and at the end `Ok(Health { points, max })`.'
+  - es: '`self.points - amount` provoca un panic si `amount` es mayor. `self.points.saturating_sub(amount)` se queda en 0.'
+    en: '`self.points - amount` panics if `amount` is bigger. `self.points.saturating_sub(amount)` stops at 0.'
+  - es: 'Para curar: `self.points = (self.points + amount).min(self.max);`.'
+    en: 'To heal: `self.points = (self.points + amount).min(self.max);`.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Dentro de una función que devuelve `Result<u32, ParseIntError>`, ¿qué hace `let n: u32 = text.parse()?;` si `text` es `"abc"`?'
+  en: 'Inside a function that returns `Result<u32, ParseIntError>`, what does `let n: u32 = text.parse()?;` do if `text` is `"abc"`?'
+options:
+  - es: 'La función termina ahí y devuelve `Err` con el error de `parse`.'
+    en: 'The function ends there and returns `Err` with the error from `parse`.'
+  - es: 'Provoca un panic, como `unwrap`.'
+    en: 'It panics, like `unwrap`.'
+  - es: '`n` vale 0 y la función sigue.'
+    en: '`n` is 0 and the function goes on.'
+answer: 0
+explain:
+  es: '`?` nunca provoca un panic: pasa el error hacia arriba, a quien llamó a la función.'
+  en: '`?` never panics: it passes the error up, to whoever called the function.'
+hints:
+  - es: '`?` es un atajo para un `match` con `return Err(e)`.'
+    en: '`?` is a shortcut for a `match` with `return Err(e)`.'

@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: '¿Por qué es mejor un enum como `DepthError` que un `String` como tipo de error?'
+  en: 'Why is an enum like `DepthError` better than a `String` as an error type?'
+options:
+  - es: 'Porque quien llama puede hacer `match` sobre cada caso y decidir qué hacer, y el compilador comprueba que no se olvide ninguno.'
+    en: 'Because the caller can `match` on each case and decide what to do, and the compiler checks that none is forgotten.'
+  - es: 'Porque un `String` no se puede imprimir.'
+    en: 'Because a `String` cannot be printed.'
+  - es: 'Porque `Result` solo acepta enums como error.'
+    en: 'Because `Result` only accepts enums as errors.'
+answer: 0
+explain:
+  es: 'Con un texto solo puedes mostrarlo. Con un enum puedes reaccionar distinto a cada fallo, y con `Display` también mostrarlo bonito.'
+  en: 'With a text you can only show it. With an enum you can react differently to each failure, and with `Display` you can show it nicely too.'
+hints:
+  - es: '`Result<T, E>` acepta cualquier tipo como `E`.'
+    en: '`Result<T, E>` accepts any type as `E`.'

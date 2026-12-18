@@ -1,0 +1,16 @@
+kind: order
+prompt:
+  es: 'Ordena las líneas: primero el `use`, después `double`, que lee un número con `?` y devuelve el doble, y al final `main`, que la llama. Debe imprimir `Ok(42)`.'
+  en: 'Put the lines in order: first the `use`, then `double`, which reads a number with `?` and returns twice it, and finally `main`, which calls it. It must print `Ok(42)`.'
+lines:
+  - use std::num::ParseIntError;
+  - 'fn double(text: &str) -> Result<u32, ParseIntError> {'
+  - '    let n: u32 = text.trim().parse()?;'
+  - '    Ok(n * 2)'
+  - '}'
+  - fn main() {
+  - '    println!("{:?}", double(" 21 "));'
+  - '}'
+hints:
+  - es: 'Dentro de `double`, primero se lee el número y después se devuelve envuelto en `Ok`.'
+    en: 'Inside `double`, first the number is read and then it is returned wrapped in `Ok`.'

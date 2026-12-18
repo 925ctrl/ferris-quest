@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'En una función que devuelve `Option<u32>`, ¿qué pasa en `let n: u32 = word.parse()?;`?'
+  en: 'In a function that returns `Option<u32>`, what happens in `let n: u32 = word.parse()?;`?'
+options:
+  - es: 'No compila: `parse` da un `Result` y la función devuelve `Option`. Hay que escribir `word.parse().ok()?`.'
+    en: 'It does not compile: `parse` gives a `Result` and the function returns `Option`. You have to write `word.parse().ok()?`.'
+  - es: 'Si falla, la función devuelve `None` automáticamente.'
+    en: 'If it fails, the function returns `None` automatically.'
+  - es: 'Si falla, provoca un panic.'
+    en: 'If it fails, it panics.'
+answer: 0
+explain:
+  es: '`?` no convierte entre `Result` y `Option` por su cuenta. Con `.ok()` lo conviertes tú.'
+  en: '`?` does not convert between `Result` and `Option` on its own. With `.ok()` you convert it yourself.'
+hints:
+  - es: '¿Qué haría `?` con el error que lleva dentro el `Err`, si la función solo puede devolver `None`?'
+    en: 'What would `?` do with the error inside the `Err`, if the function can only return `None`?'

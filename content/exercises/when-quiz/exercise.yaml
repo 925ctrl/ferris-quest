@@ -1,0 +1,18 @@
+kind: quiz
+prompt:
+  es: 'Un programa pide al usuario cuántas ranas hay y el usuario escribe `"muchas"`. ¿Qué es lo correcto?'
+  en: 'A program asks the user how many frogs there are and the user types `"lots"`. What is the right thing to do?'
+options:
+  - es: 'Devolver un `Result` con un error, para poder avisar y pedirlo otra vez.'
+    en: 'Return a `Result` with an error, so you can warn and ask again.'
+  - es: 'Usar `unwrap()`: si el usuario se equivoca, que el programa pare.'
+    en: 'Use `unwrap()`: if the user makes a mistake, let the program stop.'
+  - es: 'Usar `unreachable!()`, porque no debería pasar.'
+    en: 'Use `unreachable!()`, because it should not happen.'
+answer: 0
+explain:
+  es: 'Que un usuario escriba mal es algo esperable, no un bug. Los panics son para fallos que solo pueden venir de un error del programador.'
+  en: 'A user typing something wrong is expected, not a bug. Panics are for failures that can only come from a programmer''s mistake.'
+hints:
+  - es: '¿Es un bug del programa o algo normal que puede pasar?'
+    en: 'Is it a bug in the program or something normal that can happen?'

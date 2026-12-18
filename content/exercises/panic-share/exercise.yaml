@@ -1,0 +1,22 @@
+kind: code
+prompt:
+  es: 'Escribe `share(coins, people)`, que reparte las monedas a partes iguales y devuelve `Some(lo que toca a cada uno)`, o `None` si no hay nadie (dividir entre 0 provoca un panic). Después escribe `open(bottle)`, que devuelve el contenido de la botella y, si está vacía (`None`), provoca un panic con el mensaje `the bottle is empty`.'
+  en: 'Write `share(coins, people)`, which splits the coins evenly and returns `Some(each person''s share)`, or `None` if there is nobody (dividing by 0 panics). Then write `open(bottle)`, which returns what is inside the bottle and, if it is empty (`None`), panics with the message `the bottle is empty`.'
+goals:
+  shares_evenly:
+    es: '`share(10, 3)` da `Some(3)`'
+    en: '`share(10, 3)` gives `Some(3)`'
+  nobody_to_share_with:
+    es: '`share(10, 0)` da `None` en vez de un panic'
+    en: '`share(10, 0)` gives `None` instead of a panic'
+  opens_full_bottle:
+    es: '`open(Some("tea"))` da `"tea"`'
+    en: '`open(Some("tea"))` gives `"tea"`'
+  empty_bottle_panics:
+    es: '`open(None)` provoca un panic con el mensaje `the bottle is empty`'
+    en: '`open(None)` panics with the message `the bottle is empty`'
+hints:
+  - es: 'En `share`, comprueba primero `if people == 0 { return None; }`.'
+    en: 'In `share`, check `if people == 0 { return None; }` first.'
+  - es: '`open` cabe en una línea: `bottle.expect("the bottle is empty")`.'
+    en: '`open` fits in one line: `bottle.expect("the bottle is empty")`.'

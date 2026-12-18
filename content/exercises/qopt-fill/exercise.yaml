@@ -1,0 +1,20 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: saca la primera palabra, su primera letra y devuélvela en mayúscula. Si algo falta, la función devuelve `None`. Debe imprimir `Some(''P'') None`.'
+  en: 'Fill in the gaps: take the first word, its first letter and return it in uppercase. If anything is missing, the function returns `None`. It must print `Some(''P'') None`.'
+code: |-
+  fn first_initial(text: &str) -> Option<char> {
+      let word = text.split_whitespace().next()___;
+      let c = word.chars().next()___;
+      ___(c.to_ascii_uppercase())
+  }
+
+  fn main() {
+      println!("{:?} {:?}", first_initial("  pantano"), first_initial("   "));
+  }
+answers: ['?', '?', 'Some']
+hints:
+  - es: 'Los dos primeros huecos son el mismo carácter: el que saca el valor o sale con `None`.'
+    en: 'The first two gaps are the same character: the one that takes the value out or leaves with `None`.'
+  - es: 'La función devuelve un `Option`, así que el valor final va envuelto.'
+    en: 'The function returns an `Option`, so the final value goes wrapped.'

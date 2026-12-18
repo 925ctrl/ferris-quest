@@ -1,0 +1,33 @@
+kind: code
+prompt:
+  es: 'Escribe `parse_expedition(text)`: lee líneas `clave = valor` (ignorando las vacías y las que empiezan por `#`) y devuelve un `Expedition` con `guide`, `boats` y `lanterns`. Errores: `BadLine(n)` si una línea no tiene `=`, `UnknownKey(clave)`, `BadNumber` (con `From<ParseIntError>` y `?`) y `Missing(clave)` en el orden `guide`, `boats`, `lanterns`. Implementa también `Display` para `ConfigError` con los mensajes de la lección.'
+  en: 'Write `parse_expedition(text)`: read `key = value` lines (ignoring empty ones and those starting with `#`) and return an `Expedition` with `guide`, `boats` and `lanterns`. Errors: `BadLine(n)` if a line has no `=`, `UnknownKey(key)`, `BadNumber` (with `From<ParseIntError>` and `?`) and `Missing(key)` in the order `guide`, `boats`, `lanterns`. Also implement `Display` for `ConfigError` with the messages from the lesson.'
+goals:
+  parses_scroll:
+    es: 'El pergamino de la lección da `Expedition { guide: "Ferris", boats: 2, lanterns: 5 }`'
+    en: 'The scroll from the lesson gives `Expedition { guide: "Ferris", boats: 2, lanterns: 5 }`'
+  trims_and_skips:
+    es: 'Espacios de más, líneas vacías y comentarios no molestan'
+    en: 'Extra spaces, empty lines and comments do not get in the way'
+  bad_line_number:
+    es: 'En `"# hi\nguide = Ana\nboats 2"`, el error es `BadLine(3)`'
+    en: 'In `"# hi\nguide = Ana\nboats 2"`, the error is `BadLine(3)`'
+  unknown_key:
+    es: '`"cat = 1"` da `UnknownKey("cat")`'
+    en: '`"cat = 1"` gives `UnknownKey("cat")`'
+  bad_number:
+    es: '`"boats = two"` da `BadNumber(...)`, convertido con `From`'
+    en: '`"boats = two"` gives `BadNumber(...)`, converted with `From`'
+  missing_key:
+    es: 'Sin `boats`, el error es `Missing("boats")`; sin nada, `Missing("guide")`'
+    en: 'Without `boats`, the error is `Missing("boats")`; with nothing, `Missing("guide")`'
+  readable_messages:
+    es: 'Los cuatro errores se imprimen con `{}` como dice la lección'
+    en: 'The four errors print with `{}` as the lesson says'
+hints:
+  - es: 'Recorre `text.lines().enumerate()`: el número de línea es `i + 1`. Usa `let line = line.trim();` y `continue` para las vacías y los comentarios (`line.starts_with(''#'')`).'
+    en: 'Go over `text.lines().enumerate()`: the line number is `i + 1`. Use `let line = line.trim();` and `continue` for empty lines and comments (`line.starts_with(''#'')`).'
+  - es: '`let (key, value) = line.split_once(''='').ok_or(ConfigError::BadLine(i + 1))?;` y después un `match key.trim()` que guarda `Some(...)` en cada variable; `value.trim().parse()?` usa tu `From`.'
+    en: '`let (key, value) = line.split_once(''='').ok_or(ConfigError::BadLine(i + 1))?;` and then a `match key.trim()` that stores `Some(...)` in each variable; `value.trim().parse()?` uses your `From`.'
+  - es: 'Al final: `guide: guide.ok_or(ConfigError::Missing("guide".to_string()))?`, y lo mismo para las otras dos.'
+    en: 'At the end: `guide: guide.ok_or(ConfigError::Missing("guide".to_string()))?`, and the same for the other two.'

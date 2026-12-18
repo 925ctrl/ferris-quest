@@ -1,0 +1,25 @@
+kind: fill
+prompt:
+  es: 'Completa los huecos: comprueba que `count` no sea 0 (si lo es, es un bug) y marca la rama imposible del `match`. Debe imprimir `30 odd`.'
+  en: 'Fill in the gaps: check that `count` is not 0 (if it is, it is a bug) and mark the impossible branch of the `match`. It must print `30 odd`.'
+code: |-
+  fn average(total: u32, count: u32) -> u32 {
+      ___!(count > 0, "average needs at least one element");
+      total / count
+  }
+
+  fn parity(n: u32) -> &'static str {
+      match n % 2 {
+          0 => "even",
+          1 => "odd",
+          _ => ___!("n % 2 can only be 0 or 1"),
+      }
+  }
+
+  fn main() {
+      println!("{} {}", average(90, 3), parity(7));
+  }
+answers: ['assert', 'unreachable']
+hints:
+  - es: 'El primero comprueba una condición; el segundo dice "aquí no se llega nunca".'
+    en: 'The first one checks a condition; the second one says "this is never reached".'

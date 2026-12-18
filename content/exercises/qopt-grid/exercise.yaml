@@ -1,0 +1,25 @@
+kind: code
+prompt:
+  es: 'El mapa del pantano es un `Vec` de filas. Escribe, usando `?`: `cell(grid, row, col)`, que da `Some(valor)` de la casilla o `None` si está fuera del mapa; y `step_cost(grid, from, to)`, que recibe dos posiciones `(fila, columna)` y da la suma de las dos casillas, o `None` si alguna está fuera.'
+  en: 'The swamp map is a `Vec` of rows. Write, using `?`: `cell(grid, row, col)`, which gives `Some(value)` of the cell or `None` if it is off the map; and `step_cost(grid, from, to)`, which takes two `(row, column)` positions and gives the sum of both cells, or `None` if either is off the map.'
+goals:
+  reads_cell:
+    es: '`cell(&grid, 1, 2)` da `Some(6)` en el mapa `[[1, 2, 3], [4, 5, 6]]`'
+    en: '`cell(&grid, 1, 2)` gives `Some(6)` on the map `[[1, 2, 3], [4, 5, 6]]`'
+  row_off_map:
+    es: '`cell(&grid, 5, 0)` da `None`'
+    en: '`cell(&grid, 5, 0)` gives `None`'
+  column_off_map:
+    es: '`cell(&grid, 0, 3)` da `None`'
+    en: '`cell(&grid, 0, 3)` gives `None`'
+  adds_step:
+    es: '`step_cost(&grid, (0, 0), (1, 1))` da `Some(6)`'
+    en: '`step_cost(&grid, (0, 0), (1, 1))` gives `Some(6)`'
+  step_off_map:
+    es: '`step_cost(&grid, (0, 0), (2, 0))` da `None`'
+    en: '`step_cost(&grid, (0, 0), (2, 0))` gives `None`'
+hints:
+  - es: '`let line = grid.get(row)?;` y después `line.get(col).copied()`.'
+    en: '`let line = grid.get(row)?;` and then `line.get(col).copied()`.'
+  - es: 'En `step_cost`, reutiliza `cell`: `Some(cell(grid, from.0, from.1)? + cell(grid, to.0, to.1)?)`.'
+    en: 'In `step_cost`, reuse `cell`: `Some(cell(grid, from.0, from.1)? + cell(grid, to.0, to.1)?)`.'
