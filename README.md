@@ -38,7 +38,8 @@ Code that uses `tokio::` (lesson blocks, fill-in and ordering exercises) is buil
 Code that defines a procedural macro (`#[proc_macro]`, `#[proc_macro_derive]`, `#[proc_macro_attribute]`) is built as a `proc-macro` crate, and must show its use in doc examples, which are run against it.
 Exercises are checked exactly as the browser runs them in the Rust Playground: `starter|solution + tests` as a library with `--test`.
 
-CI runs verify, unit tests, type-check and build; it deploys to Cloudflare Pages only when all pass.
+CI runs verify, unit tests, type-check and build on every push and pull request.
+The site is a static Cloudflare Worker (`wrangler.jsonc`): Cloudflare builds and deploys `main` on every push, so merge only pull requests whose CI passed.
 
 ## Exercises
 
