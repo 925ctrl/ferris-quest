@@ -1,0 +1,12 @@
+// Cloudflare Workers static site. Cloudflare's Git integration runs `npm run build`
+// and then `npx wrangler deploy` on every push to main; this file tells wrangler to
+// publish the built site in dist/ (no Worker code, only static assets).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ferris-quest",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  }
+}
