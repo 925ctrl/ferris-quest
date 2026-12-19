@@ -8,6 +8,7 @@
 //     ordering exercise, once solved, compiles and runs;
 //   - every lesson exists in both languages with the same structure;
 //   - every lesson sits in a zone folder from content/zones.yaml, with at most one boss per zone.
+//   - every glossary entry links to an existing lesson, with unique ids and terms, in both languages;
 //   - code that uses `tokio::` is built with Cargo against the tokio crate instead of bare rustc;
 //   - code that defines a procedural macro is built as a proc-macro crate, and its doc examples
 //     (which use the macro) must exist and pass.
@@ -25,6 +26,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const LESSONS = join(ROOT, 'content/lessons');
 const EXERCISES = join(ROOT, 'content/exercises');
 const ZONES = join(ROOT, 'content/zones.yaml');
+const GLOSSARY = join(ROOT, 'content/glossary.yaml');
 const LOCALES = ['es', 'en'] as const;
 const EDITION = '2024';
 const RUN_TIMEOUT_MS = 10_000;
@@ -395,6 +397,32 @@ function zoneErrors(zones: Zone[], lessons: Map<string, Lesson>): string[] {
   return errors;
 }
 
+// ---------- glossary ----------
+
+type GlossaryEntry = { id?: unknown; term?: unknown; lesson?: unknown; es?: unknown; en?: unknown };
+
+function glossaryErrors(entries: GlossaryEntry[], byLocale: Record<string, Map<string, Lesson>>): string[] {
+  const errors: string[] = [];
+  const ids = new Set<unknown>();
+  const terms = new Set<string>();
+  for (const e of entries) {
+    const label = `entry ${String(e.id)}`;
+    for (const f of ['id', 'term', 'lesson', ...LOCALES] as const) {
+      if (typeof e[f] !== 'string' || !(e[f] as string).trim()) errors.push(`${label}: missing "${f}"`);
+    }
+    if (ids.has(e.id)) errors.push(`${label}: duplicate id`);
+    ids.add(e.id);
+    const term = String(e.term).toLowerCase();
+    if (terms.has(term)) errors.push(`${label}: duplicate term "${e.term}"`);
+    terms.add(term);
+    for (const locale of LOCALES) {
+      if (typeof e.lesson === 'string' && !byLocale[locale].has(`${e.lesson}.md`))
+        errors.push(`${label}: lesson "${e.lesson}" does not exist in ${locale}`);
+    }
+  }
+  return errors;
+}
+
 // ---------- main ----------
 
 async function pool(jobs: Job[]): Promise<string[]> {
@@ -453,6 +481,8 @@ for (const id of allExercises) if (!exerciseIds.has(id)) errors.push(`✗ exerci
 errors.push(...parityErrors(byLocale).map((e) => `✗ parity: ${e}`));
 const zones = parseYaml(await readFile(ZONES, 'utf8')) as Zone[];
 errors.push(...zoneErrors(zones, byLocale[LOCALES[0]]).map((e) => `✗ zones: ${e}`));
+const glossary = parseYaml(await readFile(GLOSSARY, 'utf8')) as GlossaryEntry[];
+errors.push(...glossaryErrors(glossary, byLocale).map((e) => `✗ glossary: ${e}`));
 errors.push(...(await pool(jobs)));
 
 const lessonCount = LOCALES.reduce((n, l) => n + byLocale[l].size, 0);

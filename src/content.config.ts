@@ -36,4 +36,16 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { zones, lessons };
+// Bilingual glossary: the term stays in English, as in the lessons. `lesson` is a lesson path
+// ("<NN>-<zone-id>/<lesson-file>"); scripts/verify-content.ts checks that it exists.
+const glossary = defineCollection({
+  loader: file('./content/glossary.yaml'),
+  schema: z.object({
+    term: z.string(),
+    lesson: z.string(),
+    es: z.string(),
+    en: z.string(),
+  }),
+});
+
+export const collections = { zones, lessons, glossary };

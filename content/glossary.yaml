@@ -1,0 +1,658 @@
+# Bilingual glossary. Technical terms stay in English (as in the lessons); each entry explains
+# the term in both languages and links to the lesson that teaches it.
+# lesson: a lesson path, identical in both languages ("<NN>-<zone-id>/<lesson-file>").
+# scripts/verify-content.ts checks that every lesson exists and that ids and terms are unique.
+# Definitions are prose only: `backticks` render as code, nothing else is interpreted.
+
+# ---------- 1 · Starter Village ----------
+- id: rustc
+  term: rustc
+  lesson: 01-starter-village/02-install
+  es: "El compilador de Rust. Convierte tu código en un programa ejecutable y, antes, revisa que sea seguro. Casi siempre lo usas a través de Cargo."
+  en: "The Rust compiler. It turns your code into an executable program and, before that, checks that it is safe. You almost always use it through Cargo."
+- id: rustup
+  term: rustup
+  lesson: 01-starter-village/02-install
+  es: "El instalador oficial de Rust. Instala y actualiza el compilador, Cargo y las demás herramientas."
+  en: "The official Rust installer. It installs and updates the compiler, Cargo and the other tools."
+- id: cargo
+  term: Cargo
+  lesson: 01-starter-village/04-cargo
+  es: "La herramienta que crea, compila, prueba y ejecuta proyectos de Rust, y descarga sus dependencias. Lo configuras en `Cargo.toml`."
+  en: "The tool that creates, builds, tests and runs Rust projects, and downloads their dependencies. You configure it in `Cargo.toml`."
+- id: edition
+  term: edition
+  lesson: 01-starter-village/04-cargo
+  es: "Una versión de las reglas del lenguaje, como `edition = \"2024\"` en `Cargo.toml`. Permite cambios grandes sin romper el código antiguo, que sigue compilando con su edición."
+  en: "A version of the language rules, such as `edition = \"2024\"` in `Cargo.toml`. It allows big changes without breaking old code, which keeps compiling with its own edition."
+- id: macro
+  term: macro
+  lesson: 01-starter-village/03-hello-world
+  es: "Código que escribe código al compilar. Se reconoce por el `!`, como en `println!`. Puede hacer cosas que una función no puede, como recibir un número variable de argumentos."
+  en: "Code that writes code at compile time. You recognize it by the `!`, as in `println!`. It can do things a function cannot, such as take a variable number of arguments."
+- id: variable
+  term: variable (let)
+  lesson: 01-starter-village/05-variables
+  es: "Un nombre para un valor, creado con `let`. Por defecto es inmutable: una vez asignado, no cambia."
+  en: "A name for a value, created with `let`. It is immutable by default: once assigned, it does not change."
+- id: mutability
+  term: mutability (mut)
+  lesson: 01-starter-village/05-variables
+  es: "Poder cambiar un valor. Se pide de forma explícita con `mut`, como en `let mut x = 1;`."
+  en: "Being able to change a value. You ask for it explicitly with `mut`, as in `let mut x = 1;`."
+- id: shadowing
+  term: shadowing
+  lesson: 01-starter-village/05-variables
+  es: "Declarar una variable nueva con el mismo nombre que otra anterior, que queda oculta. La nueva puede tener otro tipo."
+  en: "Declaring a new variable with the same name as an earlier one, which becomes hidden. The new one may have a different type."
+- id: const
+  term: const
+  lesson: 01-starter-village/05-variables
+  es: "Un valor fijo conocido al compilar, con el tipo siempre escrito, como `const MAX: u32 = 100;`. Por convención su nombre va en MAYÚSCULAS."
+  en: "A fixed value known at compile time, always with its type written, such as `const MAX: u32 = 100;`. By convention its name is in UPPERCASE."
+- id: scalar-types
+  term: scalar types
+  lesson: 01-starter-village/06-types
+  es: "Los tipos que guardan un solo valor: enteros (`i32`, `u8`…), decimales (`f64`), `bool` y `char`."
+  en: "Types that hold a single value: integers (`i32`, `u8`…), floats (`f64`), `bool` and `char`."
+- id: tuple
+  term: tuple
+  lesson: 01-starter-village/06-types
+  es: "Un grupo de tamaño fijo de valores que pueden ser de tipos distintos, como `(i32, bool)`. Se accede con `.0`, `.1`…"
+  en: "A fixed-size group of values that may have different types, such as `(i32, bool)`. You access them with `.0`, `.1`…"
+- id: array
+  term: array
+  lesson: 01-starter-village/06-types
+  es: "Una lista de tamaño fijo de valores del mismo tipo, como `[i32; 3]`. Si el tamaño debe cambiar, usa `Vec`."
+  en: "A fixed-size list of values of the same type, such as `[i32; 3]`. If the size must change, use `Vec`."
+- id: function
+  term: function (fn)
+  lesson: 01-starter-village/07-functions
+  es: "Un bloque de código con nombre que recibe parámetros y puede devolver un valor. Se declara con `fn`; los tipos de los parámetros siempre se escriben."
+  en: "A named block of code that takes parameters and may return a value. It is declared with `fn`; parameter types are always written."
+- id: expression
+  term: expression
+  lesson: 01-starter-village/07-functions
+  es: "Código que produce un valor, como `2 + 3` o un bloque `{ … }`. La última expresión de una función, sin `;`, es lo que devuelve."
+  en: "Code that produces a value, such as `2 + 3` or a `{ … }` block. The last expression of a function, without `;`, is what it returns."
+- id: statement
+  term: statement
+  lesson: 01-starter-village/07-functions
+  es: "Una instrucción que hace algo pero no produce un valor, como `let x = 5;`. Poner `;` tras una expresión la convierte en sentencia."
+  en: "An instruction that does something but produces no value, such as `let x = 5;`. Putting `;` after an expression turns it into a statement."
+- id: range
+  term: range
+  lesson: 01-starter-village/10-for
+  es: "Una secuencia de números: `1..5` va de 1 a 4 y `1..=5` incluye el 5. Se usa mucho en bucles `for`."
+  en: "A sequence of numbers: `1..5` goes from 1 to 4 and `1..=5` includes 5. It is used a lot in `for` loops."
+
+# ---------- 2 · Ownership Forest ----------
+- id: stack
+  term: stack
+  lesson: 02-ownership-forest/01-stack-heap
+  es: "La zona de memoria rápida donde viven los valores de tamaño conocido al compilar. Se libera sola al salir de cada función."
+  en: "The fast memory area where values whose size is known at compile time live. It is freed automatically when each function ends."
+- id: heap
+  term: heap
+  lesson: 02-ownership-forest/01-stack-heap
+  es: "La zona de memoria para datos que pueden crecer o cuyo tamaño no se conoce al compilar, como el texto de un `String`. Pedir y liberar memoria aquí cuesta más."
+  en: "The memory area for data that can grow or whose size is not known at compile time, such as the text of a `String`. Getting and freeing memory here costs more."
+- id: string
+  term: String
+  lesson: 02-ownership-forest/02-string
+  es: "Texto que es tuyo y puede crecer. Vive en el heap y se libera cuando su dueño sale de su ámbito."
+  en: "Text that you own and that can grow. It lives on the heap and is freed when its owner goes out of scope."
+- id: str
+  term: "&str"
+  lesson: 02-ownership-forest/02-string
+  es: "Una referencia a texto que es de otro (string slice). Los literales como `\"hola\"` son `&str`. Para recibir texto en una función suele ser el mejor tipo."
+  en: "A reference to text owned by someone else (string slice). Literals such as `\"hello\"` are `&str`. To take text in a function it is usually the best type."
+- id: ownership
+  term: ownership
+  lesson: 02-ownership-forest/03-ownership-rules
+  es: "El sistema con el que Rust gestiona la memoria sin recolector de basura: cada valor tiene un solo dueño, y cuando el dueño sale de su ámbito el valor se libera."
+  en: "The system Rust uses to manage memory without a garbage collector: each value has a single owner, and when the owner goes out of scope the value is freed."
+- id: scope
+  term: scope
+  lesson: 02-ownership-forest/03-ownership-rules
+  es: "La parte del código donde una variable es válida, normalmente hasta el `}` del bloque donde se declaró."
+  en: "The part of the code where a variable is valid, usually up to the `}` of the block where it was declared."
+- id: drop
+  term: drop (Drop)
+  lesson: 07-functional-river/06-box
+  es: "Lo que ocurre cuando un valor sale de su ámbito: Rust llama a su método `drop` y libera sus recursos. Puedes personalizarlo implementando el trait `Drop`."
+  en: "What happens when a value goes out of scope: Rust calls its `drop` method and frees its resources. You can customize it by implementing the `Drop` trait."
+- id: move
+  term: move
+  lesson: 02-ownership-forest/04-move
+  es: "Pasar la propiedad de un valor a otra variable o función. Después, la variable original ya no se puede usar."
+  en: "Passing ownership of a value to another variable or function. Afterwards the original variable can no longer be used."
+- id: clone
+  term: clone
+  lesson: 02-ownership-forest/04-move
+  es: "Hacer una copia completa de un valor con `.clone()`, incluidos sus datos del heap. Así cada copia tiene su propio dueño."
+  en: "Making a full copy of a value with `.clone()`, including its heap data. That way each copy has its own owner."
+- id: copy
+  term: Copy
+  lesson: 02-ownership-forest/04-move
+  es: "Un trait de los tipos simples (enteros, `bool`, `char`…) que se copian al asignarlos en vez de moverse, así que el original sigue valiendo."
+  en: "A trait of simple types (integers, `bool`, `char`…) that are copied on assignment instead of moved, so the original stays valid."
+- id: reference
+  term: reference (&)
+  lesson: 02-ownership-forest/06-references
+  es: "Un acceso a un valor sin quedarse con él, escrito `&valor`. El dueño sigue siendo el mismo."
+  en: "Access to a value without taking it, written `&value`. The owner stays the same."
+- id: borrowing
+  term: borrowing
+  lesson: 02-ownership-forest/06-references
+  es: "Usar un valor a través de una referencia, es decir, tomarlo prestado. Mientras dura el préstamo, el dueño no puede destruirlo."
+  en: "Using a value through a reference, that is, borrowing it. While the borrow lasts, the owner cannot destroy it."
+- id: mutable-reference
+  term: mutable reference (&mut)
+  lesson: 02-ownership-forest/07-mut-references
+  es: "Una referencia que permite cambiar el valor prestado. Mientras existe, no puede haber ninguna otra referencia a ese valor."
+  en: "A reference that lets you change the borrowed value. While it exists, there can be no other reference to that value."
+- id: data-race
+  term: data race
+  lesson: 02-ownership-forest/07-mut-references
+  es: "Un error en el que dos accesos a la vez a un mismo dato, al menos uno escribiendo, dan resultados impredecibles. Las reglas de las referencias de Rust lo impiden al compilar."
+  en: "A bug where two simultaneous accesses to the same data, at least one of them writing, give unpredictable results. Rust's reference rules prevent it at compile time."
+- id: dangling-reference
+  term: dangling reference
+  lesson: 02-ownership-forest/08-dangling
+  es: "Una referencia a memoria que ya se liberó. En Rust no compila: el compilador comprueba que el valor viva más que su referencia."
+  en: "A reference to memory that has already been freed. In Rust it does not compile: the compiler checks that the value lives longer than its reference."
+- id: slice
+  term: slice
+  lesson: 02-ownership-forest/09-slices
+  es: "Una referencia a una parte seguida de una colección, como `&v[1..3]` o `&s[0..4]`. No copia nada."
+  en: "A reference to a contiguous part of a collection, such as `&v[1..3]` or `&s[0..4]`. It copies nothing."
+
+# ---------- 3 · Struct Farm ----------
+- id: struct
+  term: struct
+  lesson: 03-struct-farm/01-structs
+  es: "Un tipo propio que agrupa varios datos con nombre, llamados campos."
+  en: "A custom type that groups several named pieces of data, called fields."
+- id: method
+  term: method
+  lesson: 03-struct-farm/02-methods
+  es: "Una función definida en un bloque `impl` cuyo primer parámetro es `self`. Se llama con un punto: `valor.metodo()`."
+  en: "A function defined in an `impl` block whose first parameter is `self`. It is called with a dot: `value.method()`."
+- id: associated-function
+  term: associated function
+  lesson: 03-struct-farm/02-methods
+  es: "Una función de un bloque `impl` sin `self`, que se llama con `Tipo::funcion()`. Los constructores como `new` suelen ser así."
+  en: "A function in an `impl` block without `self`, called with `Type::function()`. Constructors such as `new` are usually like this."
+- id: tuple-struct
+  term: tuple struct
+  lesson: 03-struct-farm/03-debug-tuple-structs
+  es: "Un struct cuyos campos no tienen nombre, como `struct Metros(f64);`. Se accede con `.0`, `.1`…"
+  en: "A struct whose fields have no names, such as `struct Meters(f64);`. You access them with `.0`, `.1`…"
+- id: derive
+  term: derive
+  lesson: 03-struct-farm/03-debug-tuple-structs
+  es: "El atributo `#[derive(...)]`, que pide al compilador que implemente automáticamente traits como `Debug`, `Clone` o `PartialEq`."
+  en: "The `#[derive(...)]` attribute, which asks the compiler to implement traits such as `Debug`, `Clone` or `PartialEq` automatically."
+- id: enum
+  term: enum
+  lesson: 03-struct-farm/04-enums
+  es: "Un tipo cuyo valor es una de varias opciones posibles, llamadas variantes. Cada variante puede llevar sus propios datos."
+  en: "A type whose value is one of several possible options, called variants. Each variant can carry its own data."
+- id: match
+  term: match
+  lesson: 03-struct-farm/06-match
+  es: "Compara un valor con una lista de patrones y ejecuta la rama del primero que encaja. El compilador exige que cubras todos los casos."
+  en: "Compares a value against a list of patterns and runs the arm of the first one that fits. The compiler requires you to cover every case."
+- id: pattern
+  term: pattern
+  lesson: 03-struct-farm/06-match
+  es: "Una forma con la que se compara un valor y que puede sacar partes de él, como `Some(x)` o `(a, b)`. Se usa en `match`, `let`, `if let`…"
+  en: "A shape a value is compared against, which can pull parts out of it, such as `Some(x)` or `(a, b)`. It is used in `match`, `let`, `if let`…"
+- id: option
+  term: Option
+  lesson: 03-struct-farm/07-option
+  es: "El enum que representa un valor que puede faltar: `Some(valor)` o `None`. Rust lo usa en lugar de null."
+  en: "The enum that represents a value that may be missing: `Some(value)` or `None`. Rust uses it instead of null."
+- id: if-let
+  term: if let / let else
+  lesson: 03-struct-farm/08-if-let
+  es: "Formas cortas de `match` para cuando solo importa un patrón. `let else` además sale de la función si el patrón no encaja."
+  en: "Short forms of `match` for when only one pattern matters. `let else` also leaves the function when the pattern does not fit."
+- id: result
+  term: Result
+  lesson: 03-struct-farm/09-result
+  es: "El enum que representa una operación que puede fallar: `Ok(valor)` si salió bien o `Err(error)` si no."
+  en: "The enum that represents an operation that can fail: `Ok(value)` if it worked or `Err(error)` if it did not."
+
+# ---------- 4 · Collections Market ----------
+- id: vec
+  term: Vec
+  lesson: 04-collections-market/01-vec
+  es: "Una lista que puede crecer, con elementos del mismo tipo guardados en el heap. Se crea con `Vec::new()` o `vec![1, 2, 3]`."
+  en: "A growable list of elements of the same type, stored on the heap. It is created with `Vec::new()` or `vec![1, 2, 3]`."
+- id: utf-8
+  term: UTF-8
+  lesson: 04-collections-market/03-string-utf8
+  es: "La codificación del texto en Rust. Un carácter puede ocupar de 1 a 4 bytes, por eso no se puede indexar un `String` con `s[0]`."
+  en: "The text encoding Rust uses. A character can take 1 to 4 bytes, which is why you cannot index a `String` with `s[0]`."
+- id: hashmap
+  term: HashMap
+  lesson: 04-collections-market/05-hashmap
+  es: "Una colección de pares clave-valor en la que encontrar el valor de una clave es muy rápido."
+  en: "A collection of key-value pairs in which finding the value for a key is very fast."
+- id: entry-api
+  term: entry API
+  lesson: 04-collections-market/06-entry
+  es: "El método `entry` de `HashMap`, que permite consultar e insertar una clave en un solo paso, como `*mapa.entry(k).or_insert(0) += 1`."
+  en: "The `entry` method of `HashMap`, which lets you look up and insert a key in one step, such as `*map.entry(k).or_insert(0) += 1`."
+- id: iterator
+  term: iterator
+  lesson: 04-collections-market/07-iterators
+  es: "Un valor que va dando los elementos de una secuencia uno a uno. Se obtiene con `.iter()`, `.iter_mut()` o `.into_iter()`."
+  en: "A value that hands out the elements of a sequence one at a time. You get one with `.iter()`, `.iter_mut()` or `.into_iter()`."
+- id: lazy
+  term: lazy
+  lesson: 04-collections-market/07-iterators
+  es: "Que no hace trabajo hasta que se le pide. Los adaptadores de iteradores son perezosos: nada ocurre hasta que algo consume el iterador."
+  en: "Doing no work until asked. Iterator adapters are lazy: nothing happens until something consumes the iterator."
+- id: adapter
+  term: adapter
+  lesson: 04-collections-market/08-map-filter
+  es: "Un método que convierte un iterador en otro, como `map` o `filter`."
+  en: "A method that turns an iterator into another one, such as `map` or `filter`."
+- id: collect
+  term: collect
+  lesson: 04-collections-market/08-map-filter
+  es: "El método que consume un iterador y guarda sus elementos en una colección, como un `Vec` o un `HashMap`."
+  en: "The method that consumes an iterator and stores its elements in a collection, such as a `Vec` or a `HashMap`."
+# ---------- 5 · Error Swamp ----------
+- id: panic
+  term: panic
+  lesson: 05-error-swamp/01-panic
+  es: "Un error del que el programa no se recupera: se detiene con un mensaje. Lo provocan `panic!`, `unwrap` sobre `None` o `Err`, salirse de un índice…"
+  en: "An error the program does not recover from: it stops with a message. It is caused by `panic!`, `unwrap` on `None` or `Err`, an index out of bounds…"
+- id: unwrap
+  term: unwrap / expect
+  lesson: 05-error-swamp/01-panic
+  es: "Sacan el valor de un `Option` o `Result` y provocan un panic si no lo hay. `expect` permite elegir el mensaje."
+  en: "Take the value out of an `Option` or `Result` and panic if there is none. `expect` lets you choose the message."
+- id: question-mark
+  term: "? operator"
+  lesson: 05-error-swamp/03-question-mark
+  es: "Puesto tras un `Result` o un `Option`, saca el valor si está o, si no, devuelve el error (o `None`) de la función en ese momento."
+  en: "Placed after a `Result` or an `Option`, it takes the value out if there is one or, if not, returns the error (or `None`) from the function right away."
+- id: from
+  term: From / Into
+  lesson: 05-error-swamp/06-from
+  es: "Los traits de conversión entre tipos. Si implementas `From<A> for B`, obtienes `Into<B>` gratis, y `?` lo usa para convertir errores."
+  en: "The traits for converting between types. If you implement `From<A> for B`, you get `Into<B>` for free, and `?` uses it to convert errors."
+- id: error-trait
+  term: Error trait
+  lesson: 05-error-swamp/07-box-dyn-error
+  es: "El trait estándar de los tipos de error (`std::error::Error`). Exige `Debug` y `Display`."
+  en: "The standard trait for error types (`std::error::Error`). It requires `Debug` and `Display`."
+- id: box-dyn-error
+  term: Box<dyn Error>
+  lesson: 05-error-swamp/07-box-dyn-error
+  es: "Un tipo que puede guardar cualquier error. Cómodo en `main` y en programas pequeños, cuando no importa distinguir qué error fue."
+  en: "A type that can hold any error. Handy in `main` and small programs, when telling errors apart does not matter."
+- id: turbofish
+  term: turbofish (::<>)
+  lesson: 05-error-swamp/08-iter-errors
+  es: "La sintaxis `::<Tipo>` para indicar un tipo genérico que el compilador no puede deducir, como `collect::<Vec<_>>()`."
+  en: "The `::<Type>` syntax for giving a generic type the compiler cannot infer, such as `collect::<Vec<_>>()`."
+
+# ---------- 6 · Trait Tower ----------
+- id: generics
+  term: generics
+  lesson: 06-trait-tower/01-generics
+  es: "Código que funciona con muchos tipos usando parámetros de tipo como `T`, en vez de repetirlo para cada tipo."
+  en: "Code that works with many types by using type parameters such as `T`, instead of repeating it for each type."
+- id: trait
+  term: trait
+  lesson: 06-trait-tower/03-traits
+  es: "Un conjunto de métodos que un tipo promete tener, como una interfaz. Se implementa con `impl Trait for Tipo`."
+  en: "A set of methods a type promises to have, like an interface. It is implemented with `impl Trait for Type`."
+- id: default-method
+  term: default method
+  lesson: 06-trait-tower/04-default-methods
+  es: "Un método de un trait que ya trae su implementación. Los tipos lo heredan y pueden sustituirlo."
+  en: "A trait method that comes with an implementation. Types inherit it and may replace it."
+- id: trait-bound
+  term: trait bound
+  lesson: 06-trait-tower/05-trait-bounds
+  es: "Una condición sobre un tipo genérico, como `T: Display`: solo vale un tipo que implemente ese trait. También se escribe con `where`."
+  en: "A condition on a generic type, such as `T: Display`: only a type that implements that trait is allowed. It can also be written with `where`."
+- id: impl-trait
+  term: impl Trait
+  lesson: 06-trait-tower/05-trait-bounds
+  es: "Una forma corta de decir «algún tipo que implementa este trait», en parámetros o en el tipo devuelto, sin nombrar el tipo concreto."
+  en: "A short way of saying “some type that implements this trait”, in parameters or in the return type, without naming the concrete type."
+- id: associated-type
+  term: associated type
+  lesson: 07-functional-river/03-iterator-trait
+  es: "Un tipo que cada implementación de un trait elige, como `type Item` en `Iterator` o `Output` en `Add`."
+  en: "A type that each implementation of a trait chooses, such as `type Item` in `Iterator` or `Output` in `Add`."
+- id: trait-object
+  term: trait object (dyn Trait)
+  lesson: 06-trait-tower/07-trait-objects
+  es: "Un valor de cualquier tipo que implementa un trait, detrás de un puntero como `Box<dyn Trait>` o `&dyn Trait`. El método concreto se elige mientras el programa corre."
+  en: "A value of any type that implements a trait, behind a pointer such as `Box<dyn Trait>` or `&dyn Trait`. The concrete method is chosen while the program runs."
+- id: lifetime
+  term: lifetime
+  lesson: 06-trait-tower/08-lifetimes
+  es: "Cuánto tiempo es válida una referencia. A veces hay que escribirlo, como `'a`, para que el compilador sepa cómo se relacionan varias referencias."
+  en: "How long a reference is valid. Sometimes you must write it, such as `'a`, so the compiler knows how several references relate."
+- id: static-lifetime
+  term: "'static"
+  lesson: 06-trait-tower/09-lifetime-structs
+  es: "El lifetime que dura todo el programa. Los literales de texto son `&'static str`."
+  en: "The lifetime that lasts for the whole program. Text literals are `&'static str`."
+
+# ---------- 7 · Functional River ----------
+- id: closure
+  term: closure
+  lesson: 07-functional-river/01-closures
+  es: "Una función anónima que puede usar variables del lugar donde se crea, como `|x| x + n`."
+  en: "An anonymous function that can use variables from the place where it is created, such as `|x| x + n`."
+- id: fn-traits
+  term: Fn / FnMut / FnOnce
+  lesson: 07-functional-river/02-fn-traits
+  es: "Los tres traits de los closures, según lo que hacen con lo que capturan: solo leerlo (`Fn`), cambiarlo (`FnMut`) o consumirlo, así que se llaman una sola vez (`FnOnce`)."
+  en: "The three closure traits, depending on what they do with what they capture: only read it (`Fn`), change it (`FnMut`) or consume it, so they can be called only once (`FnOnce`)."
+- id: move-closure
+  term: move closure
+  lesson: 07-functional-river/02-fn-traits
+  es: "Un closure con `move` delante, que se queda con la propiedad de lo que captura en vez de tomarlo prestado. Necesario si el closure vive más que esas variables."
+  en: "A closure with `move` in front, which takes ownership of what it captures instead of borrowing it. Needed when the closure outlives those variables."
+- id: fold
+  term: fold
+  lesson: 07-functional-river/05-consumers
+  es: "Un método que recorre un iterador acumulando un resultado a partir de un valor inicial, como sumar o construir un texto."
+  en: "A method that walks through an iterator accumulating a result from a starting value, such as summing or building a text."
+- id: smart-pointer
+  term: smart pointer
+  lesson: 07-functional-river/06-box
+  es: "Un tipo que se comporta como una referencia pero además es dueño de los datos y añade algo, como `Box`, `Rc` o `Arc`."
+  en: "A type that behaves like a reference but also owns the data and adds something, such as `Box`, `Rc` or `Arc`."
+- id: box
+  term: Box<T>
+  lesson: 07-functional-river/06-box
+  es: "El smart pointer más simple: guarda un valor en el heap. Sirve para tipos recursivos y trait objects."
+  en: "The simplest smart pointer: it stores a value on the heap. It is used for recursive types and trait objects."
+- id: rc
+  term: Rc<T>
+  lesson: 07-functional-river/07-rc
+  es: "Un smart pointer que permite varios dueños de un mismo valor, contando cuántos hay (reference counting). Solo para un thread."
+  en: "A smart pointer that allows several owners of the same value by counting them (reference counting). Single-threaded only."
+- id: interior-mutability
+  term: interior mutability
+  lesson: 07-functional-river/08-refcell
+  es: "Poder cambiar un valor a través de una referencia compartida, con las reglas de préstamo comprobadas mientras el programa corre. Lo dan `RefCell`, `Mutex` y otros."
+  en: "Being able to change a value through a shared reference, with the borrowing rules checked while the program runs. `RefCell`, `Mutex` and others provide it."
+- id: refcell
+  term: RefCell<T>
+  lesson: 07-functional-river/08-refcell
+  es: "Un tipo con mutabilidad interior para un thread: `borrow()` y `borrow_mut()` prestan el valor y provocan un panic si se rompen las reglas."
+  en: "A single-threaded type with interior mutability: `borrow()` and `borrow_mut()` lend the value and panic if the rules are broken."
+- id: weak
+  term: Weak<T>
+  lesson: 07-functional-river/09-weak
+  es: "Una referencia a un valor de un `Rc` que no cuenta como dueña. Sirve para romper ciclos que nunca se liberarían."
+  en: "A reference to a value in an `Rc` that does not count as an owner. It breaks cycles that would never be freed."
+
+# ---------- 8 · Cargo Workshop ----------
+- id: module
+  term: module (mod)
+  lesson: 08-cargo-workshop/01-modules
+  es: "Una forma de agrupar y organizar código dentro de un crate, con `mod`. Puede ir en el mismo archivo o en otro."
+  en: "A way of grouping and organizing code inside a crate, with `mod`. It can live in the same file or in another one."
+- id: visibility
+  term: visibility (pub)
+  lesson: 08-cargo-workshop/02-visibility
+  es: "Quién puede usar un elemento. Todo es privado a su módulo salvo que lleve `pub`."
+  en: "Who can use an item. Everything is private to its module unless it is marked `pub`."
+- id: use
+  term: use
+  lesson: 08-cargo-workshop/03-use-and-files
+  es: "Trae un nombre de otro módulo al actual para no escribir su ruta completa cada vez."
+  en: "Brings a name from another module into the current one so you do not write its full path every time."
+- id: re-export
+  term: re-export (pub use)
+  lesson: 08-cargo-workshop/03-use-and-files
+  es: "Hacer público con `pub use` un elemento de otro módulo, para ofrecer una ruta más corta a quien use tu crate."
+  en: "Making an item from another module public with `pub use`, to offer a shorter path to users of your crate."
+- id: crate
+  term: crate
+  lesson: 08-cargo-workshop/04-crates
+  es: "La unidad que compila Rust: un programa (binario) o una biblioteca. Los crates de otras personas se publican en crates.io."
+  en: "The unit Rust compiles: a program (binary) or a library. Other people's crates are published on crates.io."
+- id: package
+  term: package
+  lesson: 08-cargo-workshop/04-crates
+  es: "Un proyecto de Cargo, con su `Cargo.toml`. Contiene uno o varios crates."
+  en: "A Cargo project, with its `Cargo.toml`. It contains one or more crates."
+- id: dependency
+  term: dependency
+  lesson: 08-cargo-workshop/04-crates
+  es: "Un crate de otra persona que tu proyecto usa. Se declara en la sección `[dependencies]` de `Cargo.toml` y Cargo lo descarga."
+  en: "Someone else's crate that your project uses. It is declared in the `[dependencies]` section of `Cargo.toml` and Cargo downloads it."
+- id: workspace
+  term: workspace
+  lesson: 08-cargo-workshop/05-workspaces
+  es: "Varios packages que se desarrollan juntos y comparten un `Cargo.lock` y una carpeta de compilación."
+  en: "Several packages developed together that share one `Cargo.lock` and one build folder."
+- id: unit-test
+  term: unit test
+  lesson: 08-cargo-workshop/06-unit-tests
+  es: "Una función marcada con `#[test]` que comprueba una pieza pequeña de código con `assert!` o `assert_eq!`. Se ejecutan con `cargo test`."
+  en: "A function marked with `#[test]` that checks a small piece of code with `assert!` or `assert_eq!`. They run with `cargo test`."
+- id: integration-test
+  term: integration test
+  lesson: 08-cargo-workshop/07-integration-tests
+  es: "Un test en la carpeta `tests/` que usa tu biblioteca desde fuera, como lo haría otra persona."
+  en: "A test in the `tests/` folder that uses your library from the outside, as someone else would."
+- id: doc-test
+  term: doc comment / doc test
+  lesson: 08-cargo-workshop/08-docs
+  es: "Los comentarios `///` documentan el elemento que sigue. Los ejemplos de código que contienen se ejecutan como tests con `cargo test`."
+  en: "`///` comments document the item that follows. The code examples they contain run as tests with `cargo test`."
+- id: rustfmt
+  term: rustfmt
+  lesson: 08-cargo-workshop/09-clippy-fmt
+  es: "La herramienta que da formato estándar a tu código. Se ejecuta con `cargo fmt`."
+  en: "The tool that gives your code the standard formatting. It runs with `cargo fmt`."
+- id: clippy
+  term: clippy
+  lesson: 08-cargo-workshop/09-clippy-fmt
+  es: "Un revisor de código que avisa de errores comunes y de formas más idiomáticas de escribir algo. Se ejecuta con `cargo clippy`."
+  en: "A code checker that warns about common mistakes and more idiomatic ways to write something. It runs with `cargo clippy`."
+
+# ---------- 9 · Concurrency Castle ----------
+- id: thread
+  term: thread
+  lesson: 09-concurrency-castle/01-threads
+  es: "Un hilo de ejecución que corre a la vez que los demás. Se lanza con `thread::spawn` y se espera con `join`."
+  en: "A line of execution that runs at the same time as the others. It is started with `thread::spawn` and awaited with `join`."
+- id: scoped-thread
+  term: scoped thread
+  lesson: 09-concurrency-castle/02-move-scope
+  es: "Un thread lanzado dentro de `thread::scope`, que termina antes de que acabe el bloque. Por eso puede tomar prestadas variables locales."
+  en: "A thread started inside `thread::scope`, which finishes before the block ends. That is why it can borrow local variables."
+- id: channel
+  term: channel
+  lesson: 09-concurrency-castle/03-channels
+  es: "Un tubo para enviar valores de un thread a otro: un extremo envía (`Sender`) y el otro recibe (`Receiver`). En la biblioteca estándar está en `std::sync::mpsc`."
+  en: "A pipe for sending values from one thread to another: one end sends (`Sender`) and the other receives (`Receiver`). In the standard library it lives in `std::sync::mpsc`."
+- id: mutex
+  term: Mutex<T>
+  lesson: 09-concurrency-castle/04-mutex
+  es: "Un candado que deja usar un valor a un solo thread a la vez. `lock()` da un `MutexGuard`, y el candado se suelta cuando el guard sale de su ámbito."
+  en: "A lock that lets only one thread at a time use a value. `lock()` gives a `MutexGuard`, and the lock is released when the guard goes out of scope."
+- id: arc
+  term: Arc<T>
+  lesson: 09-concurrency-castle/05-arc
+  es: "Como `Rc`, pero seguro entre threads (atomic reference counting). Se combina a menudo con `Mutex`: `Arc<Mutex<T>>`."
+  en: "Like `Rc`, but safe across threads (atomic reference counting). It is often combined with `Mutex`: `Arc<Mutex<T>>`."
+- id: send
+  term: Send
+  lesson: 09-concurrency-castle/06-send-sync
+  es: "Un trait automático que marca los tipos que se pueden pasar a otro thread. `Rc` no es `Send`."
+  en: "An automatic trait that marks types that can be passed to another thread. `Rc` is not `Send`."
+- id: sync
+  term: Sync
+  lesson: 09-concurrency-castle/06-send-sync
+  es: "Un trait automático que marca los tipos que varios threads pueden usar a la vez a través de `&T`. `RefCell` no es `Sync`."
+  en: "An automatic trait that marks types several threads can use at once through `&T`. `RefCell` is not `Sync`."
+- id: rwlock
+  term: RwLock<T>
+  lesson: 09-concurrency-castle/07-rwlock-atomics
+  es: "Un candado que permite muchos lectores a la vez o un solo escritor. Útil cuando se lee mucho más de lo que se escribe."
+  en: "A lock that allows many readers at once or a single writer. Useful when data is read much more than written."
+- id: atomic
+  term: atomic
+  lesson: 09-concurrency-castle/07-rwlock-atomics
+  es: "Tipos como `AtomicUsize` cuyas operaciones simples (sumar, leer, cambiar) son seguras entre threads sin candado."
+  en: "Types such as `AtomicUsize` whose simple operations (add, read, swap) are safe across threads without a lock."
+- id: deadlock
+  term: deadlock
+  lesson: 09-concurrency-castle/08-deadlocks
+  es: "Un bloqueo en el que dos o más threads se esperan entre sí para siempre, por ejemplo porque cada uno tiene un candado que el otro necesita."
+  en: "A hang where two or more threads wait for each other forever, for example because each holds a lock the other needs."
+- id: worker-pool
+  term: worker pool
+  lesson: 09-concurrency-castle/09-worker-pool
+  es: "Un grupo fijo de threads que van recogiendo trabajos de una cola, en vez de lanzar un thread por trabajo."
+  en: "A fixed group of threads that pick up jobs from a queue, instead of starting one thread per job."
+
+# ---------- 10 · Async Citadel ----------
+- id: async-await
+  term: async / .await
+  lesson: 10-async-citadel/01-async-await
+  es: "Una `async fn` devuelve un future en vez de ejecutarse al momento. `.await` espera a ese future sin bloquear el thread, que mientras puede avanzar otras tareas."
+  en: "An `async fn` returns a future instead of running right away. `.await` waits for that future without blocking the thread, which can make progress on other tasks meanwhile."
+- id: future
+  term: Future
+  lesson: 10-async-citadel/02-future-trait
+  es: "El trait de un trabajo que terminará más adelante. No hace nada hasta que alguien lo sondea (poll) repetidamente hasta que está listo."
+  en: "The trait of work that will finish later. It does nothing until someone polls it repeatedly until it is ready."
+- id: pin
+  term: Pin
+  lesson: 10-async-citadel/03-pin-executor
+  es: "Un envoltorio que garantiza que un valor no se moverá de sitio en memoria. Los futures lo necesitan para poder ser sondeados."
+  en: "A wrapper that guarantees a value will not move in memory. Futures need it to be polled."
+- id: executor
+  term: executor / runtime
+  lesson: 10-async-citadel/03-pin-executor
+  es: "El código que sondea los futures y los lleva hasta el final. Rust no trae uno: se usa un crate como tokio."
+  en: "The code that polls futures and drives them to completion. Rust does not ship one: you use a crate such as tokio."
+- id: tokio
+  term: tokio
+  lesson: 10-async-citadel/06-tokio
+  es: "El runtime async más usado de Rust. Aporta `#[tokio::main]`, tareas, temporizadores, canales y E/S async."
+  en: "The most widely used async runtime for Rust. It provides `#[tokio::main]`, tasks, timers, channels and async I/O."
+- id: task
+  term: task
+  lesson: 10-async-citadel/06-tokio
+  es: "Un future lanzado con `tokio::spawn` que el runtime ejecuta por su cuenta. Es como un thread, pero mucho más ligero."
+  en: "A future started with `tokio::spawn` that the runtime runs on its own. It is like a thread, but much lighter."
+- id: select
+  term: select!
+  lesson: 10-async-citadel/07-select-timeout
+  es: "Una macro que espera a varios futures a la vez y continúa con el primero que termine; los demás se cancelan."
+  en: "A macro that waits on several futures at once and continues with the first one to finish; the others are cancelled."
+
+# ---------- 11 · Unsafe Dungeon ----------
+- id: macro-rules
+  term: macro_rules!
+  lesson: 11-unsafe-dungeon/01-macro-rules
+  es: "La forma de escribir macros declarativas: reglas de patrón y plantilla que generan código."
+  en: "The way to write declarative macros: pattern and template rules that generate code."
+- id: hygiene
+  term: hygiene
+  lesson: 11-unsafe-dungeon/03-macro-patterns
+  es: "La propiedad de las macros por la que las variables que crean no chocan con las del código que las usa."
+  en: "The property of macros by which the variables they create do not clash with those of the code using them."
+- id: procedural-macro
+  term: procedural macro
+  lesson: 11-unsafe-dungeon/04-proc-macros
+  es: "Una macro escrita como una función de Rust que recibe código y devuelve código. Así funcionan los `#[derive]` propios. Va en su propio crate."
+  en: "A macro written as a Rust function that receives code and returns code. Custom `#[derive]`s work this way. It lives in its own crate."
+- id: unsafe
+  term: unsafe
+  lesson: 11-unsafe-dungeon/05-unsafe-intro
+  es: "Un bloque o función en el que puedes hacer cosas que el compilador no puede comprobar, como seguir punteros crudos. Tú garantizas que son correctas."
+  en: "A block or function where you can do things the compiler cannot check, such as following raw pointers. You guarantee they are correct."
+- id: raw-pointer
+  term: raw pointer
+  lesson: 11-unsafe-dungeon/05-unsafe-intro
+  es: "Un puntero sin las garantías de las referencias (`*const T`, `*mut T`). Crearlo es seguro; leer a través de él requiere `unsafe`."
+  en: "A pointer without the guarantees of references (`*const T`, `*mut T`). Creating one is safe; reading through it requires `unsafe`."
+- id: undefined-behavior
+  term: undefined behavior
+  lesson: 11-unsafe-dungeon/05-unsafe-intro
+  es: "Lo que ocurre si el código `unsafe` rompe las reglas: el programa puede hacer cualquier cosa, incluso parecer que funciona. Es el error que `unsafe` obliga a evitar."
+  en: "What happens if `unsafe` code breaks the rules: the program may do anything, even appear to work. It is the bug that `unsafe` makes you responsible for avoiding."
+- id: safe-abstraction
+  term: safe abstraction
+  lesson: 11-unsafe-dungeon/06-safe-abstractions
+  es: "Una API segura que usa `unsafe` por dentro y garantiza que nadie puede usarla mal desde fuera. Así están hechos `Vec` y `String`."
+  en: "A safe API that uses `unsafe` inside and guarantees nobody can misuse it from the outside. `Vec` and `String` are built this way."
+- id: ffi
+  term: FFI (extern "C")
+  lesson: 11-unsafe-dungeon/08-ffi-call
+  es: "Foreign Function Interface: llamar a código de otro lenguaje, normalmente C, o dejar que te llame. Se declara con `extern \"C\"`."
+  en: "Foreign Function Interface: calling code in another language, usually C, or letting it call you. It is declared with `extern \"C\"`."
+- id: repr-c
+  term: "#[repr(C)]"
+  lesson: 11-unsafe-dungeon/09-ffi-expose
+  es: "Un atributo que ordena los campos de un tipo en memoria igual que C, para poder compartirlo con código C."
+  en: "An attribute that lays out a type's fields in memory the way C does, so it can be shared with C code."
+
+# ---------- 12 · Senior Summit ----------
+- id: benchmark
+  term: benchmark
+  lesson: 12-senior-summit/01-measure
+  es: "Una medición repetida de cuánto tarda un trozo de código, para optimizar con datos en vez de a ojo."
+  en: "A repeated measurement of how long a piece of code takes, so you optimize with data instead of guesses."
+- id: allocation
+  term: allocation
+  lesson: 12-senior-summit/02-allocations
+  es: "Pedir memoria en el heap. Cuesta tiempo, así que se reduce con `with_capacity`, reutilizando buffers o recibiendo `&str` en vez de `String`."
+  en: "Asking for memory on the heap. It takes time, so you reduce it with `with_capacity`, by reusing buffers or by taking `&str` instead of `String`."
+- id: cow
+  term: Cow
+  lesson: 12-senior-summit/02-allocations
+  es: "Clone on write: un tipo que guarda un préstamo y solo hace una copia propia si hay que cambiar el valor."
+  en: "Clone on write: a type that holds a borrow and only makes its own copy if the value has to change."
+- id: layout
+  term: memory layout
+  lesson: 12-senior-summit/03-layout
+  es: "Cómo se colocan los campos de un tipo en memoria: su tamaño (`size_of`), su alineación y el relleno entre campos."
+  en: "How a type's fields are placed in memory: its size (`size_of`), its alignment and the padding between fields."
+- id: orphan-rule
+  term: orphan rule
+  lesson: 12-senior-summit/04-conversions
+  es: "La regla que solo permite implementar un trait para un tipo si el trait o el tipo es de tu crate. Por eso quien usa tu crate no puede añadirle traits estándar."
+  en: "The rule that only allows implementing a trait for a type if the trait or the type belongs to your crate. That is why users of your crate cannot add standard traits to its types."
+- id: newtype
+  term: newtype
+  lesson: 12-senior-summit/05-builders
+  es: "Un tuple struct de un solo campo que envuelve otro tipo para darle significado propio, como `struct Euros(u64);`, y que el compilador no lo confunda."
+  en: "A single-field tuple struct that wraps another type to give it its own meaning, such as `struct Euros(u64);`, so the compiler does not mix them up."
+- id: builder
+  term: builder
+  lesson: 12-senior-summit/05-builders
+  es: "Un patrón para crear valores con muchas opciones paso a paso, encadenando métodos y terminando con algo como `.build()`."
+  en: "A pattern for creating values with many options step by step, chaining methods and finishing with something like `.build()`."
+- id: typestate
+  term: typestate
+  lesson: 12-senior-summit/05-builders
+  es: "Codificar el estado de un valor en su tipo, para que usarlo en un estado incorrecto no compile."
+  en: "Encoding a value's state in its type, so that using it in the wrong state does not compile."
+- id: ports-adapters
+  term: ports and adapters
+  lesson: 12-senior-summit/07-ports-adapters
+  es: "Una arquitectura que separa la lógica del programa (el núcleo) de lo externo, como bases de datos o la red (los bordes), conectándolos con traits."
+  en: "An architecture that separates the program's logic (the core) from external things such as databases or the network (the edges), connecting them through traits."
