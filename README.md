@@ -11,6 +11,7 @@ Independent project, not affiliated with the Rust Project or the Rust Foundation
 | --- | --- |
 | `content/zones.yaml` | The 12 zones of the world map: number, name, map position, sprite. |
 | `content/lessons/{es,en}/<NN>-<zone-id>/<lesson>.md` | Lessons. Spanish is the source; English mirrors it 1:1. `boss: true` marks a zone's final quest. |
+| `content/glossary.yaml` | Bilingual glossary: each term (in English) with its ES/EN explanation and the lesson that teaches it. Shown at `/<lang>/glossary/`. |
 | `content/exercises/<id>/` | `exercise.yaml` (kind, ES/EN texts, hints) and, for `code`, `starter.rs`, `solution.rs`, `tests.rs`. See below. |
 | `src/engine/` | Framework-free game rules: progress, XP/levels, soft locking, save files; pixel-art sprites. |
 | `src/components/` | Preact islands: HUD, world map, zone map, avatar picker, challenges, code editor, quest completion. |
@@ -29,6 +30,7 @@ Independent project, not affiliated with the Rust Project or the Rust Foundation
 - an `exercise.yaml` is invalid, or a fill-in / ordering exercise does not run once solved;
 - a code exercise's solution fails its tests, its starter already passes them, or a `#[test]` has no goal;
 - a lesson is missing in one language, or its frontmatter (`zone`, `order`, `xp`, `boss`, `exercises`) or Rust blocks differ;
+- a glossary entry links to a lesson that does not exist, lacks a text, or repeats an id or term;
 - a lesson folder is not a zone from `zones.yaml`, two lessons share an `order`, or a zone has more than one boss.
 
 Blocks without `fn main` are compiled as a library. Warnings are errors.

@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { Inline } from '../../components/Exercises.tsx';
+import { locales, useTranslations, type Locale } from '../../i18n/ui';
+import { loadWorld } from '../../lib/world';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const zones = await loadWorld(locale);
+const lessons = new Map(zones.flatMap((z) => z.quests.map((q) => [q.slug, { ...q, zone: z }] as const)));
+
+// Sort and group by the first letter, ignoring leading symbols: "&str" goes under S, "#[repr(C)]" under R.
+const sortKey = (term: string) => term.replace(/^[^a-z]+/i, '').toLowerCase();
+const entries = (await getCollection('glossary'))
+  .map((e) => ({ id: e.id, term: e.data.term, text: e.data[locale], lesson: lessons.get(e.data.lesson)! }))
+  .sort((a, b) => sortKey(a.term).localeCompare(sortKey(b.term), 'en'));
+const groups = Map.groupBy(entries, (e) => sortKey(e.term)[0].toUpperCase());
+---
+
+<Base title={t('glossary.title')} locale={locale} description={t('glossary.intro')}>
+  <h1 class="banner">{t('glossary.title')}</h1>
+  <p class="banner-sub">{t('glossary.intro')}</p>
+  <article class="parchment glossary">
+    <nav aria-label={t('glossary.letters')}>
+      <ul class="letters">
+        {[...groups.keys()].map((letter) => <li><a href={`#letter-${letter}`}>{letter}</a></li>)}
+      </ul>
+    </nav>
+    {[...groups].map(([letter, list]) => (
+      <section aria-labelledby={`letter-${letter}`}>
+        <h2 id={`letter-${letter}`}>{letter}</h2>
+        <dl>
+          {list.map((e) => (
+            <div class="entry" id={e.id}>
+              <dt><code>{e.term}</code></dt>
+              <dd>
+                <Inline text={e.text} />
+                <br />
+                <span class="learn">
+                  {t('glossary.learnIn')} <a href={e.lesson.href}>{t('lesson.zone')} {e.lesson.zone.number} · {e.lesson.title}</a>
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    font-family: var(--font-pixel);
+    font-size: 1.2rem;
+  }
+  h2 {
+    border-bottom: 3px solid var(--wood);
+    margin: 1.5rem 0 0.5rem;
+  }
+  dl { margin: 0; }
+  .entry { padding: 0.5rem 0; scroll-margin-top: 1rem; }
+  .entry:target { background: rgb(59 143 217 / 0.15); }
+  dt { font-weight: 700; }
+  dt code { font-size: 1.05rem; }
+  dd { margin: 0.25rem 0 0 1rem; }
+  .learn { font-size: 0.9rem; }
+</style>
